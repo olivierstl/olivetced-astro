@@ -1,0 +1,31 @@
+:root {
+  --padding-block-main: var(--spacer-16) 0 var(--spacer-60);
+  --color-background-body: var(--snow);
+}
+
+.layout-grid-wrapper-20 {
+  display: grid;
+  grid-template-columns:
+    minmax(var(--spacer-20), 1fr)
+    minmax(auto, var(--screen-md))
+    minmax(var(--spacer-20), 1fr);
+}
+
+.layout-grid-wrapper-20 > * {
+  grid-column: 2;
+}
+
+/* <body> element */
+.wrapper {
+  min-height: 100vh;
+  place-content: start;
+  background-color: var(--color-background-body);
+  grid-template-rows: auto 1fr auto;
+}
+
+/* <main> element */
+.main {
+  padding-block: var(--padding-block-main);
+  flex-grow: 1;
+  align-content: start;
+}
