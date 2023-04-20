@@ -12,6 +12,7 @@
   display: revert; */
 }
 
+body,
 button {
   all: unset;
   display: revert;
