@@ -53,6 +53,7 @@
   --cherry-light: #F0052C;
   --cherry: #B40421;
   --cherry-dark: #8C031A;
+  --blue-gray: #293851;
   --deep-blue-light: #124254;
   --deep-blue: #071A21;
   --deep-blue-dark: #040D11;
@@ -119,15 +120,15 @@
   /* Focus style */
   --width-outline-focus: 2px;
   --style-outline-focus: solid;
-  --color-outline-focus: var(--cherry);
+  --color-outline-focus: var(--blue-gray);
   --outline-focus: var(--width-outline-focus) var(--style-outline-focus) var(--color-outline-focus);
   --offset-outline-focus: 2px;
   --offset-outline-focus-inset: -2px;
 
   /* Semantic */
-  --color-primary-light: var(--cherry-light);
-  --color-primary: var(--cherry);
-  --color-primary-dark: var(--cherry-dark);
+  --color-primary-light: var(--red-light);
+  --color-primary: var(--red);
+  --color-primary-dark: var(--red-dark);
   --color-on-primary: var(--white);
 
   --color-secondary-light: var(--deep-blue-light);
