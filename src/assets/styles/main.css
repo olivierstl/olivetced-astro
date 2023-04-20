@@ -1,27 +1,21 @@
+@import '_reset.css';
+@import '_vars.css';
+@import '_layouts.css';
+@import '_fonts.css';
+@import '_buttons.css';
+
+@import '_helpers.css';
+
 /* Ordre des calques */
-@layer base;
-@layer components;
-@layer utilities;
+html {
+  scroll-behavior: smooth;
+}
 
-@import '_reset.css' layer(base);
-@import '_vars.css' layer(base);
-@import '_layouts.css' layer(base);
-@import '_fonts.css' layer(base);
-@import '_buttons.css' layer(base);
+body {
+  background-color: var(--snow);
+}
 
-@import 'components/skiplinks.css' layer(components);
-/* @import 'components/header.css' layer(components); */
-
-
-@import '_helpers.css' layer(utilities);
-
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  *:focus {
-    outline: var(--outline-focus);
-    outline-offset: var(--offset-outline-focus);
-  }
+*:focus {
+  outline: var(--outline-focus);
+  outline-offset: var(--offset-outline-focus);
 }
