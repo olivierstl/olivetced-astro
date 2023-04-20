@@ -134,18 +134,18 @@ h6,
   color: var(--color-text-h6);
 }
 
-[class*="link"] {
+a, [class*="link"] {
   color: var(--color-text-link);
   text-decoration: var(--text-decoration-link);
 }
 
-[class*="link"]:hover,
-[class*="link"]:focus {
+a:hover, [class*="link"]:hover,
+a:focus, [class*="link"]:focus {
   text-decoration: var(--text-decoration-link-hover);
 }
 
-[class*="link"]:active { color: var(--color-text-link-active); }
-[class*="link"]:visited { color: var(--color-text-link-visited); }
+a:active, [class*="link"]:active { color: var(--color-text-link-active); }
+a:visited, [class*="link"]:visited { color: var(--color-text-link-visited); }
 
 abbr {
   cursor: help;
