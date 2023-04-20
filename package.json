@@ -10,6 +10,11 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^2.3.0"
+    "@astrojs/vue": "^2.1.1",
+    "astro": "^2.3.0",
+    "vue": "^3.2.30"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.14"
   }
 }
