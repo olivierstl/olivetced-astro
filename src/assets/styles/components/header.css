@@ -1,0 +1,21 @@
+
+:root {
+  --height-header: var(--spacer-64);
+  --background-color-body: var(--white);
+}
+
+.header {
+  height: var(--height-header);
+  background-color: var(--background-color-body);
+}
+
+.header-content {
+  display: grid;
+}
+
+.logo-link {
+  grid-row: 1;
+  grid-column: 1;
+  place-self: center;
+  line-height: 1;
+}

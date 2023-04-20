@@ -1,0 +1,21 @@
+---
+import Logo from '@components/Logo.astro'
+
+import '@styles/components/header.css'
+
+const siteTitle = import.meta.env.PUBLIC_SITE_TITLE
+---
+
+<header class="header layout-grid-wrapper-20">
+  <div class="header-content">
+    <!-- Logo -->
+    <a
+      href="/"
+      class="logo-link"
+    >
+      <Logo size={60} />
+      <span class="visually-hidden">
+        {siteTitle}
+      </span>
+  </div>
+</header>

@@ -1,5 +1,6 @@
 ---
 import Skiplinks from '@components/Skiplinks.astro'
+import Header from '@components/Header.astro'
 
 import '@styles/main.css'
 
@@ -17,9 +18,10 @@ const { pageTitle } = Astro.props
   </head>
   <body>
     <Skiplinks />
+    <Header />
     <main
       id="main"
-      class="main"
+      class="main layout-grid-wrapper-20"
       role="main"
     >
       <h1>{pageTitle}</h1>
