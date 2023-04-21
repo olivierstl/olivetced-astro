@@ -71,11 +71,14 @@
 
 .post-content iframe,
 .post-content .post-figure,
-.post-content img {
+.post-content img,
+.post-content .wp-block-image,
+.post-content .wp-block-embed {
   grid-column: 1 / span 3;
 }
 
-.post-figcaption {
+.post-figcaption,
+.wp-element-caption {
   text-align: center;
   color: var(--color-text-figcaption);
   font-style: var(--font-style-figcaption);

@@ -2,77 +2,71 @@
 import BaseLayout from '@layouts/BaseLayout.astro'
 import PostArticle from '@components/PostArticle.astro'
 
+import type { WP_REST_API_Posts } from 'wp-types'
+
+const res = await fetch('http://localhost:80/wp-json/wp/v2/posts')
+const posts: WP_REST_API_Posts = await res.json()
 
 const pageTitle = `Accueil`
+
+function getPostDate(postDate: string) {
+  const date = new Date(postDate)
+
+  const months = [
+    'Janvier',
+    'Février',
+    'Mars',
+    'Avril',
+    'Mai',
+    'Juin',
+    'Juillet',
+    'Août',
+    'Septembre',
+    'Octobre',
+    'Novembre',
+    'Décembre'
+  ]
+
+  return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`
+}
 ---
 
 <BaseLayout pageTitle={pageTitle}>
   <ul class="posts-list list-unstyled">
-    <li class="post-item">
-      <PostArticle>
-        <Fragment slot="title">Article avec vidéo et titre plutôt long</Fragment>
-        <Fragment slot="category">
-          <a href="#">Vidéos</a>
-        </Fragment>
-        <Fragment slot="date">18 mai 2023</Fragment>
-        <Fragment slot="content">
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed semper fermentum libero vel
-            dapibus. Nullam id metus ornare, sodales urna vel, dictum diam. Fusce finibus cursus
-            mattis. Duis porttitor ligula vel enim faucibus, ac fringilla nibh cursus. Fusce in
-            ligula vehicula ipsum commodo facilisis.
-          </p>
-          <figure class="post-figure">
-            <img
-              src="/demo-illustration.jpg"
-              alt=""
+    {
+      posts.map((post) => (
+        <li>
+          <PostArticle>
+            <h2
+              class="post-title"
+              slot="title"
+              set:html={post.title.rendered}
             />
-            <figcaption class="post-figcaption">description de l'image</figcaption>
-          </figure>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed semper fermentum libero vel
-            dapibus. Nullam id metus ornare, sodales urna vel, dictum diam. Fusce finibus cursus
-            mattis. Duis porttitor ligula vel enim faucibus, ac fringilla nibh cursus. Fusce in
-            ligula vehicula ipsum commodo facilisis.
-          </p>
-        </Fragment>
-        <Fragment slot="footer">
-          <ul class="post-tag-list">
-            <li><a href="#">tag 1</a></li>
-            <li><a href="#">tag numéro 2</a></li>
-            <li><a href="#">un autre</a></li>
-          </ul>
-        </Fragment>
-      </PostArticle>
-    </li>
-    <li class="post-item">
-      <PostArticle>
-        <Fragment slot="title">Titre de l'article</Fragment>
-        <Fragment slot="category">
-          <a href="#">Journal</a>
-        </Fragment>
-        <Fragment slot="date">15 mai 2023</Fragment>
-        <Fragment slot="content">
-          <iframe
-            width="720"
-            height="405"
-            src="https://www.youtube.com/embed/hTtSTRWlgMY"
-            title="YouTube video player"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-          >
-          </iframe>
-        </Fragment>
-        <Fragment slot="footer">
-          <ul class="post-tag-list">
-            <li><a href="#">tag 1</a></li>
-            <li><a href="#">tag numéro 2</a></li>
-            <li><a href="#">un autre</a></li>
-          </ul>
-        </Fragment>
-      </PostArticle>
-    </li>
+            <Fragment slot="category">
+              <a href="#">Vidéos</a>
+            </Fragment>
+            <Fragment slot="date">{getPostDate(post.date)}</Fragment>
+            <div
+              class="post-content layout-grid-wrapper-article"
+              set:html={post.content.rendered}
+            />
+            <Fragment slot="footer">
+              <ul class="post-tag-list">
+                <li>
+                  <a href="#">tag 1</a>
+                </li>
+                <li>
+                  <a href="#">tag numéro 2</a>
+                </li>
+                <li>
+                  <a href="#">un autre</a>
+                </li>
+              </ul>
+            </Fragment>
+          </PostArticle>
+        </li>
+      ))
+    }
   </ul>
 </BaseLayout>
 
