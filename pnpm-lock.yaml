@@ -25,6 +25,9 @@ dependencies:
   vue:
     specifier: ^3.2.30
     version: 3.2.47
+  wp-types:
+    specifier: ^3.62.3
+    version: 3.62.3
 
 devDependencies:
   '@rushstack/eslint-patch':
@@ -4121,6 +4124,12 @@ packages:
     resolution: {integrity: sha512-Hz/mrNwitNRh/HUAtM/VT/5VH+ygD6DV7mYKZAtHOrbs8U7lvPS6xf7EJKMF0uW1KJCl0H701g3ZGus+muE5vQ==}
     engines: {node: '>=0.10.0'}
     dev: true
+
+  /wp-types@3.62.3:
+    resolution: {integrity: sha512-ug5ABE93uOtT6qtEkF6zR9YExbFB23HZCFzqgEegp5TPM5AZER9YSqFyMUidaRp/VHO/gxFmxUDpfbA45KhU7w==}
+    dependencies:
+      typescript: 5.0.4
+    dev: false
 
   /wrap-ansi@8.1.0:
     resolution: {integrity: sha512-si7QWI6zUMq56bESFvagtmzMdGOtoxfR+Sez11Mobfc7tm+VkUckk9bW2UeffTGVUbOksxmSw0AA2gs8g71NCQ==}
