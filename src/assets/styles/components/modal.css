@@ -1,0 +1,59 @@
+:root {
+  --color-background-modal: white;
+  --color-background-modal-header: transparent;
+  --color-background-modal-footer: transparent;
+
+  --size-modal-close-button: var(--spacer-44);
+}
+
+.wrapper-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--zindex-modal);
+  background-color: var(--color-background-modal-backdrop);
+}
+
+.modal {
+  background-color: var(--color-background-modal);
+  pointer-events: all;
+  height: 100%;
+  width: 100%;
+  display: grid;
+  grid-template-rows: max-content 1fr max-content;
+  overflow: auto;
+}
+
+.modal-header {
+  display: grid;
+  align-items: center;
+  gap: 0 var(--spacer-16);
+  grid-template-columns: 1fr auto;
+  background-color: var(--db-color-background-modal-header);
+}
+
+
+.modal-header {
+  flex-shrink: 0;
+}
+
+.modal .modal-close {
+  align-self: start;
+  width: var(--size-modal-close-button);
+  height: var(--size-modal-close-button);
+  transition: background-color var(--transition-speed-default);
+}
+
+.modal .modal-close:focus {
+  outline: var(--outline-focus);
+  outline-offset: var(--offset-outline-focus-inset);
+}
+
+/* Modal content wrapper */
+.modal .modal-content {
+  overflow: auto;
+}
+
+/* Modal footer wrapper */
+.modal .modal-footer {
+  background-color: var(--color-background-modal-footer);
+}
