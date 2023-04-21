@@ -1,0 +1,128 @@
+.post-article {
+  --width-gutter-article: var(--spacer-24);
+  --padding-block-article: var(--spacer-24);
+
+  --color-text-figcaption: var(--color-black-alpha-7);
+  --font-style-figcaption: italic;
+  --font-weight-figcaption: var(--font-weight-semibold);
+  --font-size-figcaption: var(--font-size-15);
+}
+
+.post-article {
+  display: grid;
+  row-gap: var(--spacer-32);
+  padding-block: var(--padding-block-article);
+}
+
+
+
+/* Header */
+.post-header {
+  display: grid;
+  row-gap: var(--spacer-6);
+}
+
+.post-title::before {
+  content: '';
+  position: absolute;
+  width: 4px;
+  top: calc(var(--spacer-6) * -1);
+  bottom: calc(var(--spacer-4) * -1);
+  left: calc(var(--width-gutter-article) * -1);
+  background-color: var(--cherry);
+}
+
+.post-title {
+  position: relative;
+}
+
+.post-infos {
+  font-family: var(--font-family-serif);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-15);
+  color: var(--color-black-alpha-85);
+}
+
+.post-header a,
+.post-footer a {
+  text-decoration: none;
+}
+
+.post-header a:hover,
+.post-header a:focus,
+.post-footer a:hover,
+.post-footer a:focus {
+  text-decoration: underline;
+}
+
+
+
+/* Content */
+.post-content {
+  display: grid;
+  row-gap: var(--spacer-32);
+}
+
+.post-content iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+}
+
+.post-content iframe,
+.post-content .post-figure,
+.post-content img {
+  grid-column: 1 / span 3;
+}
+
+.post-figcaption {
+  text-align: center;
+  color: var(--color-text-figcaption);
+  font-style: var(--font-style-figcaption);
+  font-weight: var(--font-weight-figcaption);
+  font-size: var(--font-size-figcaption);
+
+}
+
+
+/* Footer */
+.post-footer {
+  margin-block-start: var(--spacer-12);
+  padding-block-start: var(--spacer-24);
+  position: relative;
+}
+
+.post-footer::before {
+  content: '';
+  display: block;
+  position: absolute;
+  width: var(--spacer-24);
+  height: 1px;
+  top: 0;
+  grid-column: 2;
+  background-color: var(--color-secondary);
+}
+
+.post-tag-list {
+  display: flex;
+  gap: var(--spacer-16);
+}
+
+.post-tag-list a::before {
+  content: '#';
+}
+.post-tag-list a {
+  display: block;
+  font-size: var(--font-size-15);
+  font-family: var(--font-family-serif);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+
+@media screen and (min-width: 768px) {
+  .post-article {
+    --width-gutter-article: var(--spacer-44);
+    --padding-block-article: var(--spacer-32);
+  }
+}

@@ -1,5 +1,5 @@
 :root {
-  --padding-block-main: var(--spacer-16) 0 var(--spacer-60);
+  --padding-block-main: var(--spacer-32) var(--spacer-60);
 }
 
 .layout-grid-wrapper-20 {
@@ -10,7 +10,15 @@
     minmax(var(--spacer-20), 1fr);
 }
 
-.layout-grid-wrapper-20 > * {
+.layout-grid-wrapper-article {
+  display: grid;
+  grid-template-columns:
+    minmax(var(--width-gutter-article, var(--spacer-20)), 1fr)
+    minmax(auto, var(--screen-md))
+    minmax(var(--width-gutter-article, var(--spacer-20)), 1fr);
+}
+
+[class*="layout-grid-wrapper"] > * {
   grid-column: 2;
 }
 
