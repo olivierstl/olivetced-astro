@@ -2,9 +2,9 @@
 import BaseLayout from '@layouts/BaseLayout.astro'
 import PostArticle from '@components/PostArticle.astro'
 
-import type { WP_REST_API_Posts } from 'wp-types'
+import type { WP_REST_API_Categories, WP_REST_API_Category, WP_REST_API_Posts } from 'wp-types'
 
-const res = await fetch('http://localhost:80/wp-json/wp/v2/posts')
+const res = await fetch('http://localhost:80/wp-json/wp/v2/posts?_embed=wp:term')
 const posts: WP_REST_API_Posts = await res.json()
 
 const pageTitle = `Accueil`
@@ -43,7 +43,12 @@ function getPostDate(postDate: string) {
               set:html={post.title.rendered}
             />
             <Fragment slot="category">
-              <a href="#">Vidéos</a>
+              {post?._embedded?.['wp:term']?.[0] &&
+                (post?._embedded?.['wp:term']?.[0] as WP_REST_API_Categories).map(
+                  (category: WP_REST_API_Category) => (
+                    <a href={`/category/${category.slug}`}>{category.name}</a>
+                  )
+                )}
             </Fragment>
             <Fragment slot="date">{getPostDate(post.date)}</Fragment>
             <div
