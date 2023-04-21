@@ -2,10 +2,8 @@
 import BaseLayout from '@layouts/BaseLayout.astro'
 import PostArticle from '@components/PostArticle.astro'
 
-import type { WP_REST_API_Posts } from 'wp-types'
-
 const res = await fetch('http://localhost:80/wp-json/wp/v2/posts')
-const posts: WP_REST_API_Posts = await res.json()
+const posts = await res.json()
 
 const pageTitle = `Accueil`
 
