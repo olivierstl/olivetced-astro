@@ -1,0 +1,54 @@
+:root {
+  --padding-block-button-navigation: 0 var(--spacer-10);
+  --padding-inline-button-navigation: var(--spacer-10);
+
+  --width-max-modal-menu: 25rem;
+}
+
+.navigation {
+  justify-self: end;
+  grid-row: 1;
+  grid-column: 1;
+  height: var(--height-header);
+  display: flex;
+}
+
+.navigation .navigation-button {
+  border-radius: 0;
+  justify-items: center;
+  align-content: end;
+  padding-inline: var(--padding-inline-button-navigation);
+  padding-block: var(--padding-block-button-navigation);
+  margin-bottom: calc(var(--spacer-10) * -1);
+  transition: margin var(--transition-speed-default), background-color var(--transition-speed-default), color var(--transition-speed-default)
+}
+
+
+.header .navigation-button:hover,
+.header .navigation-button:focus {
+  margin-bottom: calc(var(--spacer-16) * -1);
+}
+
+.modal-menu {
+  --color-background-modal: var(--cherry);
+  color: white;
+  display: grid;
+  grid-template-columns: minmax(var(--spacer-32), 1fr) minmax(auto, var(--width-max-modal-menu));
+}
+
+.modal-menu .modal {
+  padding: var(--spacer-20);
+  grid-column: 2;
+}
+
+@media screen and (max-width: 991px) {
+  .menu-desktop {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 992px) {
+  .navigation .navigation-button {
+    display: none;
+  }
+}

@@ -1,5 +1,6 @@
 ---
 import Logo from '@components/Logo.astro'
+import NavigationWrapper from '@components/NavigationWrapper.vue'
 
 import '@styles/components/header.css'
 
@@ -17,5 +18,11 @@ const siteTitle = import.meta.env.PUBLIC_SITE_TITLE
       <span class="visually-hidden">
         {siteTitle}
       </span>
+    </a>
+
+    <!-- Navigation -->
+    <NavigationWrapper client:load>
+      <p>Navigation content</p>
+    </NavigationWrapper>
   </div>
 </header>
