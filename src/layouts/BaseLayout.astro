@@ -5,6 +5,7 @@ import Header from '@components/Header.astro'
 import '@styles/main.css'
 
 const { pageTitle } = Astro.props
+const siteTitle = import.meta.env.PUBLIC_SITE_TITLE
 ---
 
 <html lang="fr">
@@ -14,7 +15,7 @@ const { pageTitle } = Astro.props
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>{pageTitle}</title>
+    <title>{`${siteTitle} - ${pageTitle}`}</title>
   </head>
   <body>
     <Skiplinks />
@@ -24,7 +25,6 @@ const { pageTitle } = Astro.props
       class="main layout-grid-wrapper-20"
       role="main"
     >
-      <h1>{pageTitle}</h1>
       <slot />
     </main>
   </body>
