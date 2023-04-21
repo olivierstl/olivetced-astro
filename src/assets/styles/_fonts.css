@@ -31,13 +31,13 @@
   --font-family-content: var(--font-family-default);
 
   /* Font sizes */
-  --font-size-default: var(--font-size-18);
-  --font-size-h1: var(--font-size-40);
-  --font-size-h2: var(--font-size-32);
-  --font-size-h3: var(--font-size-24);
-  --font-size-h4: var(--font-size-20);
-  --font-size-h5: var(--font-size-18);
-  --font-size-h6: var(--font-size-16);
+  --font-size-default: var(--font-size-16);
+  --font-size-h1: var(--font-size-36);
+  --font-size-h2: var(--font-size-28);
+  --font-size-h3: var(--font-size-22);
+  --font-size-h4: var(--font-size-18);
+  --font-size-h5: var(--font-size-16);
+  --font-size-h6: var(--font-size-15);
 
   /* Line height */
   --line-height-h1: var(--line-height-small);
@@ -69,6 +69,19 @@
   --color-text-link: var(--cherry);
   --color-text-link-active: red;
   --color-text-link-visited: purple;
+}
+
+@media screen and (min-width: 992px) {
+  :root {
+    /* Font sizes */
+    --font-size-default: var(--font-size-18);
+    --font-size-h1: var(--font-size-40);
+    --font-size-h2: var(--font-size-32);
+    --font-size-h3: var(--font-size-24);
+    --font-size-h4: var(--font-size-20);
+    --font-size-h5: var(--font-size-18);
+    --font-size-h6: var(--font-size-16);
+  }
 }
 
 
