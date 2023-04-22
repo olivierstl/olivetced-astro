@@ -37,8 +37,7 @@ function getPostDate(postDate: string) {
       posts.map((post) => (
         <li>
           <PostArticle>
-            <h2
-              class="post-title"
+            <Fragment
               slot="title"
               set:html={post.title.rendered}
             />
@@ -51,10 +50,7 @@ function getPostDate(postDate: string) {
                 )}
             </Fragment>
             <Fragment slot="date">{getPostDate(post.date)}</Fragment>
-            <div
-              class="post-content layout-grid-wrapper-article"
-              set:html={post.content.rendered}
-            />
+            <Fragment set:html={post.content.rendered} />
             <Fragment slot="footer">
               <ul class="post-tag-list">
                 <li>
