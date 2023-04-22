@@ -3,6 +3,7 @@ import '@styles/components/post-article.css'
 ---
 
 <article class="post-article">
+  {/* Header */}
   <div class="post-header layout-grid-wrapper-article">
     <h2 class="post-title">
       <slot name="title" />
@@ -11,9 +12,11 @@ import '@styles/components/post-article.css'
       Catégorie <slot name="category" /> | <slot name="date" />
     </p>
   </div>
+  {/* Content */}
   <div class="post-content layout-grid-wrapper-article">
     <slot />
   </div>
+  {/* Footer */}
   <div class="post-footer layout-grid-wrapper-article">
     <slot name="footer" />
   </div>
