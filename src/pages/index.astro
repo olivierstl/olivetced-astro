@@ -1,79 +1,94 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro'
 import PostArticle from '@components/PostArticle.astro'
+import YouTubeIframe from '@components/YouTubeIframe.astro'
 
-import type { WP_REST_API_Categories, WP_REST_API_Category, WP_REST_API_Posts } from 'wp-types'
-
-const res = await fetch('http://localhost:80/wp-json/wp/v2/posts?_embed=wp:term')
-const posts: WP_REST_API_Posts = await res.json()
+import { getTextDate } from 'src/utils/format-date'
+import { getDirectusClient } from 'src/utils/directus-toolbox'
 
 const pageTitle = `Accueil`
 
-function getPostDate(postDate: string) {
-  const date = new Date(postDate)
+const directus = await getDirectusClient()
 
-  const months = [
-    'Janvier',
-    'Février',
-    'Mars',
-    'Avril',
-    'Mai',
-    'Juin',
-    'Juillet',
-    'Août',
-    'Septembre',
-    'Octobre',
-    'Novembre',
-    'Décembre'
-  ]
+const response = await directus.items('articles').readByQuery({
+  fields: [
+    'id',
+    'status',
+    'date_created',
+    'date_updated',
+    'title',
+    'tags',
+    'video_hash',
+    'content',
+    'thumbnail',
+    'excerpt',
+    'category.categories_id.*',
+    'photo_gallery.directus_files_id.*'
+  ],
+  filter: {
+    status: {
+      _in: ['published']
+    }
+  },
+  sort: ['-date_created']
+})
 
-  return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`
-}
+const articles = response?.data?.map((article) => {
+  return {
+    ...article,
+    publish_date: article.date_updated
+      ? getTextDate(article.date_updated)
+      : getTextDate(article.date_created)
+  }
+})
 ---
 
 <BaseLayout pageTitle={pageTitle}>
+  <!-- <ul>
+    {articles && articles.map((article) => <li>{JSON.stringify(article)}</li>)}
+  </ul> -->
   <ul class="posts-list list-unstyled">
     {
-      posts.map((post) => (
-        <li>
-          <PostArticle>
-            <Fragment
-              slot="title"
-              set:html={post.title.rendered}
-            />
-            <Fragment slot="category">
-              {post?._embedded?.['wp:term']?.[0] &&
-                (post?._embedded?.['wp:term']?.[0] as WP_REST_API_Categories).map(
-                  (category: WP_REST_API_Category) => (
-                    <a href={`/category/${category.slug}`}>{category.name}</a>
-                  )
+      articles &&
+        articles.map((article) => (
+          <li>
+            <PostArticle>
+              <Fragment slot="title">{article.title}</Fragment>
+              <Fragment slot="category">
+                {article.category &&
+                  article.category.map((cat) => (
+                    <a href={`/category/${cat.categories_id.slug}`}>{cat.categories_id.name}</a>
+                  ))}
+              </Fragment>
+              <Fragment slot="date">{article.publish_date}</Fragment>
+              {/* Si catégorie vidéo */}
+              {article.category &&
+                article.category.find((category) => category.categories_id.slug === 'videos') &&
+                article.video_hash && <YouTubeIframe hash={article.video_hash} />}
+              {/* Si catégorie galerie */}
+              {/* Si catégorie journal */}
+              {article.content && <Fragment set:html={article.content} />}
+              <Fragment slot="footer">
+                {article.tags && (
+                  <ul class="post-tag-list">
+                    {article.tags.map((tag) => (
+                      <li>
+                        <a href={`/tag/${tag}`}>{tag}</a>
+                      </li>
+                    ))}
+                  </ul>
                 )}
-            </Fragment>
-            <Fragment slot="date">{getPostDate(post.date)}</Fragment>
-            <Fragment set:html={post.content.rendered} />
-            <Fragment slot="footer">
-              <ul class="post-tag-list">
-                <li>
-                  <a href="#">tag 1</a>
-                </li>
-                <li>
-                  <a href="#">tag numéro 2</a>
-                </li>
-                <li>
-                  <a href="#">un autre</a>
-                </li>
-              </ul>
-            </Fragment>
-          </PostArticle>
-        </li>
-      ))
+              </Fragment>
+            </PostArticle>
+          </li>
+        ))
     }
   </ul>
-</BaseLayout>
 
-<style>
-  .posts-list {
-    display: grid;
-    row-gap: var(--spacer-80);
-  }
-</style>
+  <style>
+    .posts-list {
+      display: grid;
+      row-gap: var(--spacer-80);
+    }
+  </style>
+</BaseLayout>
