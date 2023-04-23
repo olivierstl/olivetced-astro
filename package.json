@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@astrojs/vue": "^2.1.1",
+    "@directus/sdk": "^10.3.3",
     "@types/uuid": "^9.0.1",
     "@vueuse/core": "^10.0.2",
     "@vueuse/integrations": "^10.0.2",
