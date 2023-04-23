@@ -17,8 +17,7 @@
     "astro": "^2.3.0",
     "focus-trap": "^7.4.0",
     "uuid": "^9.0.0",
-    "vue": "^3.2.30",
-    "wp-types": "^3.62.3"
+    "vue": "^3.2.30"
   },
   "devDependencies": {
     "@rushstack/eslint-patch": "^1.2.0",
