@@ -16,6 +16,10 @@
         v-if="article.category.slug === 'videos' && article.video_hash"
         :hash="article.video_hash"
       />
+      <Gallery
+        v-if="article.category.slug === 'gallery' && gallery"
+        :photos="gallery"
+      />
       <div v-html="article.content" />
     </div>
 
@@ -41,6 +45,7 @@
 import { computed } from 'vue'
 import { useDateText } from '@/utils/useDateFormat'
 
+import Gallery from '@/components/Gallery.vue'
 import YouTubeIframe from '@/components/YouTubeIframe.vue'
 
 import type { ArticleList } from '@/types/my-collections'

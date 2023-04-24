@@ -1,0 +1,18 @@
+
+
+/* Transition de slider vue */
+.slidein-left-enter-from,
+.slidein-right-leave-to {
+  transform: translateX(-100%);
+}
+.slidein-left-leave-to,
+.slidein-right-enter-from {
+  transform: translateX(100%);
+}
+
+.slidein-right-enter-active,
+.slidein-right-leave-active,
+.slidein-left-enter-active,
+.slidein-left-leave-active {
+  transition: transform var(--db-transition-speed-default);
+}

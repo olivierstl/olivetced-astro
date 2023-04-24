@@ -25,6 +25,10 @@
   padding-left: var(--spacer-8);
 }
 
+.rotate-180 {
+  transform: rotate(180deg);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
