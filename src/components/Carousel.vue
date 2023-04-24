@@ -178,7 +178,7 @@ function goToNextSlide(action?: 'focus' | null) {
 
 /** Set focus to tab button at `index` */
 function focusTabIndex(index: number) {
-  const tabElement = document.querySelector<HTMLElement>(`#control-tab-${uid}-${index}`)
+  const tabElement = document.querySelector<HTMLElement>(`#control-tab-${uid}-${props.slides[index].id}`)
 
   if (tabElement) {
     tabElement.focus()
@@ -188,7 +188,7 @@ function focusTabIndex(index: number) {
 /** Handle auto scroll in tablist to always display selected tab */
 function scrollThumbnails(index: number) {
   const tablistElem = document.querySelector(`#carousel-${uid} [role="tablist"]`) as HTMLElement
-  const tabElem = document.querySelector(`#control-tab-${uid}-${index}`) as HTMLElement
+  const tabElem = document.querySelector(`#control-tab-${uid}-${props.slides[index].id}`) as HTMLElement
 
   /** If inline scroll exists, try to scroll to the thumbnail */
   if (useIsScrollableInline(tablistElem)) {
