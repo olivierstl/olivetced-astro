@@ -114,20 +114,6 @@ export interface paths {
     /** Update an existing articles item. */
     patch: operations['updateSingleItemsArticles']
   }
-  '/items/articles_categories': {
-    /** List the articles_categories items. */
-    get: operations['readItemsArticlesCategories']
-    /** Create a new articles_categories item. */
-    post: operations['createItemsArticlesCategories']
-  }
-  '/items/articles_categories/{id}': {
-    /** Retrieve a single articles_categories item by unique identifier. */
-    get: operations['readSingleItemsArticlesCategories']
-    /** Delete an existing articles_categories item. */
-    delete: operations['deleteSingleItemsArticlesCategories']
-    /** Update an existing articles_categories item. */
-    patch: operations['updateSingleItemsArticlesCategories']
-  }
   '/items/articles_files': {
     /** List the articles_files items. */
     get: operations['readItemsArticlesFiles']
@@ -141,6 +127,20 @@ export interface paths {
     delete: operations['deleteSingleItemsArticlesFiles']
     /** Update an existing articles_files item. */
     patch: operations['updateSingleItemsArticlesFiles']
+  }
+  '/items/articles_tags': {
+    /** List the articles_tags items. */
+    get: operations['readItemsArticlesTags']
+    /** Create a new articles_tags item. */
+    post: operations['createItemsArticlesTags']
+  }
+  '/items/articles_tags/{id}': {
+    /** Retrieve a single articles_tags item by unique identifier. */
+    get: operations['readSingleItemsArticlesTags']
+    /** Delete an existing articles_tags item. */
+    delete: operations['deleteSingleItemsArticlesTags']
+    /** Update an existing articles_tags item. */
+    patch: operations['updateSingleItemsArticlesTags']
   }
   '/items/categories': {
     /** List the categories items. */
@@ -460,41 +460,42 @@ export interface components {
       filter_count?: number
     }
     ItemsArticles: {
-      id?: string
-      status?: string
+      id: string
+      status: string
       sort?: number | null
-      user_created?: (string | components['schemas']['Users']) | null
+      user_created: string | components['schemas']['Users']
       date_created: string
       user_updated?: (string | components['schemas']['Users']) | null
       date_updated?: string | null
-      title?: string | null
-      tags?: string[] | null
+      title: string
       /** Hash de vidéo YouTube à embed */
       video_hash?: string | null
       content?: string | null
       thumbnail?: (string | components['schemas']['Files']) | null
       excerpt?: string | null
-      category?: (number | components['schemas']['ItemsArticlesCategories'])[]
+      category: components['schemas']['ItemsCategories']
       photo_gallery?: (number | components['schemas']['ItemsArticlesFiles'])[]
-    }
-    ItemsArticlesCategories: {
-      id?: number
-      articles_id?: (string | components['schemas']['ItemsArticles']) | null
-      categories_id?: (string | components['schemas']['ItemsCategories']) | null
+      tags?: (number | components['schemas']['ItemsArticlesTags'])[]
     }
     ItemsArticlesFiles: {
-      id?: number
-      articles_id?: (string | components['schemas']['ItemsArticles']) | null
-      directus_files_id?: (string | components['schemas']['Files']) | null
+      id: number
+      articles_id: (string | components['schemas']['ItemsArticles']) | null
+      directus_files_id: (string | components['schemas']['Files']) | null
+    }
+    ItemsArticlesTags: {
+      id: number
+      articles_id: (string | components['schemas']['ItemsArticles']) | null
+      tags_id: (string | components['schemas']['ItemsTags']) | null
     }
     ItemsCategories: {
-      id?: string
-      name?: string | null
-      slug?: string | null
+      id: string
+      name: string
+      slug: string
     }
     ItemsTags: {
-      id?: string
-      name?: string | null
+      id: string
+      name: string
+      slug: string
     }
     Activity: {
       /** Unique identifier for the object. */
@@ -1556,140 +1557,6 @@ export interface operations {
       }
     }
   }
-  /** List the articles_categories items. */
-  readItemsArticlesCategories: {
-    parameters: {
-      query: {
-        /** Control what fields are being returned in the object. */
-        fields?: components['parameters']['Fields']
-        /** A limit on the number of objects that are returned. */
-        limit?: components['parameters']['Limit']
-        /** What metadata to return in the response. */
-        meta?: components['parameters']['Meta']
-        /** How many items to skip when fetching data. */
-        offset?: components['parameters']['Offset']
-        /** How to sort the returned items. `sort` is a CSV of fields used to sort the fetched items. Sorting defaults to ascending (ASC) order but a minus sign (` - `) can be used to reverse this to descending (DESC) order. Fields are prioritized by their order in the CSV. You can also use a ` ? ` to sort randomly. */
-        sort?: components['parameters']['Sort']
-        /** Select items in collection by given conditions. */
-        filter?: components['parameters']['Filter']
-        /** Filter by items that contain the given search query in one of their fields. */
-        search?: components['parameters']['Search']
-      }
-    }
-    responses: {
-      /** Successful request */
-      200: {
-        content: {
-          'application/json': {
-            data?: components['schemas']['ItemsArticlesCategories'][]
-            meta?: components['schemas']['x-metadata']
-          }
-        }
-      }
-      401: components['responses']['UnauthorizedError']
-    }
-  }
-  /** Create a new articles_categories item. */
-  createItemsArticlesCategories: {
-    parameters: {
-      query: {
-        /** What metadata to return in the response. */
-        meta?: components['parameters']['Meta']
-      }
-    }
-    responses: {
-      /** Successful request */
-      200: {
-        content: {
-          'application/json': {
-            data?: components['schemas']['ItemsArticlesCategories'][]
-          }
-        }
-      }
-      401: components['responses']['UnauthorizedError']
-    }
-    requestBody: {
-      content: {
-        'application/json':
-          | components['schemas']['ItemsArticlesCategories'][]
-          | components['schemas']['ItemsArticlesCategories']
-      }
-    }
-  }
-  /** Retrieve a single articles_categories item by unique identifier. */
-  readSingleItemsArticlesCategories: {
-    parameters: {
-      query: {
-        /** Control what fields are being returned in the object. */
-        fields?: components['parameters']['Fields']
-        /** What metadata to return in the response. */
-        meta?: components['parameters']['Meta']
-      }
-      path: {
-        /** Index of the item. */
-        id: number | string
-      }
-    }
-    responses: {
-      /** Successful request */
-      200: {
-        content: {
-          'application/json': {
-            data?: components['schemas']['ItemsArticlesCategories']
-          }
-        }
-      }
-      401: components['responses']['UnauthorizedError']
-      404: components['responses']['NotFoundError']
-    }
-  }
-  /** Delete an existing articles_categories item. */
-  deleteSingleItemsArticlesCategories: {
-    parameters: {
-      path: {
-        /** Index of the item. */
-        id: number | string
-      }
-    }
-    responses: {
-      /** Successful request */
-      200: unknown
-      401: components['responses']['UnauthorizedError']
-      404: components['responses']['NotFoundError']
-    }
-  }
-  /** Update an existing articles_categories item. */
-  updateSingleItemsArticlesCategories: {
-    parameters: {
-      query: {
-        /** Control what fields are being returned in the object. */
-        fields?: components['parameters']['Fields']
-        /** What metadata to return in the response. */
-        meta?: components['parameters']['Meta']
-      }
-      path: {
-        /** Index of the item. */
-        id: number | string
-      }
-    }
-    responses: {
-      /** Successful request */
-      200: {
-        content: {
-          'application/json': {
-            data?: components['schemas']['ItemsArticlesCategories']
-          }
-        }
-      }
-      401: components['responses']['UnauthorizedError']
-      404: components['responses']['NotFoundError']
-    }
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ItemsArticlesCategories']
-      }
-    }
-  }
   /** List the articles_files items. */
   readItemsArticlesFiles: {
     parameters: {
@@ -1821,6 +1688,140 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': components['schemas']['ItemsArticlesFiles']
+      }
+    }
+  }
+  /** List the articles_tags items. */
+  readItemsArticlesTags: {
+    parameters: {
+      query: {
+        /** Control what fields are being returned in the object. */
+        fields?: components['parameters']['Fields']
+        /** A limit on the number of objects that are returned. */
+        limit?: components['parameters']['Limit']
+        /** What metadata to return in the response. */
+        meta?: components['parameters']['Meta']
+        /** How many items to skip when fetching data. */
+        offset?: components['parameters']['Offset']
+        /** How to sort the returned items. `sort` is a CSV of fields used to sort the fetched items. Sorting defaults to ascending (ASC) order but a minus sign (` - `) can be used to reverse this to descending (DESC) order. Fields are prioritized by their order in the CSV. You can also use a ` ? ` to sort randomly. */
+        sort?: components['parameters']['Sort']
+        /** Select items in collection by given conditions. */
+        filter?: components['parameters']['Filter']
+        /** Filter by items that contain the given search query in one of their fields. */
+        search?: components['parameters']['Search']
+      }
+    }
+    responses: {
+      /** Successful request */
+      200: {
+        content: {
+          'application/json': {
+            data?: components['schemas']['ItemsArticlesTags'][]
+            meta?: components['schemas']['x-metadata']
+          }
+        }
+      }
+      401: components['responses']['UnauthorizedError']
+    }
+  }
+  /** Create a new articles_tags item. */
+  createItemsArticlesTags: {
+    parameters: {
+      query: {
+        /** What metadata to return in the response. */
+        meta?: components['parameters']['Meta']
+      }
+    }
+    responses: {
+      /** Successful request */
+      200: {
+        content: {
+          'application/json': {
+            data?: components['schemas']['ItemsArticlesTags'][]
+          }
+        }
+      }
+      401: components['responses']['UnauthorizedError']
+    }
+    requestBody: {
+      content: {
+        'application/json':
+          | components['schemas']['ItemsArticlesTags'][]
+          | components['schemas']['ItemsArticlesTags']
+      }
+    }
+  }
+  /** Retrieve a single articles_tags item by unique identifier. */
+  readSingleItemsArticlesTags: {
+    parameters: {
+      query: {
+        /** Control what fields are being returned in the object. */
+        fields?: components['parameters']['Fields']
+        /** What metadata to return in the response. */
+        meta?: components['parameters']['Meta']
+      }
+      path: {
+        /** Index of the item. */
+        id: number | string
+      }
+    }
+    responses: {
+      /** Successful request */
+      200: {
+        content: {
+          'application/json': {
+            data?: components['schemas']['ItemsArticlesTags']
+          }
+        }
+      }
+      401: components['responses']['UnauthorizedError']
+      404: components['responses']['NotFoundError']
+    }
+  }
+  /** Delete an existing articles_tags item. */
+  deleteSingleItemsArticlesTags: {
+    parameters: {
+      path: {
+        /** Index of the item. */
+        id: number | string
+      }
+    }
+    responses: {
+      /** Successful request */
+      200: unknown
+      401: components['responses']['UnauthorizedError']
+      404: components['responses']['NotFoundError']
+    }
+  }
+  /** Update an existing articles_tags item. */
+  updateSingleItemsArticlesTags: {
+    parameters: {
+      query: {
+        /** Control what fields are being returned in the object. */
+        fields?: components['parameters']['Fields']
+        /** What metadata to return in the response. */
+        meta?: components['parameters']['Meta']
+      }
+      path: {
+        /** Index of the item. */
+        id: number | string
+      }
+    }
+    responses: {
+      /** Successful request */
+      200: {
+        content: {
+          'application/json': {
+            data?: components['schemas']['ItemsArticlesTags']
+          }
+        }
+      }
+      401: components['responses']['UnauthorizedError']
+      404: components['responses']['NotFoundError']
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ItemsArticlesTags']
       }
     }
   }
@@ -4412,8 +4413,14 @@ export interface operations {
 
 export type MyCollections = {
   articles: components['schemas']['ItemsArticles']
-  articles_categories: components['schemas']['ItemsArticlesCategories']
   articles_files: components['schemas']['ItemsArticlesFiles']
+  articles_tags: components['schemas']['ItemsArticlesTags']
   categories: components['schemas']['ItemsCategories']
   tags: components['schemas']['ItemsTags']
+}
+
+export interface ArticleList extends MyCollections.articles {
+  tags: { tags_id: MyCollections.tags }[]
+  photo_gallery: { directus_files_id: components['schemas']['Files'] }[]
+  category: MyCollections.categories
 }

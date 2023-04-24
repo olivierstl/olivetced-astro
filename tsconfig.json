@@ -2,15 +2,11 @@
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
     "lib": ["ESNext", "DOM"],
-    "baseUrl": ".",
     "forceConsistentCasingInFileNames": false,
+    "baseUrl": ".",
     "paths": {
-      "@components/*": ["src/components/*"],
-      "@layouts/*": ["src/layouts/*"],
-      "@pages/*": ["src/pages/*"],
-      "@styles/*": ["src/assets/styles/*"],
-      "@utils/*": ["src/utils/*"],
-      "@types/*": ["src/types/*"]
+      "@/*": ["src/*"],
+      "@styles/*": ["src/assets/styles/*"]
     },
     "jsx": "preserve"
   }

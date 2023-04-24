@@ -44,7 +44,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { onClickOutside } from '@vueuse/core'
 import { useFocusTrap } from '@vueuse/integrations/useFocusTrap'
 
-import IconClose from '@components/icons/IconClose.vue'
+import IconClose from '@/components/icons/IconClose.vue'
 
 const props = withDefaults(defineProps<{
   /** Add `noscroll` class to `<html>` element */

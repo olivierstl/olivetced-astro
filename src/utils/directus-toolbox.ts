@@ -4,7 +4,7 @@
  */
 
 import { Directus } from '@directus/sdk'
-import type { MyCollections } from '../types/my-collections'
+import type { MyCollections } from '@/types/my-collections'
 
 export const getDirectusClient = async () => {
   const directus = new Directus<MyCollections>(import.meta.env.PUBLIC_DIRECTUS_URL)
