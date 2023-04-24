@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import PostArticle from '@/components/PostArticle.astro'
-import YouTubeIframe from '@/components/YouTubeIframe.astro'
+import ArticleCard from '@/components/ArticleCard.vue'
 
-import { getTextDate } from '@/utils/format-date'
+import type { ArticleList } from '@/types/my-collections'
 import { getDirectusClient } from '@/utils/directus-toolbox'
 
 const pageTitle = `Accueil`
@@ -11,20 +10,7 @@ const pageTitle = `Accueil`
 const directus = await getDirectusClient()
 
 const response = await directus.items('articles').readByQuery({
-  fields: [
-    'id',
-    'status',
-    'date_created',
-    'date_updated',
-    'title',
-    'tags',
-    'video_hash',
-    'content',
-    'thumbnail',
-    'excerpt',
-    'category.categories_id.*',
-    'photo_gallery.directus_files_id.*'
-  ],
+  fields: ['*', 'tags.tags_id.*', 'category.*', 'photo_gallery.directus_files_id.*'],
   filter: {
     status: {
       _in: ['published']
@@ -33,14 +19,7 @@ const response = await directus.items('articles').readByQuery({
   sort: ['-date_created']
 })
 
-const articles = response?.data?.map((article) => {
-  return {
-    ...article,
-    publish_date: article.date_updated
-      ? getTextDate(article.date_updated)
-      : getTextDate(article.date_created)
-  }
-})
+const articles = response?.data as ArticleList[] | undefined
 ---
 
 <BaseLayout pageTitle={pageTitle}>
@@ -52,34 +31,10 @@ const articles = response?.data?.map((article) => {
       articles &&
         articles.map((article) => (
           <li>
-            <PostArticle>
-              <Fragment slot="title">{article.title}</Fragment>
-              <Fragment slot="category">
-                {article.category &&
-                  article.category.map((cat) => (
-                    <a href={`/category/${cat.categories_id.slug}`}>{cat.categories_id.name}</a>
-                  ))}
-              </Fragment>
-              <Fragment slot="date">{article.publish_date}</Fragment>
-              {/* Si catégorie vidéo */}
-              {article.category &&
-                article.category.find((category) => category.categories_id.slug === 'videos') &&
-                article.video_hash && <YouTubeIframe hash={article.video_hash} />}
-              {/* Si catégorie galerie */}
-              {/* Si catégorie journal */}
-              {article.content && <Fragment set:html={article.content} />}
-              <Fragment slot="footer">
-                {article.tags && (
-                  <ul class="post-tag-list">
-                    {article.tags.map((tag) => (
-                      <li>
-                        <a href={`/tag/${tag}`}>{tag}</a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </Fragment>
-            </PostArticle>
+            <ArticleCard
+              client:load
+              article={article}
+            />
           </li>
         ))
     }

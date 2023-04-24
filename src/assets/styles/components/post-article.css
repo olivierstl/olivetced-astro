@@ -70,10 +70,8 @@
 }
 
 .post-content iframe,
-.post-content .post-figure,
 .post-content img,
-.post-content .wp-block-image,
-.post-content .wp-block-embed {
+.post-content .photo-gallery {
   grid-column: 1 / span 3;
 }
 

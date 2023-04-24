@@ -4419,8 +4419,9 @@ export type MyCollections = {
   tags: components['schemas']['ItemsTags']
 }
 
-export interface ArticleList extends MyCollections.articles {
-  tags: { tags_id: MyCollections.tags }[]
-  photo_gallery: { directus_files_id: components['schemas']['Files'] }[]
-  category: MyCollections.categories
+export type DirectusFile = components['schemas']['Files']
+
+export type ArticleList = Omit<MyCollections['articles'], 'tags' | 'photo_gallery'> & {
+  tags?: { tags_id: components['schemas']['ItemsTags'] }[]
+  photo_gallery?: { directus_files_id: components['schemas']['Files'] }[]
 }
