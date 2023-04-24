@@ -12,6 +12,10 @@
 
     <!-- Content -->
     <div class="post-content layout-grid-wrapper-article">
+      <YouTubeIframe
+        v-if="article.category.slug === 'videos' && article.video_hash"
+        :hash="article.video_hash"
+      />
       <div v-html="article.content" />
     </div>
 
@@ -36,6 +40,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDateText } from '@/utils/useDateFormat'
+
+import YouTubeIframe from '@/components/YouTubeIframe.vue'
 
 import type { ArticleList } from '@/types/my-collections'
 
