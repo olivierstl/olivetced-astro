@@ -5,6 +5,7 @@
   >
 
     <!-- Controls -->
+    <!-- Flèches prev & next -->
     <div
       v-if="slides.length > 1"
       class="carousel-arrow-controls"
@@ -38,6 +39,7 @@
       </button>
     </div>
 
+    <!-- Tablist conditionnel de thumbnails scrollable -->
     <div
       v-if="$slots.thumbnail"
       class="carousel-control hide-scrollbar"
@@ -105,20 +107,20 @@ import IconChevron from '@/components/icons/IconChevron.vue'
 import type { DirectusFile } from '@/types/my-collections'
 
 const props = defineProps<{
-  /** Array of the pictures to show */
+  /** Array de diapos à afficher */
   slides: DirectusFile[]
-  /** Index of the slide active by default */
+  /** Index de la diapo active par défaut */
   defaultSlideIndex?: number
 }>()
 
-/** Animation between slides */
+/** Animation des diapos */
 const currentCarouselTransition = ref<'slidein-left' | 'slidein-right'>('slidein-left')
 
-/** Index of the slide currently displayed */
+/** Index de la diapo actuellement affichée */
 const currentSlideIndex = ref(0)
 
 onBeforeMount(() => {
-  /** If defaultSlideIndex prop exist, init default slide display */
+  /** Si la prop defaultSlideIndex existe, initialise la slide par défaut */
   const slideIndex = props.defaultSlideIndex
 
   if (slideIndex) {
@@ -126,25 +128,25 @@ onBeforeMount(() => {
   }
 })
 
-/** Unique id for binding */
+/** Unique id pour les liaisons d'attributs */
 const uid = uuidv4()
 
 /** Get the slots to check which is on */
 const slots = useSlots()
 
-/** Set the index of the slide currently displayed  */
+/** Setter de l'index de la diapo affichée  */
 function setCurrentSlideIndex(index: number) {
   if (index !== currentSlideIndex.value) {
     if (slots.thumbnail) {
       scrollThumbnails(index)
     }
 
-    /** Set the new slide value */
+    /** Maj de l'index de la diapo courante */
     currentSlideIndex.value = index
   }
 }
 
-/** Find previous slide index and call setCurrentSlideIndex or focusTabIndex */
+/** Trouve l'index de la diapo précédente et appelle setCurrentSlideIndex ou focusTabIndex */
 function goToPreviousSlide(action?: 'focus' | null) {
   const prevTabIndex = currentSlideIndex.value === 0
     ? props.slides.length - 1
@@ -160,7 +162,7 @@ function goToPreviousSlide(action?: 'focus' | null) {
   }
 }
 
-/** Find next tab index and call setCurrentSlideIndex or focusTabIndex */
+/** Trouve l'index de la diapo suivante et appelle setCurrentSlideIndex ou focusTabIndex */
 function goToNextSlide(action?: 'focus' | null) {
   const nextTabIndex = currentSlideIndex.value === props.slides.length - 1
     ? 0
@@ -176,7 +178,7 @@ function goToNextSlide(action?: 'focus' | null) {
   }
 }
 
-/** Set focus to tab button at `index` */
+/** Place le focus sur le bouton de role tab à l'`index` */
 function focusTabIndex(index: number) {
   const tabElement = document.querySelector<HTMLElement>(`#control-tab-${uid}-${props.slides[index].id}`)
 
@@ -185,7 +187,7 @@ function focusTabIndex(index: number) {
   }
 }
 
-/** Handle auto scroll in tablist to always display selected tab */
+/** Gère le scroll auto dans le `tablist` pour afficher la `tab` selectionnée */
 function scrollThumbnails(index: number) {
   const tablistElem = document.querySelector(`#carousel-${uid} [role="tablist"]`) as HTMLElement
   const tabElem = document.querySelector(`#control-tab-${uid}-${props.slides[index].id}`) as HTMLElement
@@ -196,9 +198,9 @@ function scrollThumbnails(index: number) {
   }
 }
 
-/** Watch slide index to set right animation */
+/** Watch les changements de slide pour attribuer la bonne animation */
 watch(currentSlideIndex, (newValue, oldValue) => {
-    /** Use right transition */
+    /** Utilise la bonne transition */
     if(oldValue !== undefined) {
       if (
         (

@@ -24,8 +24,8 @@
       class="modal-lightbox"
     >
       <template v-slot:header>
-        <h1>
-          Lightbox
+        <h1 class="title-3">
+          Diaporama
         </h1>
       </template>
       <Carousel
