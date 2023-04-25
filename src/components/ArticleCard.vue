@@ -20,7 +20,10 @@
         v-if="article.category.slug === 'gallery' && gallery"
         :photos="gallery"
       />
-      <div v-html="article.content" />
+      <div
+        v-if="article.content"
+        v-html="article.content"
+      />
     </div>
 
     <!-- Footer -->
