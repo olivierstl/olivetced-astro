@@ -10,12 +10,12 @@
     minmax(var(--spacer-20), 1fr);
 }
 
-.layout-grid-wrapper-article {
+.layout-grid-wrapper-post {
   display: grid;
   grid-template-columns:
-    minmax(var(--width-gutter-article, var(--spacer-20)), 1fr)
+    minmax(var(--width-gutter-post, var(--spacer-20)), 1fr)
     minmax(auto, var(--screen-md))
-    minmax(var(--width-gutter-article, var(--spacer-20)), 1fr);
+    minmax(var(--width-gutter-post, var(--spacer-20)), 1fr);
 }
 
 [class*="layout-grid-wrapper"] > * {

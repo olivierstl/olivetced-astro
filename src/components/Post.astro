@@ -22,7 +22,7 @@ const articleDate = article.date_updated
 
 <article class="post">
   <!-- Header -->
-  <div class="post-header layout-grid-wrapper-article">
+  <div class="post-header layout-grid-wrapper-post">
     <h2 class="post-title">
       {article.title}
     </h2>
@@ -35,7 +35,7 @@ const articleDate = article.date_updated
   </div>
 
   <!-- Content -->
-  <div class="post-content layout-grid-wrapper-article">
+  <div class="post-content layout-grid-wrapper-post">
     <!-- Affichage article -->
     {
       article.category.slug === 'diary' && article.thumbnail && (
@@ -78,7 +78,7 @@ const articleDate = article.date_updated
   <!-- Footer -->
   {
     tags && (
-      <div class="post-footer layout-grid-wrapper-article">
+      <div class="post-footer layout-grid-wrapper-post">
         <ul class="post-tag-list">
           {tags.map((tag) => (
             <li>
