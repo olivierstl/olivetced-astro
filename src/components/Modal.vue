@@ -18,7 +18,7 @@
           <slot name="header" />
         </div>
         <button
-          class="button-square modal-close"
+          class="modal-button-close button-square"
           v-on:click="$emit('close-modal')"
         >
           <IconClose
@@ -91,7 +91,6 @@ onMounted(() => {
     /** Set up no scroll on document */
     const htmlElement = document.querySelector('html')
     htmlElement?.classList.toggle('noscroll')
-    htmlElement?.classList.toggle('modal-backdrop')
   }
 
   onClickOutside(dialogRef, () => emit('close-modal'))
@@ -105,7 +104,6 @@ onUnmounted(() => {
   /** Remove scrollock and backdrop */
   const htmlElement = document.querySelector('html')
   htmlElement?.classList.remove('noscroll')
-  htmlElement?.classList.remove('modal-backdrop')
 
   deactivate
 })

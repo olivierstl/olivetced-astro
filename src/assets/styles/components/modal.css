@@ -31,19 +31,14 @@
   background-color: var(--db-color-background-modal-header);
 }
 
-
-.modal-header {
-  flex-shrink: 0;
-}
-
-.modal .modal-close {
+.modal .modal-button-close {
   align-self: start;
   width: var(--size-modal-close-button);
   height: var(--size-modal-close-button);
   transition: background-color var(--transition-speed-default);
 }
 
-.modal .modal-close:focus {
+.modal .modal-button-close:focus {
   outline: var(--outline-focus);
   outline-offset: var(--offset-outline-focus-inset);
 }
