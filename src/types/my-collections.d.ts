@@ -468,6 +468,7 @@ export interface components {
       user_updated?: (string | components['schemas']['Users']) | null
       date_updated?: string | null
       title: string
+      slug: string
       /** Hash de vidéo YouTube à embed */
       video_hash?: string | null
       content?: string | null
@@ -4422,6 +4423,6 @@ export type MyCollections = {
 export type DirectusFile = components['schemas']['Files']
 
 export type ArticleList = Omit<MyCollections['articles'], 'tags' | 'photo_gallery'> & {
-  tags?: { tags_id: components['schemas']['ItemsTags'] }[]
+  tags?: components['schemas']['ItemsTags'][]
   photo_gallery?: { directus_files_id: components['schemas']['Files'] }[]
 }
