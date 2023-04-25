@@ -7,7 +7,7 @@
     >
       <button
         type="button"
-        class="button"
+        class="gallery-button content-cover"
         v-on:click="state.isModalOpen = !state.isModalOpen"
       >
         <picture class="gallery-picture">

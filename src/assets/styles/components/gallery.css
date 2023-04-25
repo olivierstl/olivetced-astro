@@ -10,6 +10,43 @@
   gap: var(--size-gutter);
 }
 
+.gallery-button {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+
+.gallery-button:hover::after,
+.gallery-button:focus::after {
+  opacity: 1;
+}
+
+.gallery-button img {
+  filter: blur(0px);
+  transition: filter var(--transition-speed-default), transform var(--transition-speed-default);
+}
+
+.gallery-button:hover img,
+.gallery-button:focus img {
+  filter: blur(1.5px);
+  transform: scale(1.025);
+}
+
+.gallery-button::after {
+  opacity: 0;
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-black-alpha-5);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='48' viewBox='0 96 960 960' width='48' fill='white'%3E%3Cpath d='M115.935 940.065v-308.13h68.13v192.021l543.891-543.891H535.935v-68.13h308.13v308.13h-68.13V328.044L232.044 871.935h192.021v68.13h-308.13Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: var(--spacer-80);
+  transition: opacity var(--transition-speed-default);
+}
+
 .gallery-item {
   margin-block-end: var(--size-gutter);
 }
