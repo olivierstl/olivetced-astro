@@ -31,6 +31,7 @@
   --font-family-content: var(--font-family-default);
 
   /* Font sizes */
+  --font-size-small: var(--font-size-14);
   --font-size-default: var(--font-size-16);
   --font-size-h1: var(--font-size-36);
   --font-size-h2: var(--font-size-28);
@@ -74,6 +75,7 @@
 @media screen and (min-width: 992px) {
   :root {
     /* Font sizes */
+    --font-size-small: var(--font-size-16);
     --font-size-default: var(--font-size-18);
     --font-size-h1: var(--font-size-40);
     --font-size-h2: var(--font-size-32);
@@ -163,4 +165,13 @@ a:visited, [class*="link"]:visited { color: var(--color-text-link-visited); }
 abbr {
   cursor: help;
   text-decoration: underline dotted;
+}
+
+.figcation {
+  text-align: center;
+  font-style: italic;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-medium);
+  color: var(--color-black-alpha-7);
+  font-size: var(--font-size-small);
 }

@@ -1,32 +1,77 @@
+/* Fonts et textes */
 .bold {
   font-weight: 700;
 }
-
 .italic {
   font-style: italic;
 }
-
 .uppercase {
   text-transform: uppercase;
 }
 
+.text-small {
+  font-size: var(--font-size-small);
+}
+
+/* Alignement */
+.text-center {
+  text-align: center;
+}
+.text-left {
+  text-align: left;
+}
+.text-right {
+  text-align: right;
+}
+.strikethrough,
+.line-through {
+  text-decoration: line-through;
+}
+
+/* Listes */
 .list-unstyled {
   list-style: none;
   padding: initial;
 }
-
-.text-center {
-  text-align: center;
-}
-
 .list {
   list-style: disc;
   list-style-position: inside;
   padding-left: var(--spacer-8);
 }
 
+/* El famoso clearfix (flashback ?) */
+.clearfix:after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+/* Helpers de rotation */
+.rotate-90 {
+  transform: rotate(90deg);
+}
 .rotate-180 {
   transform: rotate(180deg);
+}
+.rotate-270 {
+  transform: rotate(270deg);
+}
+
+/* Les enfants sont cropés resizés */
+.content-cover > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Masque la scrollbar */
+.hide-scrollbar {
+  -ms-overflow-style: none; /* Edge */
+  scrollbar-width: none; /* Firefox */
+  overflow-y: scroll;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
 }
 
 .visually-hidden {

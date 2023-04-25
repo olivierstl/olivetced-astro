@@ -62,6 +62,7 @@
   --black: #000;
 
   /* Alpha black */
+  --color-black-alpha-2: rgba(0, 0, 0, .2);
   --color-black-alpha-3: rgba(0, 0, 0, .3);
   --color-black-alpha-5: rgba(0, 0, 0, .5);
   --color-black-alpha-7: rgba(0, 0, 0, .7);
