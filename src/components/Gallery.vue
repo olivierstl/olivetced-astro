@@ -33,11 +33,11 @@
         :defaultSlideIndex="state.indexPhotoSelected"
       >
         <template v-slot:default="{ index }">
-          <figure>
+          <figure class="gallery-figure">
             <picture class="gallery-picture">
               <img :src="`${apiRoute}/assets/${photos[index].id}`" :alt="photos[index].title"/>
             </picture>
-            <figcaption>
+            <figcaption class="figcation gallery-figcation text-center">
               {{ photos[index].title }}
             </figcaption>
           </figure>
@@ -73,4 +73,5 @@ const apiRoute = import.meta.env.PUBLIC_DIRECTUS_URL
 
 <style>
 @import '@styles/components/gallery.css';
+@import '@styles/components/modal-lightbox.css';
 </style>

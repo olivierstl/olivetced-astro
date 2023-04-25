@@ -12,7 +12,7 @@
     >
       <button
         type="button"
-        class="button-primary button-square carousel-control carousel-button-prev"
+        class="button-secondary button-square carousel-control carousel-button-prev"
         v-on:click="goToPreviousSlide()"
       >
         <span class="visually-hidden">
@@ -25,7 +25,7 @@
       </button>
       <button
         type="button"
-        class="button-primary button-square carousel-control carousel-button-next"
+        class="button-secondary button-square carousel-control carousel-button-next"
         v-on:click="goToNextSlide()"
       >
         <span class="visually-hidden">
@@ -42,7 +42,7 @@
     <!-- Tablist conditionnel de thumbnails scrollable -->
     <div
       v-if="$slots.thumbnail"
-      class="carousel-control hide-scrollbar"
+      class="carousel-control"
       role="tablist"
     >
       <button
@@ -80,7 +80,7 @@
           v-show="index === currentSlideIndex"
           :id="`slide-${uid}-${slide.id}`"
           :key="`slide-${uid}-${slide.id}`"
-          class="carousel-slide content-cover"
+          class="carousel-slide"
           :tabindex="$slots.thumbnail && index === currentSlideIndex ? 0 : -1"
           :role="$slots.thumbnail ? 'tabpanel' : undefined"
         >

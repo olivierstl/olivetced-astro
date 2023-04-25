@@ -1,4 +1,128 @@
+.carousel {
+  --size-carousel-thumbnails: 6.25rem;
+  --width-gap-carousel-thumbnails: var(--spacer-12);
+  --outline-thumbnails: 2px solid var(--color-black-alpha-2);
 
+  display: grid;
+  grid-template-rows: 1fr;
+  row-gap: var(--spacer-28);
+  grid-auto-rows: auto;
+}
+
+.carousel-content,
+.carousel-arrow-controls {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.carousel-arrow-controls {
+  z-index: 1;
+  align-self: center;
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: space-between;
+}
+
+.carousel-arrow-controls .carousel-control {
+  height: var(--spacer-80);
+}
+
+.carousel-button-prev {
+  margin-inline-start: calc(var(--spacer-12) * -1);
+}
+.carousel-button-next {
+  margin-inline-end: calc(var(--spacer-12) * -1);
+}
+
+/* Liste des thumbnails */
+.carousel [role="tablist"] {
+  justify-self: center;
+  max-width: 100%;
+  display: flex;
+  gap: var(--width-gap-carousel-thumbnails);
+  overflow-x: scroll;
+  scroll-snap-type: x proximity;
+  padding-block-end: var(--spacer-12);
+}
+
+.carousel [role="tablist"] img {
+  display: block;
+}
+
+/* Boutons thumbnails */
+.carousel [role="tab"] {
+  flex: 0 0 auto;
+  cursor: pointer;
+  width: var(--size-carousel-thumbnails);
+  height: var(--size-carousel-thumbnails);
+
+  outline-offset: -2px;
+  padding: calc(var(--width-outline-focus) + var(--offset-outline-focus));
+  transition: opacity var(--transition-speed-default), transform var(--transition-speed-default);
+}
+
+.carousel [role="tab"]:not([aria-selected="true"]) {
+  opacity: .5;
+}
+
+.carousel [role="tab"]:hover,
+.carousel [role="tab"]:focus,
+.carousel [role="tab"][aria-selected="true"] {
+  opacity: 1;
+  transform: scale(.96);
+}
+
+.carousel [role="tab"][aria-selected="true"]:not(:focus) {
+  outline: var(--outline-thumbnails);
+}
+
+/* Contenu du carousel */
+.carousel-content {
+  height: 100%;
+  display: grid;
+  overflow: hidden;
+}
+
+.carousel-content > * {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.carousel-slide {
+  overflow: hidden;
+}
+
+.carousel-slide .gallery-figure {
+  height: 100%;
+  display: grid;
+}
+
+.carousel-slide .gallery-picture,
+.carousel-slide .gallery-figcation {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+
+.carousel-slide .gallery-picture {
+  display: grid;
+  place-content: center;
+  place-items: center;
+  overflow: hidden;
+}
+
+.carousel-slide .gallery-picture > * {
+  max-height: 100%;
+  width: auto;
+}
+
+.carousel-slide .gallery-figcation {
+  padding-inline: var(--spacer-8);
+  margin-block: var(--spacer-8);
+  background-color: var(--white);
+  align-self: end;
+  justify-self: center;
+}
 
 /* Transition de slider vue */
 .slidein-left-enter-from,
@@ -14,5 +138,5 @@
 .slidein-right-leave-active,
 .slidein-left-enter-active,
 .slidein-left-leave-active {
-  transition: transform var(--db-transition-speed-default);
+  transition: transform var(--transition-speed-default);
 }
