@@ -1,0 +1,92 @@
+---
+import Gallery from '@/components/Gallery.vue'
+import YouTubeIframe from '@/components/YouTubeIframe.astro'
+
+import { useDateText } from '@/utils/useDateFormat'
+
+import '@styles/components/post.css'
+
+const { article } = Astro.props
+
+/** Array de tags clean */
+const tags = article.tags?.map((tag) => tag.tags_id)
+
+/** Array de medias clean */
+const gallery = article.photo_gallery?.map((photo) => photo.directus_files_id)
+
+/** Date au bon format */
+const articleDate = article.date_updated
+  ? useDateText(article.date_updated)
+  : useDateText(article.date_created)
+---
+
+<article class="post">
+  <!-- Header -->
+  <div class="post-header layout-grid-wrapper-article">
+    <h2 class="post-title">
+      {article.title}
+    </h2>
+    <p class="post-infos">
+      Catégorie <a href={`/categories/${article.category.slug}`}>{article.category.name}</a> | <time
+      >
+        {articleDate}
+      </time>
+    </p>
+  </div>
+
+  <!-- Content -->
+  <div class="post-content layout-grid-wrapper-article">
+    <!-- Affichage article -->
+    {
+      article.category.slug === 'diary' && article.thumbnail && (
+        <picture class="post-hero content-cover">
+          <img
+            src={`https://directus-railway-production.up.railway.app/assets/${article.thumbnail}`}
+          />
+        </picture>
+      )
+    }
+    {
+      article.excerpt && (
+        <p
+          class="post-headline"
+          set:html={article.excerpt}
+        />
+      )
+    }
+
+    <!-- Affichage galerie & vidéo -->
+    {
+      article.category.slug === 'videos' && article.video_hash && (
+        <YouTubeIframe
+          v-if="article.category.slug === 'videos' && article.video_hash"
+          hash={article.video_hash}
+        />
+      )
+    }
+    {
+      article.category.slug === 'gallery' && gallery && (
+        <Gallery
+          client:load
+          photos={gallery}
+        />
+      )
+    }
+    {article.category.slug !== 'diary' && article.content && <div set:html={article.content} />}
+  </div>
+
+  <!-- Footer -->
+  {
+    tags && (
+      <div class="post-footer layout-grid-wrapper-article">
+        <ul class="post-tag-list">
+          {tags.map((tag) => (
+            <li>
+              <a href={`/tags/${tag.slug}`}>{tag.name}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</article>

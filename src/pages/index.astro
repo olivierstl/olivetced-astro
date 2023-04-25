@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import ArticleCard from '@/components/ArticleCard.vue'
+import Post from '@/components/Post.astro'
 
 import type { ArticleList } from '@/types/my-collections'
 import { getDirectusClient } from '@/utils/directus-toolbox'
@@ -31,10 +31,7 @@ const articles = response?.data as ArticleList[] | undefined
       articles &&
         articles.map((article) => (
           <li>
-            <ArticleCard
-              client:load
-              article={article}
-            />
+            <Post article={article} />
           </li>
         ))
     }
