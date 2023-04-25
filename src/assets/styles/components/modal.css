@@ -1,7 +1,20 @@
 :root {
+  /* Background colors */
+  --color-background-modal-backdrop: var(--color-black-alpha-7);
   --color-background-modal: white;
   --color-background-modal-header: transparent;
   --color-background-modal-footer: transparent;
+
+  /* Padding */
+  --padding-block-modal-header: 0px;
+  --padding-inline-modal-header: 0px;
+  --padding-block-modal-content: 0px;
+  --padding-inline-modal-content: 0px;
+  --padding-inline-modal-header: 0px;
+  --padding-block-modal-footer: 0px;
+  --padding-inline-modal-footer: 0px;
+
+  --border-radius-modal: 0px;
 
   --size-modal-close-button: var(--spacer-44);
 }
@@ -21,6 +34,7 @@
   display: grid;
   grid-template-rows: max-content 1fr max-content;
   overflow: auto;
+  border-radius: var(--border-radius-modal);
 }
 
 .modal-header {
@@ -28,7 +42,11 @@
   align-items: center;
   gap: 0 var(--spacer-16);
   grid-template-columns: 1fr auto;
-  background-color: var(--db-color-background-modal-header);
+  padding-inline: var(--padding-inline-modal-header);
+  padding-block: var(--padding-block-modal-header);
+  background-color: var(--color-background-modal-header);
+  border-top-left-radius: var(--border-radius-modal);
+  border-top-right-radius: var(--border-radius-modal);
 }
 
 .modal .modal-button-close {
@@ -46,9 +64,13 @@
 /* Modal content wrapper */
 .modal .modal-content {
   overflow: auto;
+  padding-inline: var(--padding-inline-modal-content);
+  padding-block: var(--padding-block-modal-content);
 }
 
 /* Modal footer wrapper */
 .modal .modal-footer {
   background-color: var(--color-background-modal-footer);
+  padding-inline: var(--padding-inline-modal-footer);
+  padding-block: var(--padding-block-modal-footer);
 }

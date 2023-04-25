@@ -111,7 +111,6 @@
   /* Transition speed */
   --transition-speed-default: .2s;
 
-  --color-background-modal-backdrop: var(--color-black-alpha-7);
   --color-background-image-placeholder: #E5E5E5;
 
   /* z-index */
