@@ -131,7 +131,7 @@ onBeforeMount(() => {
 /** Unique id pour les liaisons d'attributs */
 const uid = uuidv4()
 
-/** Get the slots to check which is on */
+/** Récupération des slots pour vérifier ceux qui existent */
 const slots = useSlots()
 
 /** Setter de l'index de la diapo affichée  */
