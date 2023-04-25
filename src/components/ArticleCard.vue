@@ -31,7 +31,6 @@
       v-if="tags"
       class="post-footer layout-grid-wrapper-article"
     >
-      <!-- {{  tags  }} -->
       <ul class="post-tag-list">
         <li
           v-for="tag in tags"
@@ -57,19 +56,19 @@ const props = defineProps<{
   article: ArticleList
 }>()
 
-/** Format the date correctly */
+/** Formattage de la date */
 const articleDate = computed(() => {
   return props.article.date_updated
     ? useDateText(props.article.date_updated)
     : useDateText(props.article.date_created)
 })
 
-/** */
+/** Array de tags clean */
 const tags = computed(() => {
   return props.article.tags?.map((tag) => tag.tags_id)
 })
 
-/** */
+/** Array de medias clean */
 const gallery = computed(() => {
   return props.article.photo_gallery?.map((photo) => photo.directus_files_id)
 })
@@ -78,5 +77,5 @@ const gallery = computed(() => {
 </script>
 
 <style>
-@import '@styles/components/post-article.css';
+@import '@styles/components/article-card.css';
 </style>
