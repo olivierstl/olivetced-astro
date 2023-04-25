@@ -21,7 +21,10 @@
           class="button-square modal-close"
           v-on:click="$emit('close-modal')"
         >
-          <IconClose class="icon" width="32" height="32" />
+          <IconClose
+            width="32"
+            height="32"
+          />
           <span class="visually-hidden">Fermer</span>
         </button>
       </div>
