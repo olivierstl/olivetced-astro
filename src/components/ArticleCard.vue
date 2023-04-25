@@ -12,18 +12,38 @@
 
     <!-- Content -->
     <div class="post-content layout-grid-wrapper-article">
-      <YouTubeIframe
-        v-if="article.category.slug === 'videos' && article.video_hash"
-        :hash="article.video_hash"
-      />
-      <Gallery
-        v-if="article.category.slug === 'gallery' && gallery"
-        :photos="gallery"
-      />
-      <div
-        v-if="article.content"
-        v-html="article.content"
-      />
+      <!-- Affichage article -->
+      <template v-if="article.category.slug === 'diary'">
+        <picture
+          v-if="article.thumbnail"
+          class="post-hero content-cover"
+          >
+          <img
+            :src="`https://directus-railway-production.up.railway.app/assets/${article.thumbnail}`"
+          />
+        </picture>
+        <p
+          class="post-headline"
+          v-if="article.excerpt"
+          v-html="article.excerpt"
+        />
+      </template>
+
+      <!-- Affichage galerie & vidéo -->
+      <template v-else>
+        <YouTubeIframe
+          v-if="article.category.slug === 'videos' && article.video_hash"
+          :hash="article.video_hash"
+        />
+        <Gallery
+          v-if="article.category.slug === 'gallery' && gallery"
+          :photos="gallery"
+        />
+        <div
+          v-if="article.content"
+          v-html="article.content"
+        />
+      </template>
     </div>
 
     <!-- Footer -->
