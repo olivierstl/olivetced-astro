@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Post from '@/components/Post.astro'
+
+import type { ArticleList } from '@/types/my-collections'
+import { getDirectusClient } from '@/utils/directus-toolbox'
+
+export async function getStaticPaths() {
+  const directus = await getDirectusClient()
+  const response = await directus.items('articles').readByQuery({
+    fields: ['*', 'tags.tags_id.*', 'category.*', 'photo_gallery.directus_files_id.*'],
+    filter: {
+      status: { _eq: 'published' }
+    }
+  })
+
+  const articles = response.data
+
+  return articles?.map((article) => {
+    return {
+      params: { slug: article.slug },
+      props: {
+        article: article
+      }
+    }
+  })
+}
+
+/** Données générées par getStaticPaths() */
+// const { slug } = Astro.params
+const { article } = Astro.props
+---
+
+<BaseLayout pageTitle={article.title}>
+  <h1>{article.title}</h1>
+  <Post article={article} />
+</BaseLayout>

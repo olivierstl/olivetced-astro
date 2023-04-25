@@ -1,0 +1,64 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Post from '@/components/Post.astro'
+
+import type { ArticleList } from '@/types/my-collections'
+import { getDirectusClient } from '@/utils/directus-toolbox'
+
+export async function getStaticPaths() {
+  const directus = await getDirectusClient()
+  const response = await directus.items('categories').readByQuery()
+
+  const categories = response.data
+
+  return categories?.map((category) => {
+    return {
+      params: { slug: category.slug },
+      props: {
+        category: category
+      }
+    }
+  })
+}
+
+const { category } = Astro.props
+
+const directus = await getDirectusClient()
+
+const response = await directus.items('articles').readByQuery({
+  fields: ['*', 'tags.tags_id.*', 'category.*', 'photo_gallery.directus_files_id.*'],
+  filter: {
+    category: {
+      id: {
+        _eq: category.id
+      }
+    }
+  },
+  sort: ['-date_created']
+})
+
+const articles = response?.data as ArticleList[] | undefined
+---
+
+<BaseLayout pageTitle={category.name}>
+  <!-- <ul>
+    {articles && articles.map((article) => <li>{JSON.stringify(article)}</li>)}
+  </ul> -->
+  <ul class="posts-list list-unstyled">
+    {
+      articles &&
+        articles.map((article) => (
+          <li>
+            <Post article={article} />
+          </li>
+        ))
+    }
+  </ul>
+
+  <style>
+    .posts-list {
+      display: grid;
+      row-gap: var(--spacer-80);
+    }
+  </style>
+</BaseLayout>

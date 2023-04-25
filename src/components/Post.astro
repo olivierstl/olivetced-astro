@@ -24,7 +24,7 @@ const articleDate = article.date_updated
   <!-- Header -->
   <div class="post-header layout-grid-wrapper-post">
     <h2 class="post-title">
-      {article.title}
+      <a href={`/posts/${article.slug}`}>{article.title}</a>
     </h2>
     <p class="post-infos">
       Catégorie <a href={`/categories/${article.category.slug}`}>{article.category.name}</a> | <time
