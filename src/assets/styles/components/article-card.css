@@ -1,17 +1,16 @@
-.post-article {
-  --width-gutter-article: var(--spacer-24);
-  --padding-block-article: var(--spacer-24);
+.post {
+  --width-gutter-post: var(--spacer-24);
+  --padding-block-post: var(--spacer-24);
 
-  --color-text-figcaption: var(--color-black-alpha-7);
-  --font-style-figcaption: italic;
-  --font-weight-figcaption: var(--font-weight-semibold);
-  --font-size-figcaption: var(--font-size-15);
+  --font-size-post-headline: var(--font-size-20);
+  --font-weight-post-headline: var(--font-weight-light);
+  --aspect-ratio-post-hero: 5/2;
 }
 
-.post-article {
+.post {
   display: grid;
   row-gap: var(--spacer-32);
-  padding-block: var(--padding-block-article);
+  padding-block: var(--padding-block-post);
 }
 
 
@@ -28,7 +27,7 @@
   width: 4px;
   top: calc(var(--spacer-6) * -1);
   bottom: calc(var(--spacer-4) * -1);
-  left: calc(var(--width-gutter-article) * -1);
+  left: calc(var(--width-gutter-post) * -1);
   background-color: var(--cherry);
 }
 
@@ -71,19 +70,22 @@
 
 .post-content iframe,
 .post-content img,
-.post-content .photo-gallery {
+.post-content .post-hero,
+.post-content .gallery {
   grid-column: 1 / span 3;
 }
 
-.post-figcaption,
-.wp-element-caption {
-  text-align: center;
-  color: var(--color-text-figcaption);
-  font-style: var(--font-style-figcaption);
-  font-weight: var(--font-weight-figcaption);
-  font-size: var(--font-size-figcaption);
-
+/* Image de hero*/
+.post-hero {
+  aspect-ratio: var(--aspect-ratio-post-hero);
+  overflow: hidden;
 }
+
+.post-headline {
+  font-size: var(--font-size-post-headline);
+  font-weight: var(--font-weight-post-headline);
+}
+
 
 
 /* Footer */
@@ -122,8 +124,10 @@
 
 
 @media screen and (min-width: 768px) {
-  .post-article {
-    --width-gutter-article: var(--spacer-44);
-    --padding-block-article: var(--spacer-32);
+  .post {
+    --width-gutter-post: var(--spacer-44);
+    --padding-block-post: var(--spacer-32);
+
+    --font-size-post-headline: var(--font-size-22);
   }
 }

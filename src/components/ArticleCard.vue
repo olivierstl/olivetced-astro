@@ -1,5 +1,5 @@
 <template>
-  <article class="post-article">
+  <article class="post">
     <!-- Header -->
     <div class="post-header layout-grid-wrapper-article">
       <h2 class="post-title">
