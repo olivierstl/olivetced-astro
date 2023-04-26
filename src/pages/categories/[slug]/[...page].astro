@@ -9,10 +9,10 @@ import { getDirectusClient } from '@/utils/directus-toolbox'
 
 // Types
 import type { Blogpost, PageResponse } from '@/types/my-collections'
-import type { PaginateFunction } from 'astro'
+import type { GetStaticPathsOptions } from 'astro'
 
 /** Génération des routes dynamiques */
-export async function getStaticPaths({ paginate }) {
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   const directus = await getDirectusClient()
 
   // Récupération des catégories
@@ -30,7 +30,9 @@ export async function getStaticPaths({ paginate }) {
 
   // Récupération des posts pour chaque catégorie
   return categories?.map((category) => {
-    const filteredArticles = articles?.filter((article) => article?.category.id === category.id)
+    const filteredArticles = articles?.filter(
+      (article) => article?.category.id === category.id
+    ) as Blogpost[]
 
     return paginate(filteredArticles, {
       params: { slug: category.slug },
