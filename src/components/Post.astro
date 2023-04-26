@@ -3,8 +3,13 @@ import Gallery from '@/components/Gallery.vue'
 import YouTubeIframe from '@/components/YouTubeIframe.astro'
 
 import { useDateText } from '@/utils/useDateFormat'
+import type { ArticleList } from '@/types/my-collections'
 
 import '@styles/components/post.css'
+
+export interface Props {
+  article: ArticleList
+}
 
 const { article } = Astro.props
 
