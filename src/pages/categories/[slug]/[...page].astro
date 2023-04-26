@@ -13,6 +13,7 @@ import type { GetStaticPathsOptions } from 'astro'
 
 /** Génération des routes dynamiques */
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const postPerPage: number = import.meta.env.PUBLIC_ITEMS_PER_PAGE
   const directus = await getDirectusClient()
 
   // Récupération des catégories
@@ -39,7 +40,7 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
     // Génération de la pagination
     return paginate(filteredArticles, {
       params: { slug: category.slug },
-      pageSize: 3
+      pageSize: postPerPage
     })
   })
 }
