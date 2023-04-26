@@ -32,7 +32,10 @@ const posts = response?.data as Blogpost[] | undefined
       posts &&
         posts.map((post) => (
           <li>
-            <Post post={post} />
+            <Post
+              post={post}
+              heading={3}
+            />
           </li>
         ))
     }

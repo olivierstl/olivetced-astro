@@ -9,10 +9,12 @@ import '@styles/components/post.css'
 
 export interface Props {
   post: Blogpost
+  heading?: number
 }
 
-const { post } = Astro.props
+const { post, heading = 2 } = Astro.props
 
+const Heading = `h${heading}`
 /** Array de tags clean */
 const tags = post.tags?.map((tag) => tag.tags_id)
 
@@ -28,9 +30,9 @@ const articleDate = post.date_updated
 <article class="post">
   <!-- Header -->
   <div class="post-header layout-grid-wrapper-post">
-    <h2 class="post-title">
+    <Heading class:list={['post-title']}>
       <a href={`/post/${post.slug}`}>{post.title}</a>
-    </h2>
+    </Heading>
     <p class="post-infos">
       Catégorie <a href={`/categories/${post.category.slug}`}>{post.category.name}</a> | <time>
         {articleDate}
