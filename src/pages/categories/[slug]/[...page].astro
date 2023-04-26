@@ -19,6 +19,7 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   const catResponse = await directus.items('categories').readByQuery()
   const categories = catResponse?.data
 
+  // Récupération des posts
   const postsResponse = await directus.items('articles').readByQuery({
     fields: ['*', 'tags.tags_id.*', 'category.*', 'photo_gallery.directus_files_id.*'],
     filter: {
@@ -30,10 +31,12 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 
   // Récupération des posts pour chaque catégorie
   return categories?.map((category) => {
+    // Filtrage des posts pour chaque catégorie
     const filteredArticles = articles?.filter(
       (article) => article?.category.id === category.id
     ) as Blogpost[]
 
+    // Génération de la pagination
     return paginate(filteredArticles, {
       params: { slug: category.slug },
       pageSize: 3
@@ -78,5 +81,6 @@ const pagesArr = Array.from(Array(page.lastPage).keys()).map((index) => {
       ))
     }
   </ul>
+
   {page.lastPage > 1 && <Pagination pages={pagesArr} />}
 </BaseLayout>
