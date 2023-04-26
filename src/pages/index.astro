@@ -8,6 +8,7 @@ import { getDirectusClient } from '@/utils/directus-toolbox'
 const pageTitle = `Accueil`
 
 const directus = await getDirectusClient()
+const postOnHome: number = import.meta.env.PUBLIC_ITEMS_ON_HOME
 
 // Pagination : https://docs.astro.build/fr/core-concepts/routing/#pagination
 const response = await directus.items('articles').readByQuery({
@@ -17,6 +18,7 @@ const response = await directus.items('articles').readByQuery({
       _in: ['published']
     }
   },
+  limit: postOnHome,
   sort: ['-date_created']
 })
 
@@ -27,6 +29,8 @@ const posts = response?.data as Blogpost[] | undefined
   <!-- <ul>
     {articles && articles.map((article) => <li>{JSON.stringify(article)}</li>)}
   </ul> -->
+  <h1>Accueil</h1>
+  <h2>Les derniers articles</h2>
   <ul class="posts-list list-unstyled">
     {
       posts &&
@@ -40,6 +44,14 @@ const posts = response?.data as Blogpost[] | undefined
         ))
     }
   </ul>
+  <div>
+    <a
+      href="/blog"
+      class="button-primary"
+    >
+      Voir plus d'articles
+    </a>
+  </div>
 
   <style>
     .posts-list {
