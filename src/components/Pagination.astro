@@ -1,0 +1,32 @@
+---
+export interface Props {
+  pages: {
+    url: string
+    isCurrent: boolean
+  }[]
+}
+
+const { pages } = Astro.props
+---
+
+<nav
+  class="pagination-wrapper"
+  aria-label="Pagination"
+>
+  <ol class="pagination list-unstyled">
+    {
+      pages?.map((page, index) => (
+        <li class="pagination-item">
+          <a
+            class="pagination-link"
+            href={`${page.url}`}
+            aria-current={page.isCurrent ? 'true' : undefined}
+          >
+            <span class="visually-hidden">Page</span>
+            {index + 1}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

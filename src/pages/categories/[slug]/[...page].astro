@@ -1,0 +1,80 @@
+---
+// Composants
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Post from '@/components/Post.astro'
+import Pagination from '@/components/Pagination.astro'
+
+// Utilitaires
+import { getDirectusClient } from '@/utils/directus-toolbox'
+
+// Types
+import type { Blogpost, PageResponse } from '@/types/my-collections'
+import type { PaginateFunction } from 'astro'
+
+/** Génération des routes dynamiques */
+export async function getStaticPaths({ paginate }) {
+  const directus = await getDirectusClient()
+
+  // Récupération des catégories
+  const catResponse = await directus.items('categories').readByQuery()
+  const categories = catResponse?.data
+
+  const postsResponse = await directus.items('articles').readByQuery({
+    fields: ['*', 'tags.tags_id.*', 'category.*', 'photo_gallery.directus_files_id.*'],
+    filter: {
+      status: { _eq: 'published' }
+    },
+    sort: ['-date_created']
+  })
+  const articles = postsResponse?.data as Blogpost[] | undefined
+
+  // Récupération des posts pour chaque catégorie
+  return categories?.map((category) => {
+    const filteredArticles = articles?.filter((article) => article?.category.id === category.id)
+
+    return paginate(filteredArticles, {
+      params: { slug: category.slug },
+      pageSize: 3
+    })
+  })
+}
+
+interface Page extends PageResponse {
+  data: Blogpost[]
+}
+export interface Props {
+  page: Page
+}
+
+const { page } = Astro.props
+const slug = Astro.params
+
+/** Titre de la page */
+const pageTitle =
+  page.lastPage === 1
+    ? `Catégorie ${page.data[0].category.name}`
+    : `Catégorie ${page.data[0].category.name} - page ${page.currentPage}`
+
+/** Chemin de l'url propre */
+const pathname = Astro.url.pathname.replace(page.currentPage.toString(), '')
+/** Pagination */
+const pagesArr = Array.from(Array(page.lastPage).keys()).map((index) => {
+  return {
+    url: `${pathname}${index !== 0 ? index + 1 : ''}`,
+    isCurrent: index + 1 === page.currentPage
+  }
+})
+---
+
+<BaseLayout pageTitle={pageTitle}>
+  <ul class="posts-list list-unstyled">
+    {
+      page.data?.map((article) => (
+        <li>
+          <Post article={article} />
+        </li>
+      ))
+    }
+  </ul>
+  {page.lastPage > 1 && <Pagination pages={pagesArr} />}
+</BaseLayout>

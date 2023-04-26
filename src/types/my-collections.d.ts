@@ -4422,7 +4422,32 @@ export type MyCollections = {
 
 export type DirectusFile = components['schemas']['Files']
 
+export type Category = components['schemas']['ItemsCategories']
+
 export type ArticleList = Omit<MyCollections['articles'], 'tags' | 'photo_gallery'> & {
   tags?: { tags_id: components['schemas']['ItemsTags'] }[]
   photo_gallery?: { directus_files_id: components['schemas']['Files'] }[]
+}
+
+export type PageResponse = {
+  /** Index of the first item in the page */
+  start: number
+  /** Index of the last item in the page */
+  end: number
+  /** Amount of items per page */
+  size: number
+  /** Total items across all pages */
+  total: number
+  /** Current page (starts at one, eq != index) */
+  currentPage: number
+  /** Last page (starts at one, eq != index) */
+  lastPage: number
+  url: {
+    /** url of the current page */
+    current: string
+    /** url of the next page */
+    next?: string
+    /** url of the previous page */
+    prev?: string
+  }
 }
