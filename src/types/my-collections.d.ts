@@ -4424,7 +4424,7 @@ export type DirectusFile = components['schemas']['Files']
 
 export type Category = components['schemas']['ItemsCategories']
 
-export type ArticleList = Omit<MyCollections['articles'], 'tags' | 'photo_gallery'> & {
+export type Blogpost = Omit<MyCollections['articles'], 'tags' | 'photo_gallery'> & {
   tags?: { tags_id: components['schemas']['ItemsTags'] }[]
   photo_gallery?: { directus_files_id: components['schemas']['Files'] }[]
 }
