@@ -1,9 +1,13 @@
 ---
+// Composants
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import Post from '@/components/Post.astro'
 
-import type { ArticleList } from '@/types/my-collections'
+// Utilitaires
 import { getDirectusClient } from '@/utils/directus-toolbox'
+
+// Types
+import type { Blogpost } from '@/types/my-collections'
 
 export async function getStaticPaths() {
   const directus = await getDirectusClient()
@@ -14,24 +18,28 @@ export async function getStaticPaths() {
     }
   })
 
-  const articles = response.data
+  const posts = response.data
 
-  return articles?.map((article) => {
+  return posts?.map((post) => {
     return {
-      params: { slug: article.slug },
+      params: { slug: post.slug },
       props: {
-        article: article
+        post: post
       }
     }
   })
 }
 
+export interface Props {
+  post: Blogpost
+}
+
 /** Données générées par getStaticPaths() */
 // const { slug } = Astro.params
-const { article } = Astro.props
+const { post } = Astro.props
 ---
 
-<BaseLayout pageTitle={article.title}>
-  <h1>{article.title}</h1>
-  <Post article={article} />
+<BaseLayout pageTitle={post.title}>
+  <h1>{post.title}</h1>
+  <Post post={post} />
 </BaseLayout>
