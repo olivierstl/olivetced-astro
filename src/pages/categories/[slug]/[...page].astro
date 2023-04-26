@@ -30,7 +30,6 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   })
   const articles = postsResponse?.data as Blogpost[] | undefined
 
-  // Récupération des posts pour chaque catégorie
   return categories?.map((category) => {
     // Filtrage des posts pour chaque catégorie
     const filteredArticles = articles?.filter(
