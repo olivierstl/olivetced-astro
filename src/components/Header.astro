@@ -1,28 +1,42 @@
 ---
 import Logo from '@/components/Logo.astro'
-import NavigationWrapper from '@/components/NavigationWrapper.vue'
+import NavigationMobileWrapper from '@/components/NavigationMobileWrapper.vue'
+import NavigationMenu from '@/components/NavigationMenu.astro'
+
+import ButtonTheme from '@/components/ButtonTheme.vue'
 
 import '@styles/components/header.css'
 
 const siteTitle = import.meta.env.PUBLIC_SITE_TITLE
 ---
 
-<header class="header layout-grid-wrapper-20">
-  <div class="header-content">
-    {/* Logo */}
-    <a
-      href="/"
-      class="logo-link"
-    >
-      <Logo size={60} />
-      <span class="visually-hidden">
-        {siteTitle}
-      </span>
-    </a>
+<header
+  class="header"
+  role="banner"
+>
+  {/* Logo */}
+  <a
+    href="/"
+    class="logo-link"
+    title={`${siteTitle} - Accueil`}
+  >
+    <Logo size={60} />
+  </a>
 
-    {/* Navigation */}
-    <NavigationWrapper client:load>
-      <p>Navigation content</p>
-    </NavigationWrapper>
-  </div>
+  {/* Navigation */}
+  <NavigationMobileWrapper client:load>
+    <NavigationMenu />
+
+    <ButtonTheme client:load />
+  </NavigationMobileWrapper>
+
+  <nav
+    class="navigation-desktop"
+    role="navigation"
+    aria-label="Navigation principale"
+  >
+    <NavigationMenu />
+  </nav>
+
+  <ButtonTheme client:load />
 </header>

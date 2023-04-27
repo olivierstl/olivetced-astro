@@ -1,0 +1,38 @@
+---
+import '@/assets/styles/components/navigation-menu.css'
+
+const nav = [
+  {
+    label: 'Accueil',
+    route: '/'
+  },
+  {
+    label: 'Blog',
+    route: '/blog'
+  }
+]
+---
+
+<ul class="navigation-menu navigation-list list-unstyled">
+  {
+    nav.map((item, index) => (
+      <li class="navigation-item">
+        <a
+          class="navigation-link"
+          href={item.route}
+          aria-current={
+            index === 0
+              ? Astro.url.pathname === item.route
+                ? 'page'
+                : undefined
+              : Astro.url.pathname.includes(item.route)
+              ? 'page'
+              : undefined
+          }
+        >
+          {item.label}
+        </a>
+      </li>
+    ))
+  }
+</ul>

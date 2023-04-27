@@ -1,12 +1,13 @@
 <template>
   <nav
-    class="navigation"
+    class="navigation-mobile"
     role="navigation"
+    aria-label="Navigation principale"
   >
     <!-- Mobile navigation -->
     <button
       type="button"
-      class="button-primary navigation-button"
+      class="button-secondary navigation-button"
       v-on:click="state.isModalOpen = !state.isModalOpen"
     >
       <span>menu</span>
@@ -33,9 +34,7 @@
     </Teleport>
 
     <!-- Menu desktop -->
-    <div class="menu-desktop">
-      <slot />
-    </div>
+    <slot />
 
   </nav>
 </template>
@@ -52,5 +51,5 @@ const state = reactive({
 </script>
 
 <style>
-@import '@styles/components/navigation-wrapper.css';
+@import '@styles/components/navigation-mobile-wrapper.css';
 </style>

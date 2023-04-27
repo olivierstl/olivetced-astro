@@ -22,7 +22,7 @@
   --height-button-default: var(--spacer-40);
   --height-button-small: var(--spacer-32);
 
-  --border-radius-button-default: 0;
+  --border-radius-button-default: 4px;
 
   /* Full */
   /* Primary */

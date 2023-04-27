@@ -1,0 +1,44 @@
+:root {
+  --font-size-navigation: var(--font-size-18);
+  --font-weight-navigation: var(--font-weight-bold);
+  --color-text-navigation: var(--black);
+
+  --width-navigation-link-cursor: 4px;
+}
+
+.navigation-menu .navigation-list {
+  font-size: var(--font-size-navigation);
+  display: grid;
+  gap: var(--spacer-8);
+}
+
+.navigation-menu .navigation-item {
+  position: relative;
+  padding-inline: var(--spacer-20);
+}
+
+.navigation-menu .navigation-link:visited,
+.navigation-menu .navigation-link:active,
+.navigation-menu .navigation-link {
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: var(--font-weight-navigation);
+  color: var(--color-text-navigation);
+}
+
+.navigation-menu .navigation-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 100%;
+  width: var(--width-navigation-link-cursor);
+  background-color: var(--cherry);
+  transform: translateX(calc(var(--width-navigation-link-cursor) * -1));
+  transition: transform var(--transition-speed-default);
+}
+
+.navigation-menu .navigation-link[aria-current='page']::before,
+.navigation-menu .navigation-link:hover::before,
+.navigation-menu .navigation-link:focus::before {
+  transform: translateX(0);
+}
