@@ -29,7 +29,7 @@ const articleDate = post.date_updated
 
 <article class="post">
   <!-- Header -->
-  <div class="post-header layout-grid-wrapper-post">
+  <div class="post-header">
     <Heading class:list={['post-title']}>
       <a href={`/post/${post.slug}`}>{post.title}</a>
     </Heading>
@@ -51,9 +51,9 @@ const articleDate = post.date_updated
 
   <!-- Content -->
   <div class="post-content layout-grid-wrapper-post">
-    <!-- Affichage post -->
+    <!-- Affichage Miniature -->
     {
-      post.category.slug === 'diary' && post.thumbnail && (
+      post.thumbnail && (
         <picture class="post-hero content-cover">
           <img
             src={`https://directus-railway-production.up.railway.app/assets/${post.thumbnail}`}
@@ -61,6 +61,28 @@ const articleDate = post.date_updated
         </picture>
       )
     }
+
+    <!-- Vidéo YT -->
+    {
+      post.video_hash && (
+        <YouTubeIframe
+          v-if="post.category.slug === 'videos' && post.video_hash"
+          hash={post.video_hash}
+        />
+      )
+    }
+
+    <!-- Galerie photo -->
+    {
+      gallery && gallery.length > 0 && (
+        <Gallery
+          client:load
+          photos={gallery}
+        />
+      )
+    }
+
+    <!-- Chapeau -->
     {
       post.excerpt && (
         <p
@@ -69,35 +91,21 @@ const articleDate = post.date_updated
         />
       )
     }
-
-    <!-- Affichage galerie & vidéo -->
-    {
-      post.category.slug === 'videos' && post.video_hash && (
-        <YouTubeIframe
-          v-if="post.category.slug === 'videos' && post.video_hash"
-          hash={post.video_hash}
-        />
-      )
-    }
-    {
-      post.category.slug === 'gallery' && gallery && (
-        <Gallery
-          client:load
-          photos={gallery}
-        />
-      )
-    }
-    {post.category.slug !== 'diary' && post.content && <div set:html={post.content} />}
   </div>
 
   <!-- Footer -->
   {
-    tags && (
+    tags && tags.length > 0 && (
       <div class="post-footer layout-grid-wrapper-post">
         <ul class="post-tag-list">
           {tags.map((tag) => (
             <li>
-              <a href={`/tags/${tag.slug}`}>{tag.name}</a>
+              <a
+                class="link"
+                href={`/tags/${tag.slug}`}
+              >
+                {tag.name}
+              </a>
             </li>
           ))}
         </ul>

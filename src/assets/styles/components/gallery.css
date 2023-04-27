@@ -1,13 +1,17 @@
 .gallery {
-  --size-gutter: var(--spacer-24);
+  --size-gutter-gallery: var(--spacer-16);
+  --border-radius-ballery-button: 4px;
+
+  display: grid;
+  row-gap: var(--size-gutter-gallery);
 
   /* display: grid;
   grid-gap: 30px;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   grid-auto-rows: 250px;
   grid-auto-flow: column dense; */
-  column-count: 2;
-  gap: var(--size-gutter);
+  /* column-count: 2;
+  gap: var(--size-gutter); */
 }
 
 .gallery-button {
@@ -15,6 +19,7 @@
   position: relative;
   cursor: pointer;
   overflow: hidden;
+  border-radius: var(--border-radius-ballery-button);
 }
 
 
@@ -45,10 +50,6 @@
   background-position: center;
   background-size: var(--spacer-80);
   transition: opacity var(--transition-speed-default);
-}
-
-.gallery-item {
-  margin-block-end: var(--size-gutter);
 }
 
 .gallery-picture,
