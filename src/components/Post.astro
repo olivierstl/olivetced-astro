@@ -33,9 +33,18 @@ const articleDate = post.date_updated
     <Heading class:list={['post-title']}>
       <a href={`/post/${post.slug}`}>{post.title}</a>
     </Heading>
-    <p class="post-infos">
-      Catégorie <a href={`/categories/${post.category.slug}`}>{post.category.name}</a> | <time>
-        {articleDate}
+    <p class="post-infos text-small post-category">
+      Catégorie&nbsp;: <a
+        class="link"
+        href={`/categories/${post.category.slug}`}
+      >
+        {post.category.name}
+      </a>
+    </p>
+    <p class="post-infos text-small post-date">
+      <time class="post-time">
+        <span class="day">{articleDate.day}</span>
+        <span class="month">{articleDate.month}</span>
       </time>
     </p>
   </div>
