@@ -68,8 +68,8 @@
   --color-text-h5: var(--black);
   --color-text-h6: var(--black);
   --color-text-link: var(--cherry);
-  --color-text-link-active: red;
-  --color-text-link-visited: purple;
+  --color-text-link-active: var(--red);
+  --color-text-link-visited: var(--blue-gray);
 }
 
 @media screen and (min-width: 992px) {
@@ -149,7 +149,7 @@ h6,
   color: var(--color-text-h6);
 }
 
-a, [class*="link"] {
+[class*="link"] {
   color: var(--color-text-link);
   text-decoration: var(--text-decoration-link);
 }
@@ -159,8 +159,8 @@ a:focus, [class*="link"]:focus {
   text-decoration: var(--text-decoration-link-hover);
 }
 
-a:active, [class*="link"]:active { color: var(--color-text-link-active); }
-a:visited, [class*="link"]:visited { color: var(--color-text-link-visited); }
+[class*="link"]:active { color: var(--color-text-link-active); }
+[class*="link"]:visited { color: var(--color-text-link-visited); }
 
 abbr {
   cursor: help;

@@ -116,3 +116,19 @@
   overflow: hidden;
 }
 
+.title-bordered {
+  position: relative;
+}
+
+.title-bordered::before {
+  content: '';
+  position: absolute;
+  width: 4px;
+  top: calc(var(--spacer-6) * -1);
+  bottom: calc(var(--spacer-4) * -1);
+  left: calc(var(--spacer-20) * -1);
+  background-color: var(--cherry);
+}
+
+
+
