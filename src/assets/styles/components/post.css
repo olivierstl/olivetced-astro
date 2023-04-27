@@ -1,3 +1,7 @@
+:root {
+  --gap-list-posts: var(--spacer-64);
+}
+
 .post {
   --width-gutter-post: var(--spacer-24);
   --padding-block-post: var(--spacer-16) var(--spacer-24);
@@ -7,14 +11,17 @@
   --aspect-ratio-post-hero: 5/2;
   --border-radius-post: 4px;
   --box-shadow-post: 0px 1px 1px rgba(0,0,0,.08);
+
+}
+
+.posts-list {
+  display: grid;
+  row-gap: var(--gap-list-posts);
 }
 
 .post {
-  /* display: grid;
-  row-gap: var(--spacer-32); */
   padding-block: var(--padding-block-post);
   background-color: white;
-  margin-bottom: var(--spacer-64);
   border-radius: var(--border-radius-post);
   box-shadow: var(--box-shadow-post);
 }
@@ -161,10 +168,15 @@
 
 
 @media screen and (min-width: 768px) {
+  :root {
+    --gap-list-posts: var(--spacer-80);
+  }
+
   .post {
     --width-gutter-post: var(--spacer-44);
     --padding-block-post: var(--spacer-32);
 
     --font-size-post-headline: var(--font-size-22);
+
   }
 }
