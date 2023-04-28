@@ -53,10 +53,19 @@
   --color-text-button-ghost-primary-hover: var(--color-primary-dark);
   /* Secondary ghost */
   --color-text-button-ghost-secondary: var(--color-secondary);
-  --color-text-button-ghost-secondary-hover: var(--color-secondary-dark);
+  --color-text-button-ghost-secondary-hover: var(--color-secondary);
   /* Neutral ghost */
-  --color-text-button-ghost-neutral: var(--color-neutral-light);
+  --color-text-button-ghost-neutral: var(--color-neutral);
   --color-text-button-ghost-neutral-hover: var(--color-neutral-dark);
+}
+
+.theme-dark {
+  /* Secondary ghost */
+  --color-text-button-ghost-secondary: var(--color-secondary-light);
+  --color-text-button-ghost-secondary-hover: var(--color-secondary-light);
+  /* Neutral ghost */
+  --color-text-button-ghost-neutral: var(--color-neutral);
+  --color-text-button-ghost-neutral-hover: var(--color-neutral-light);
 }
 
 [class*="button-"] {

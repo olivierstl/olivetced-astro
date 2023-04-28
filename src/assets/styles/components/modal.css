@@ -1,7 +1,5 @@
 :root {
   /* Background colors */
-  --color-background-modal-backdrop: var(--color-black-alpha-7);
-  --color-background-modal: white;
   --color-background-modal-header: transparent;
   --color-background-modal-footer: transparent;
 

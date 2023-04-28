@@ -22,6 +22,10 @@
   grid-column: 2;
 }
 
+.body {
+  background-color: var(--color-background-body);
+}
+
 .main {
   padding-block: var(--padding-block-main);
 }

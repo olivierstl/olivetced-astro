@@ -11,10 +11,6 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  background-color: var(--snow);
-}
-
 *:focus {
   outline: var(--outline-focus);
   outline-offset: var(--offset-outline-focus);

@@ -60,16 +60,15 @@
   --text-decoration-link-hover: none;
 
   /* Colors */
-  --color-text-default: var(--black);
+  /* Décommenter pour personnaliser une ou plusieurs couleurs */
+  /*
   --color-text-h1: var(--black);
   --color-text-h2: var(--black);
   --color-text-h3: var(--black);
   --color-text-h4: var(--black);
   --color-text-h5: var(--black);
   --color-text-h6: var(--black);
-  --color-text-link: var(--cherry);
-  --color-text-link-active: var(--red);
-  --color-text-link-visited: var(--blue-gray);
+  */
 }
 
 @media screen and (min-width: 992px) {
@@ -87,7 +86,6 @@
 }
 
 
-
 body {
   font-family: var(--font-family-default);
   font-size: var(--font-size-default);
@@ -101,7 +99,7 @@ h1,
   font-size: var(--font-size-h1);
   font-weight: var(--font-weight-h1);
   line-height: var(--line-height-h1);
-  color: var(--color-text-h1);
+  color: var(--color-text-h1, var(--color-text-headings-default));
 }
 
 h2,
@@ -110,7 +108,7 @@ h2,
   font-size: var(--font-size-h2);
   font-weight: var(--font-weight-h2);
   line-height: var(--line-height-h2);
-  color: var(--color-text-h2);
+  color: var(--color-text-h2, var(--color-text-headings-default));
 }
 
 h3,
@@ -119,7 +117,7 @@ h3,
   font-size: var(--font-size-h3);
   font-weight: var(--font-weight-h3);
   line-height: var(--line-height-h3);
-  color: var(--color-text-h3);
+  color: var(--color-text-h3, var(--color-text-headings-default));
 }
 
 h4,
@@ -128,7 +126,7 @@ h4,
   font-size: var(--font-size-h4);
   font-weight: var(--font-weight-h4);
   line-height: var(--line-height-h4);
-  color: var(--color-text-h4);
+  color: var(--color-text-h4, var(--color-text-headings-default));
 }
 
 h5,
@@ -137,7 +135,7 @@ h5,
   font-size: var(--font-size-h5);
   font-weight: var(--font-weight-h5);
   line-height: var(--line-height-h5);
-  color: var(--color-text-h5);
+  color: var(--color-text-h5, var(--color-text-headings-default));
 }
 
 h6,
@@ -146,7 +144,7 @@ h6,
   font-size: var(--font-size-h6);
   font-weight: var(--font-weight-h6);
   line-height: var(--line-height-h6);
-  color: var(--color-text-h6);
+  color: var(--color-text-h6, var(--color-text-headings-default));
 }
 
 [class*="link"] {
@@ -158,6 +156,9 @@ a:hover, [class*="link"]:hover,
 a:focus, [class*="link"]:focus {
   text-decoration: var(--text-decoration-link-hover);
 }
+
+a:hover, [class*="link"]:hover { color: var(--color-text-link-hover); }
+a:hover, [class*="link"]:focus { color: var(--color-text-link-focus); }
 
 [class*="link"]:active { color: var(--color-text-link-active); }
 [class*="link"]:visited { color: var(--color-text-link-visited); }
