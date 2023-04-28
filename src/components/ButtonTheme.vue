@@ -20,7 +20,7 @@ function switchTheme() {
 
 onMounted(() => {
   /** Récupération du theme enregistré */
-  const theme = localStorage.getItem('theme')
+  const theme = localStorage.getItem('theme') as 'theme-light' | 'theme-dark' | null
 
   // Si pas de theme enregistré, on enregistre celui du navigateur
   if (!theme) {
@@ -28,7 +28,7 @@ onMounted(() => {
       ? setTheme('theme-dark')
       : setTheme('theme-light')
   } else {
-    document.body.className = theme
+    setTheme(theme)
   }
 })
 </script>
