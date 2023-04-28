@@ -23,20 +23,22 @@ const siteTitle = import.meta.env.PUBLIC_SITE_TITLE
     <Logo size={60} />
   </a>
 
-  {/* Navigation */}
-  <NavigationMobileWrapper client:load>
-    <NavigationMenu />
-
-    <ButtonTheme client:load />
-  </NavigationMobileWrapper>
-
   <nav
-    class="navigation-desktop"
+    class="navigation"
     role="navigation"
     aria-label="Navigation principale"
   >
+    {/* Navigation */}
+    <NavigationMobileWrapper client:visible>
+      <NavigationMenu />
+
+      <ButtonTheme client:visible />
+    </NavigationMobileWrapper>
+
     <NavigationMenu />
   </nav>
 
-  <ButtonTheme client:load />
+  <div class="sub-navigation">
+    <ButtonTheme client:load />
+  </div>
 </header>

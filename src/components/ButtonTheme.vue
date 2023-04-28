@@ -1,7 +1,7 @@
 <template>
   <button
     type="button"
-    class="button-theme button-small button-ghost-neutral"
+    class="button-theme button-small button-link"
     v-on:click="switchTheme"
   >
     Changer de theme

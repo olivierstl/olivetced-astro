@@ -1,0 +1,24 @@
+.modal-menu {
+  /* --color-background-modal: var(--cherry); */
+  --width-max-modal-menu: 18rem;
+  --padding-inline-modal-header: var(--spacer-20) var(--spacer-8);
+  --padding-block-modal-header: var(--spacer-8);
+  --padding-inline-modal-content: var(--spacer-20);
+  --padding-block-modal-content: var(--spacer-48) var(--spacer-16);
+
+  /* color: white; */
+  display: grid;
+  grid-template-columns: minmax(var(--spacer-32), 1fr) minmax(auto, var(--width-max-modal-menu));
+}
+
+.modal-menu .modal {
+  grid-column: 2;
+}
+
+.modal-menu .modal-content {
+  padding-block-start: var(--spacer-32);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* padding-inline: var(--padding-inline-modal-menu); */
+}

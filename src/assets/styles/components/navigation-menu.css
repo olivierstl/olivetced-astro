@@ -1,44 +1,61 @@
 :root {
-  --font-size-navigation: var(--font-size-18);
-  --font-weight-navigation: var(--font-weight-bold);
-  --color-text-navigation: var(--black);
+  --font-size-navigation-menu: var(--font-size-18);
+  --font-weight-navigation-menu: var(--font-weight-medium);
+  --color-text-navigation-menu: var(--black);
 
-  --width-navigation-link-cursor: 4px;
+  --gap-navigation-menu-items: var(--spacer-12);
+
+  --width-navigation-menu-link-cursor: 4px;
+  --color-navigation-menu-link-cursor: var(--color-primary);
 }
 
-.navigation-menu .navigation-list {
-  font-size: var(--font-size-navigation);
+.theme-dark {
+  --color-text-navigation-menu: var(--white);
+  --color-navigation-menu-link-cursor: var(--color-primary-dark);
+}
+
+.navigation-menu {
+  position: relative;
+  font-size: var(--font-size-navigation-menu);
   display: grid;
-  gap: var(--spacer-8);
+  gap: var(--gap-navigation-menu-items);
 }
 
 .navigation-menu .navigation-item {
   position: relative;
-  padding-inline: var(--spacer-20);
 }
 
+/* Passe outre les styles de `*='link-'` */
 .navigation-menu .navigation-link:visited,
 .navigation-menu .navigation-link:active,
 .navigation-menu .navigation-link {
   text-decoration: none;
-  text-transform: uppercase;
-  font-weight: var(--font-weight-navigation);
-  color: var(--color-text-navigation);
+  color: var(--color-text-navigation-menu);
 }
 
+.navigation-menu .navigation-link {
+  font-weight: var(--font-weight-navigation-menu);
+  display: grid;
+  place-items: start;
+  grid-auto-flow: column;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--spacer-18);
+  line-height: var(--line-height-large);
+  /* Pour l'outline au focus */
+  border-radius: 2px;
+}
+
+/* Curseur de l'élément courant */
 .navigation-menu .navigation-link::before {
   content: '';
-  position: absolute;
-  left: 0;
   height: 100%;
-  width: var(--width-navigation-link-cursor);
-  background-color: var(--cherry);
-  transform: translateX(calc(var(--width-navigation-link-cursor) * -1));
-  transition: transform var(--transition-speed-default);
+  width: 0px;
+  background-color: var(--color-navigation-menu-link-cursor);
+  transition: width var(--transition-speed-default);
 }
 
 .navigation-menu .navigation-link[aria-current='page']::before,
 .navigation-menu .navigation-link:hover::before,
 .navigation-menu .navigation-link:focus::before {
-  transform: translateX(0);
+  width: var(--width-navigation-menu-link-cursor);
 }
