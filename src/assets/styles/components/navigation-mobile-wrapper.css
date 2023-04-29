@@ -7,6 +7,7 @@
   border-radius: 0;
   justify-items: center;
   align-content: end;
+  grid-auto-flow: row;
   padding-inline: var(--padding-inline-button-navigation);
   padding-block: var(--padding-block-button-navigation);
   margin-bottom: calc(var(--spacer-10) * -1);

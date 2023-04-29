@@ -34,6 +34,10 @@
 
 
 @media screen and (max-width: 1199px) {
+  .header {
+    border-bottom: 2px solid var(--color-stone-200);
+  }
+
   .logo-link,
   .navigation {
     grid-row: 1;
@@ -47,7 +51,7 @@
 
   .navigation {
     display: grid;
-    justify-items: end;
+    justify-self: end;
   }
 
   /* Masque le menu desktop */
@@ -62,8 +66,8 @@
 @media screen and (min-width: 1200px) {
   :root {
     --height-header: 100vh;
-    --width-header: 16rem;
-    --size-logo: 6.25rem;
+    --width-header: 12rem;
+    --size-logo: 5rem;
 
     --padding-inline-header: var(--spacer-20);
     --padding-block-header: var(--spacer-20) var(--spacer-32);
@@ -79,6 +83,7 @@
     grid-auto-flow: row;
     row-gap: var(--spacer-64);
     padding-block: var(--spacer-40);
+    border-right: 1px solid var(--color-stone-200);
   }
 
   .logo-link {

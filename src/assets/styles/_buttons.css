@@ -1,6 +1,7 @@
 :root {
   /* Font-family */
-  --font-family-button: var(--font-family-serif);
+  --font-family-button: var(--font-family-default);
+  --font-family-text-button: var(--font-family-default);
 
   /* Font size */
   --font-size-button-default: var(--font-size-16);
@@ -78,7 +79,9 @@
   font-weight: var(--font-weight-button-default);
   border-radius: var(--border-radius-button-default);
   display: inline-grid;
-  place-content: center;
+  grid-auto-flow: column;
+  /* place-content: center; */
+  align-items: center;
   min-height: var(--height-button-default);
   padding-inline: var(--padding-inline-button-default);
   transition: background-color var(--transition-speed-default), color var(--transition-speed-default);
@@ -129,6 +132,7 @@
 .button-primary:hover,
 .button-primary:focus {
   background-color: var(--color-background-button-primary-hover);
+  color: var(--color-text-button-primary-hover);
 }
 
 .button-secondary {
@@ -139,6 +143,7 @@
 .button-secondary:hover,
 .button-secondary:focus {
   background-color: var(--color-background-button-secondary-hover);
+  color: var(--color-text-button-secondary-hover);
 }
 
 .button-neutral {
@@ -149,6 +154,7 @@
 .button-neutral:hover,
 .button-neutral:focus {
   background-color: var(--color-background-button-neutral-hover);
+  color: var(--color-text-button-neutral-hover);
 }
 
 
@@ -203,6 +209,7 @@
 
 /* Button links variants */
 [class*="button-link"] {
+  font-family: var(--font-family-text-button);
   text-decoration: var(--text-decoration-link);
   padding: 0;
 }

@@ -29,19 +29,11 @@ const articleDate = post.date_updated
 
 <article class="post">
   <!-- Header -->
-  <div class="post-header">
-    <Heading class:list={['post-title']}>
+  <div class="post-header layout-grid-wrapper-post">
+    <Heading class:list={['post-title title-3']}>
       <a href={`/blog/post/${post.slug}`}>{post.title}</a>
     </Heading>
-    <p class="post-infos text-small post-category">
-      Catégorie&nbsp;: <a
-        class="link"
-        href={`/categories/${post.category.slug}`}
-      >
-        {post.category.name}
-      </a>
-    </p>
-    <p class="post-infos text-small post-date">
+    <p class="text-small post-date">
       <time class="post-time">
         <span class="day">{articleDate.day}</span>
         <span class="month">{articleDate.month}</span>
@@ -94,22 +86,34 @@ const articleDate = post.date_updated
   </div>
 
   <!-- Footer -->
-  {
-    tags && tags.length > 0 && (
-      <div class="post-footer layout-grid-wrapper-post">
-        <ul class="post-tag-list">
-          {tags.map((tag) => (
-            <li>
-              <a
-                class="link"
-                href={`/tags/${tag.slug}`}
-              >
-                {tag.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    )
-  }
+  <div class="post-footer layout-grid-wrapper-post">
+    <p class="post-info text-small post-category">
+      Catégorie&nbsp;:{' '}
+      <a
+        class="link"
+        href={`/categories/${post.category.slug}`}
+      >
+        {post.category.name}
+      </a>
+    </p>
+    {
+      tags && tags.length > 0 && (
+        <div class="tags">
+          <p class="post-info text-small">Tags&nbsp;:</p>
+          <ul class="post-tag-list text-small">
+            {tags.map((tag) => (
+              <li>
+                <a
+                  class="link"
+                  href={`/tags/${tag.slug}`}
+                >
+                  {tag.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
 </article>

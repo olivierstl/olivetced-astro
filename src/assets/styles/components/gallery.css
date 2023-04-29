@@ -1,6 +1,6 @@
 .gallery {
-  --size-gutter-gallery: var(--spacer-16);
-  --border-radius-ballery-button: 4px;
+  --size-gutter-gallery: var(--spacer-4);
+  --border-radius-ballery-button: 0px;
 
   display: grid;
   row-gap: var(--size-gutter-gallery);

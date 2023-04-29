@@ -65,7 +65,8 @@
 
   /* Cherry */
   --color-cherry-25: #FFFBFC;
-  --color-cherry-50: #fff1f2;
+  --color-cherry-50: #f6eded;
+  --color-cherry-75: #fffafa;
   --color-cherry-100: #ffe4e6;
   --color-cherry-200: #fecdd3;
   --color-cherry-300: #fda4af;
@@ -148,6 +149,7 @@
   --font-size-14: 0.875rem;
   --font-size-15: 0.9375rem;
   --font-size-16: 1rem;
+  --font-size-17: 1.0625rem;
   --font-size-18: 1.125rem;
   --font-size-20: 1.25rem;
   --font-size-22: 1.375rem;
@@ -193,8 +195,8 @@
 
   /* Semantic */
   --color-primary-light: var(--color-cherry-600);
-  --color-primary: var(--color-cherry-800);
-  --color-primary-dark: var(--color-cherry-900);
+  --color-primary: var(--color-cherry-700);
+  --color-primary-dark: var(--color-cherry-800);
   --color-on-primary: var(--white);
 
   --color-secondary-light: var(--color-slate-400);
@@ -208,7 +210,7 @@
   --color-on-neutral: var(--white);
 
   /* General layout */
-  --color-background-body: var(--color-cherry-25);
+  --color-background-body: var(--white);
   --color-background-header: var(--white);
   --color-background-modal: var(--white);
   --color-background-modal-backdrop: var(--color-black-alpha-7);

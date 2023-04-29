@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import Post from '@/components/Post.astro'
+import IconChevron from '@/components/icons/IconChevron.vue'
 
 import type { Blogpost } from '@/types/my-collections'
 import { getDirectusClient } from '@/utils/directus-toolbox'
@@ -29,8 +30,24 @@ const posts = response?.data as Blogpost[] | undefined
   <!-- <ul>
     {articles && articles.map((article) => <li>{JSON.stringify(article)}</li>)}
   </ul> -->
-  <h1>Accueil</h1>
-  <h2>Les derniers articles</h2>
+  <h1 class="visually-hidden">Accueil</h1>
+
+  <div class="list-header">
+    <h2 class="title-bordered">Les dernières publications</h2>
+
+    <a
+      href="/blog"
+      class="button-primary button-small"
+    >
+      tous les articles
+      <IconChevron
+        class="rotate-180"
+        width="20"
+        height="20"
+      />
+    </a>
+  </div>
+
   <ul class="posts-list list-unstyled">
     {
       posts &&
@@ -44,19 +61,4 @@ const posts = response?.data as Blogpost[] | undefined
         ))
     }
   </ul>
-  <div>
-    <a
-      href="/blog"
-      class="button-primary"
-    >
-      Voir plus d'articles
-    </a>
-  </div>
-
-  <style>
-    .posts-list {
-      display: grid;
-      row-gap: var(--spacer-80);
-    }
-  </style>
 </BaseLayout>

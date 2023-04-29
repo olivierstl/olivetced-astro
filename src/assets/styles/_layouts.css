@@ -1,5 +1,5 @@
 :root {
-  --padding-block-main: var(--spacer-32) var(--spacer-60);
+  --padding-block-main: var(--spacer-56) var(--spacer-60);
 }
 
 .layout-grid-wrapper-20 {
@@ -13,9 +13,9 @@
 .layout-grid-wrapper-post {
   display: grid;
   grid-template-columns:
-    minmax(var(--width-gutter-post, var(--spacer-20)), 1fr)
+    minmax(var(--width-gutter-post-start), 1fr)
     minmax(auto, var(--screen-md))
-    minmax(var(--width-gutter-post, var(--spacer-20)), 1fr);
+    minmax(var(--width-gutter-post-end), 1fr);
 }
 
 [class*="layout-grid-wrapper"] > * {
@@ -29,3 +29,13 @@
 .main {
   padding-block: var(--padding-block-main);
 }
+
+.list-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-20);
+  align-items: start;
+  margin-block-end: var(--spacer-32);
+}
+
+.list-header {}

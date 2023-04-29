@@ -29,6 +29,7 @@
   --font-family-h5: var(--font-family-default);
   --font-family-h6: var(--font-family-default);
   --font-family-content: var(--font-family-default);
+  --font-family-link: var(--font-family-default);
 
   /* Font sizes */
   --font-size-small: var(--font-size-14);
@@ -148,6 +149,7 @@ h6,
 }
 
 [class*="link"] {
+  font-family: var(--font-family-link);
   color: var(--color-text-link);
   text-decoration: var(--text-decoration-link);
 }

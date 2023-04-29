@@ -11,7 +11,7 @@
 
 .theme-dark {
   --color-text-navigation-menu: var(--white);
-  --color-navigation-menu-link-cursor: var(--color-primary-dark);
+  --color-navigation-menu-link-cursor: var(--color-cherry-500);
 }
 
 .navigation-menu {
