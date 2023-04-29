@@ -3,8 +3,6 @@ import Logo from '@/components/Logo.astro'
 import NavigationMobileWrapper from '@/components/NavigationMobileWrapper.vue'
 import NavigationMenu from '@/components/NavigationMenu.astro'
 
-import ButtonTheme from '@/components/ButtonTheme.vue'
-
 import '@styles/components/header.css'
 
 const siteTitle = import.meta.env.PUBLIC_SITE_TITLE
@@ -31,14 +29,8 @@ const siteTitle = import.meta.env.PUBLIC_SITE_TITLE
     {/* Navigation */}
     <NavigationMobileWrapper client:visible>
       <NavigationMenu />
-
-      <ButtonTheme client:visible />
     </NavigationMobileWrapper>
 
     <NavigationMenu />
   </nav>
-
-  <div class="sub-navigation">
-    <ButtonTheme client:load />
-  </div>
 </header>

@@ -41,6 +41,7 @@
   --spacer-64: 4rem;
   --spacer-68: 4.25rem;
   --spacer-80: 5rem;
+  --spacer-85: 5.3125rem;
   --spacer-90: 5.625rem;
   --spacer-100: 6.25rem;
 
@@ -131,16 +132,27 @@
   --color-slate-950: #020617;
 
   /* Alpha black */
+  --color-black-alpha-05: rgba(0, 0, 0, .05);
+  --color-black-alpha-1: rgba(0, 0, 0, .1);
   --color-black-alpha-2: rgba(0, 0, 0, .2);
   --color-black-alpha-3: rgba(0, 0, 0, .3);
+  --color-black-alpha-4: rgba(0, 0, 0, .4);
   --color-black-alpha-5: rgba(0, 0, 0, .5);
+  --color-black-alpha-6: rgba(0, 0, 0, .6);
   --color-black-alpha-7: rgba(0, 0, 0, .7);
   --color-black-alpha-8: rgba(0, 0, 0, .8);
   --color-black-alpha-85: rgba(0, 0, 0, .85);
+  --color-black-alpha-9: rgba(0, 0, 0, .9);
   /* Alpha white */
+  --color-white-alpha-1: rgba(255, 255, 255, .1);
+  --color-white-alpha-2: rgba(255, 255, 255, .2);
   --color-white-alpha-3: rgba(255, 255, 255, .3);
+  --color-white-alpha-4: rgba(255, 255, 255, .4);
   --color-white-alpha-5: rgba(255, 255, 255, .5);
+  --color-white-alpha-6: rgba(255, 255, 255, .6);
   --color-white-alpha-7: rgba(255, 255, 255, .7);
+  --color-white-alpha-8: rgba(255, 255, 255, .8);
+  --color-white-alpha-9: rgba(255, 255, 255, .9);
 
   /* Font size */
   --font-size-10: 0.625rem;
@@ -239,9 +251,9 @@
   --color-on-neutral: var(--white);
 
   --color-background-body: var(--color-stone-900);
-  --color-background-header: var(--color-stone-800);
+  --color-background-header: var(--color-stone-900);
   --color-background-modal: var(--color-stone-900);
-  --color-background-modal-backdrop: var(--color-white-alpha-7);
+  /* --color-background-modal-backdrop: var(--color-white-alpha-7); */
 
   --color-text-default: var(--color-cherry-25);
   --color-text-headings-default: var(--color-stone-50);

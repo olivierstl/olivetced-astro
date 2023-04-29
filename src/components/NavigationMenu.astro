@@ -1,38 +1,92 @@
 ---
+import ButtonTheme from '@/components/ButtonTheme.vue'
+import IconHome from '@/components/icons/IconHome.vue'
+import IconLayout from '@/components/icons/IconLayout.vue'
+import IconDuo from '@/components/icons/IconDuo.vue'
+import IconYoutube from '@/components/icons/IconYoutube.vue'
+import IconInstagram from '@/components/icons/IconInstagram.vue'
+
 import '@/assets/styles/components/navigation-menu.css'
 
 const nav = [
   {
     label: 'Accueil',
-    route: '/'
+    route: '/',
+    icon: IconHome
   },
   {
     label: 'Blog',
-    route: '/blog'
+    route: '/blog',
+    icon: IconLayout
+  },
+  {
+    label: 'À propos',
+    route: '/about',
+    icon: IconDuo
+  }
+]
+
+const subNav = [
+  {
+    label: 'Youtube',
+    route: 'https://www.youtube.com/@olivetced/videos',
+    icon: IconYoutube
+  },
+  {
+    label: 'Instagram',
+    route: 'https://www.instagram.com/olivetced/',
+    icon: IconInstagram
   }
 ]
 ---
 
-<ul class="navigation-menu navigation-list list-unstyled">
-  {
-    nav.map((item, index) => (
-      <li class="navigation-item">
-        <a
-          class="navigation-link"
-          href={item.route}
-          aria-current={
-            index === 0
-              ? Astro.url.pathname === item.route
+<div class="navigation-menu">
+  <ul class="navigation-list navigation-menu-list list-unstyled">
+    {
+      nav.map((item, index) => (
+        <li class="navigation-item">
+          <a
+            class="navigation-link"
+            href={item.route}
+            aria-current={
+              index === 0
+                ? Astro.url.pathname === item.route
+                  ? 'page'
+                  : undefined
+                : Astro.url.pathname.includes(item.route)
                 ? 'page'
                 : undefined
-              : Astro.url.pathname.includes(item.route)
-              ? 'page'
-              : undefined
-          }
-        >
-          {item.label}
-        </a>
-      </li>
-    ))
-  }
-</ul>
+            }
+          >
+            <item.icon
+              width="24"
+              height="24"
+            />
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <ul class="navigation-list navigation-submenu-list list-unstyled">
+    {
+      subNav.map((item, index) => (
+        <li class="navigation-item">
+          <a
+            class="navigation-link"
+            href={item.route}
+          >
+            <item.icon
+              width="20"
+              height="20"
+            />
+            <span class="link-out">{item.label}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <ButtonTheme client:load />
+</div>

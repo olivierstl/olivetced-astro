@@ -36,8 +36,8 @@
 
 .theme-dark .post {
   /* --color-background-post: var(--color-stone-800); */
-  --color-background-post: rgba(255,255,255, .05);
-  --border-color-pos: var(--color-stone-500);
+  --color-background-post: rgba(--color-stone-900);
+  --border-color-post: var(--color-white-alpha-2);
 
   --color-background-post-date: var(--color-cherry-700);
   --color-box-shadow-post-date: var(--color-cherry-600);
@@ -72,6 +72,7 @@
 }
 
 .post-header .post-title {
+  font-weight: 600;
   margin-top: var(--spacer-12);
 }
 .post-header .post-title a {

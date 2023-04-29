@@ -3,13 +3,22 @@
   --height-header: var(--spacer-64);
   --width-header: 100%;
   --size-logo: var(--spacer-60);
+  --color-border-header: var(--color-black-alpha-1);
 
   --padding-inline-header: var(--spacer-20);
   --padding-block-header: 0;
 }
 
+.theme-dark {
+  --color-border-header: var(--color-white-alpha-2);
+}
+
 .theme-dark .logo > * {
   fill: var(--color-cherry-25);
+}
+
+.logo-link {
+  line-height: 1;
 }
 
 .header {
@@ -33,9 +42,9 @@
 
 
 
-@media screen and (max-width: 1199px) {
+@media screen and (max-width: 1023px) {
   .header {
-    border-bottom: 2px solid var(--color-stone-200);
+    border-bottom: 2px solid var(--color-border-header);
   }
 
   .logo-link,
@@ -46,7 +55,6 @@
 
   .logo-link {
     place-self: center;
-    line-height: 1;
   }
 
   .navigation {
@@ -63,14 +71,14 @@
 
 
 
-@media screen and (min-width: 1200px) {
+@media screen and (min-width: 1024px) {
   :root {
-    --height-header: 100vh;
-    --width-header: 12rem;
-    --size-logo: 5rem;
+    --height-header: auto;
+    /* --width-header: 12rem; */
+    --size-logo: var(--spacer-100);
 
-    --padding-inline-header: var(--spacer-20);
-    --padding-block-header: var(--spacer-20) var(--spacer-32);
+    --padding-inline-header: var(--spacer-4);
+    --padding-block-header: var(--spacer-4) var(--spacer-32);
   }
 
   /* Masque le menu mobile */
@@ -81,18 +89,20 @@
   .header {
     grid-template-rows: auto 1fr;
     grid-auto-flow: row;
-    row-gap: var(--spacer-64);
-    padding-block: var(--spacer-40);
-    border-right: 1px solid var(--color-stone-200);
+    row-gap: var(--spacer-48);
+    padding-block: var(--padding-block-header);
+    border-right: 1px solid var(--color-border-header);
+    top: var(--spacer-40);
   }
 
   .logo-link {
-    grid-row: 1;
-    justify-self: center;
     line-height: 1;
+    justify-self: start;
+    /* position: absolute;
+    top: 0; */
   }
 
-  .body {
+  /* .body {
     display: grid;
     grid-template-columns: var(--width-header) 1fr;
   }
@@ -105,5 +115,5 @@
     position: fixed;
     bottom: 0;
     left: 0;
-  }
+  } */
 }
