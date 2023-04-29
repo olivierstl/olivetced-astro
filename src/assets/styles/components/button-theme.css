@@ -1,0 +1,11 @@
+.theme-dark .icon-dark {
+  display: none;
+}
+.theme-light .icon-light {
+  display: none;
+}
+
+.button-theme {
+  --text-decoration-link: none;
+  --text-decoration-link-hover: underline;
+}
