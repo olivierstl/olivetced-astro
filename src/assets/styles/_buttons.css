@@ -12,6 +12,7 @@
   --font-weight-button-default: var(--font-weight-bold);
   --font-weight-button-large: var(--font-weight-bold);
   --font-weight-button-small: var(--font-weight-default);
+  --font-weight-button-link: var(--font-weight-semibold);
 
   /* Padding */
   --padding-inline-button-large: var(--spacer-20);
@@ -22,6 +23,11 @@
   --height-button-large: var(--spacer-48);
   --height-button-default: var(--spacer-40);
   --height-button-small: var(--spacer-32);
+
+  /* Gap */
+  --gap-column-button-large: var(--spacer-12);
+  --gap-column-button-default: var(--spacer-8);
+  --gap-column-button-small: var(--spacer-4);
 
   --border-radius-button-default: 4px;
 
@@ -80,6 +86,7 @@
   border-radius: var(--border-radius-button-default);
   display: inline-grid;
   grid-auto-flow: column;
+  column-gap: var(--gap-column-button-default);
   /* place-content: center; */
   align-items: center;
   min-height: var(--height-button-default);
@@ -92,6 +99,7 @@
 }
 
 .button-small {
+  column-gap: var(--gap-column-button-small);
   font-size: var(--font-size-button-small);
   font-weight: var(--font-weight-button-small);
   padding-inline: var(--padding-inline-button-small);
@@ -99,6 +107,7 @@
 }
 
 .button-large {
+  column-gap: var(--gap-column-button-large);
   font-size: var(--font-size-button-large);
   font-weight: var(--font-weight-button-large);
   padding-inline: var(--padding-inline-button-large);
@@ -209,6 +218,7 @@
 
 /* Button links variants */
 [class*="button-link"] {
+  font-weight: var(--font-weight-button-link);
   font-family: var(--font-family-text-button);
   text-decoration: var(--text-decoration-link);
   padding: 0;
