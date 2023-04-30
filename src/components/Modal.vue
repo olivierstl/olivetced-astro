@@ -90,7 +90,7 @@ onMounted(() => {
   if (props.lockScroll) {
     /** Set up no scroll on document */
     const htmlElement = document.querySelector('html')
-    htmlElement?.classList.toggle('noscroll')
+    htmlElement?.classList.toggle('no-scroll')
   }
 
   onClickOutside(dialogRef, () => emit('close-modal'))
@@ -103,7 +103,7 @@ onUnmounted(() => {
 
   /** Remove scrollock and backdrop */
   const htmlElement = document.querySelector('html')
-  htmlElement?.classList.remove('noscroll')
+  htmlElement?.classList.remove('no-scroll')
 
   deactivate
 })
