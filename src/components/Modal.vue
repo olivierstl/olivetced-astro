@@ -91,6 +91,7 @@ onMounted(() => {
     /** Set up no scroll on document */
     const htmlElement = document.querySelector('html')
     htmlElement?.classList.toggle('no-scroll')
+    htmlElement?.classList.toggle('modal-backdrop')
   }
 
   onClickOutside(dialogRef, () => emit('close-modal'))
@@ -103,7 +104,10 @@ onUnmounted(() => {
 
   /** Remove scrollock and backdrop */
   const htmlElement = document.querySelector('html')
-  htmlElement?.classList.remove('no-scroll')
+  setTimeout(() => {
+    htmlElement?.classList.remove('no-scroll')
+    htmlElement?.classList.remove('modal-backdrop')
+  }, 50);
 
   deactivate
 })

@@ -18,3 +18,11 @@
 .header .navigation-button:focus {
   margin-bottom: calc(var(--spacer-16) * -1);
 }
+
+
+
+@media screen and (min-width: 768px) {
+  :root {
+    --padding-block-button-navigation: 0 var(--spacer-16);
+  }
+}

@@ -26,6 +26,20 @@
   background-color: var(--color-background-body);
 }
 
+/* .body::after {
+  background-color: transparent;
+  transition: background-color .1s ease;
+  z-index: -1;
+} */
+
+.modal-backdrop .body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--zindex-modal) - 1);
+  background-color: var(--color-background-modal-backdrop);
+}
+
 .main {
   display: grid;
   padding-block: var(--padding-block-main);

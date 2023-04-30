@@ -4,7 +4,7 @@
   --padding-inline-modal-header: var(--spacer-20) var(--spacer-8);
   --padding-block-modal-header: var(--spacer-8);
   --padding-inline-modal-content: var(--spacer-20);
-  --padding-block-modal-content: var(--spacer-48) var(--spacer-16);
+  --padding-block-modal-content: var(--spacer-32) var(--spacer-16);
 
   /* color: white; */
   display: grid;
@@ -21,4 +21,14 @@
   flex-direction: column;
   justify-content: space-between;
   /* padding-inline: var(--padding-inline-modal-menu); */
+}
+
+.slide-in-right-enter-active,
+.slide-in-right-leave-active {
+  transition: transform var(--transition-speed-default) ease;
+}
+
+.slide-in-right-enter-from,
+.slide-in-right-leave-to {
+  transform: translate(100%);
 }

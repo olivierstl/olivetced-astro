@@ -21,7 +21,6 @@
   position: fixed;
   inset: 0;
   z-index: var(--zindex-modal);
-  background-color: var(--color-background-modal-backdrop);
 }
 
 .modal {

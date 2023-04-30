@@ -14,18 +14,20 @@
   </button>
 
   <Teleport to="body">
-    <Modal
-      v-if="state.isModalOpen"
-      v-on:close-modal="state.isModalOpen = false"
-      class="modal-menu"
-    >
-      <template v-slot:header>
-        <h1 class="title-3 line-height-1">
-          Menu
-        </h1>
-      </template>
-      <slot />
-    </Modal>
+    <Transition name="slide-in-right">
+      <Modal
+        v-if="state.isModalOpen"
+        v-on:close-modal="state.isModalOpen = false"
+        class="modal-menu"
+      >
+        <template v-slot:header>
+          <h1 class="title-3 visually-hidden">
+            Menu
+          </h1>
+        </template>
+        <slot />
+      </Modal>
+    </Transition>
   </Teleport>
 </template>
 
