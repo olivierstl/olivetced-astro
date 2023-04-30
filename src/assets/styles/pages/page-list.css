@@ -2,7 +2,7 @@
   --row-gap-list-posts: var(--spacer-32);
 
   /* Spacing */
-  --margin-block-start-list-posts: var(--spacer-56);
+  --margin-block-start-content: var(--spacer-56);
   --margin-block-start-pagination: var(--spacer-36);
 }
 
@@ -14,11 +14,14 @@
   justify-self: start;
 }
 
+.page-list .page-content {
+  margin-block-start: var(--margin-block-start-list-posts);
+}
+
 
 .page-list .posts-list {
   display: grid;
   row-gap: var(--row-gap-list-posts);
-  margin-block-start: var(--margin-block-start-list-posts);
 }
 
 .page-list .pagination {
