@@ -63,11 +63,20 @@ const pagination = {
   next: page.url.next,
   prev: page.url.prev
 }
+
+const breadcrumb = [
+  {
+    url: '/blog',
+    label: 'Blog',
+    isCurrent: true
+  }
+]
 ---
 
 <BaseLayout
   pageTitle={pageTitle}
   bodyClass={'page-list'}
+  breadcrumb={breadcrumb}
 >
   <h1 class="title-bordered">Blog</h1>
 

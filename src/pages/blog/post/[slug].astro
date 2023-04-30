@@ -37,9 +37,26 @@ export interface Props {
 /** Données générées par getStaticPaths() */
 // const { slug } = Astro.params
 const { post } = Astro.props
+
+const breadcrumb = [
+  {
+    url: '/blog',
+    label: 'Blog',
+    isCurrent: false
+  },
+  {
+    url: `/blog/post/${post.slug}`,
+    label: post.title,
+    isCurrent: true
+  }
+]
 ---
 
-<BaseLayout pageTitle={post.title}>
+<BaseLayout
+  pageTitle={post.title}
+  bodyClass={'page-post'}
+  breadcrumb={breadcrumb}
+>
   <h1>{post.title}</h1>
   <Post post={post} />
 </BaseLayout>

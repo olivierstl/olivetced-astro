@@ -6,6 +6,13 @@
   --margin-block-start-pagination: var(--spacer-36);
 }
 
+.page-list {
+  --padding-block-start-main: var(--spacer-32);
+}
+
+.page-list .breadcrumb {
+  justify-self: start;
+}
 
 
 .page-list .posts-list {

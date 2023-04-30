@@ -1,0 +1,50 @@
+---
+import IconHome from '@/components/icons/IconHome.vue'
+
+import '@/assets/styles/components/breadcrumb.css'
+
+export interface Props {
+  breadcrumb: {
+    url: string
+    label: string
+    isCurrent: boolean
+  }[]
+}
+
+const { breadcrumb } = Astro.props
+---
+
+<nav
+  class="breadcrumb"
+  role="navigation"
+  aria-label="fil d'Ariane"
+>
+  <ul class="breadcrumb-list list-unstyled">
+    <li class="breadcrumb-item">
+      <a
+        class="breadcrumb-link button-link-neutral button-small"
+        href="/"
+      >
+        <IconHome
+          width="20"
+          height="20"
+        />
+        Accueil
+      </a>
+    </li>
+    {
+      breadcrumb &&
+        breadcrumb.map((item) => (
+          <li class="breadcrumb-item">
+            <a
+              class="breadcrumb-link button-link-neutral button-small"
+              href={item.url}
+              aria-current={item.isCurrent ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+    }
+  </ul>
+</nav>

@@ -1,11 +1,14 @@
 ---
 import Skiplinks from '@/components/Skiplinks.astro'
+import Breadcrumb from '@/components/Breadcrumb.astro'
 import Header from '@/components/Header.astro'
 
 import '@styles/main.css'
 
-const { pageTitle, bodyClass } = Astro.props
+const { pageTitle, bodyClass, breadcrumb } = Astro.props
 const siteTitle = import.meta.env.PUBLIC_SITE_TITLE
+
+const currentPath = Astro.url.pathname
 ---
 
 <html lang="fr">
@@ -17,6 +20,7 @@ const siteTitle = import.meta.env.PUBLIC_SITE_TITLE
     <meta name="generator" content={Astro.generator} />
     <title>{`${siteTitle} - ${pageTitle}`}</title>
   </head>
+
   <body class={`body ${bodyClass}`}>
     <Skiplinks />
     <Header />
@@ -25,6 +29,7 @@ const siteTitle = import.meta.env.PUBLIC_SITE_TITLE
       class="main"
       role="main"
     >
+      {currentPath !== '/' && <Breadcrumb breadcrumb={breadcrumb} />}
       <slot />
     </main>
   </body>

@@ -11,6 +11,9 @@ import { getDirectusClient } from '@/utils/directus-toolbox'
 import type { Blogpost, PageResponse } from '@/types/my-collections'
 import type { GetStaticPathsOptions } from 'astro'
 
+// Styles
+import '@/assets/styles/pages/page-list.css'
+
 /** Génération des routes dynamiques */
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   const postPerPage: number = import.meta.env.PUBLIC_ITEMS_PER_PAGE
@@ -69,9 +72,34 @@ const pagesArr = Array.from(Array(page.lastPage).keys()).map((index) => {
     isCurrent: index + 1 === page.currentPage
   }
 })
+
+const pagination = {
+  list: pagesArr,
+  next: page.url.next,
+  prev: page.url.prev
+}
+
+const breadcrumb = [
+  {
+    url: '/categories',
+    label: 'Catégories',
+    isCurrent: false
+  },
+  {
+    url: `/categories/${slug}`,
+    label: page.data[0].category.name,
+    isCurrent: true
+  }
+]
 ---
 
-<BaseLayout pageTitle={pageTitle}>
+<BaseLayout
+  pageTitle={pageTitle}
+  bodyClass={'page-list'}
+  breadcrumb={breadcrumb}
+>
+  <h1 class="title-bordered">{pageTitle}</h1>
+
   <ul class="posts-list list-unstyled">
     {
       page.data?.map((post) => (
@@ -82,5 +110,5 @@ const pagesArr = Array.from(Array(page.lastPage).keys()).map((index) => {
     }
   </ul>
 
-  {page.lastPage > 1 && <Pagination pages={pagesArr} />}
+  {page.lastPage > 1 && <Pagination pagination={pagination} />}
 </BaseLayout>

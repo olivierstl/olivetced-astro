@@ -4,9 +4,9 @@
   --font-family-text-button: var(--font-family-default);
 
   /* Font size */
-  --font-size-button-default: var(--font-size-16);
-  --font-size-button-large: var(--font-size-20);
-  --font-size-button-small: var(--font-size-14);
+  --font-size-button-default: var(--font-size-15);
+  --font-size-button-large: var(--font-size-18);
+  --font-size-button-small: var(--font-size-13);
 
   /* Font weight */
   --font-weight-button-default: var(--font-weight-bold);
@@ -15,12 +15,12 @@
   --font-weight-button-link: var(--font-weight-semibold);
 
   /* Padding */
-  --padding-inline-button-large: var(--spacer-20);
-  --padding-inline-button-default: var(--spacer-16);
-  --padding-inline-button-small: var(--spacer-8);
+  --padding-inline-button-large: var(--spacer-18);
+  --padding-inline-button-default: var(--spacer-12);
+  --padding-inline-button-small: var(--spacer-6);
 
   /* Sizes */
-  --height-button-large: var(--spacer-48);
+  --height-button-large: var(--spacer-44);
   --height-button-default: var(--spacer-40);
   --height-button-small: var(--spacer-32);
 
@@ -71,6 +71,26 @@
   --color-text-button-ghost-neutral: var(--color-neutral);
   --color-text-button-ghost-neutral-hover: var(--color-neutral-dark);
 }
+
+
+
+@media screen and (min-width: 768px) {
+  :root {
+    /* Font size */
+    --font-size-button-default: var(--font-size-16);
+    --font-size-button-large: var(--font-size-20);
+    --font-size-button-small: var(--font-size-14);
+
+    /* Padding */
+    --padding-inline-button-large: var(--spacer-20);
+    --padding-inline-button-default: var(--spacer-16);
+    --padding-inline-button-small: var(--spacer-8);
+
+    /* Sizes */
+    --height-button-large: var(--spacer-48);
+  }
+}
+
 
 .theme-dark {
   /* Disabled */

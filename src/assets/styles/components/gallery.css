@@ -4,14 +4,6 @@
 
   display: grid;
   row-gap: var(--size-gutter-gallery);
-
-  /* display: grid;
-  grid-gap: 30px;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  grid-auto-rows: 250px;
-  grid-auto-flow: column dense; */
-  /* column-count: 2;
-  gap: var(--size-gutter); */
 }
 
 .gallery-button {

@@ -1,5 +1,5 @@
 <template>
-  <ul class="gallery">
+  <ul class="gallery list-unstyled">
     <li
       v-for="photo in photos"
       :key="photo.id"

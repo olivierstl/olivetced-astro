@@ -1,0 +1,54 @@
+.breadcrumb {
+  --column-gap-breadcrumb-list: var(--spacer-32);
+  --color-background-breadcrumb-separator: var(--color-black-alpha-8);
+
+  /* Links color */
+  --color-text-link: var(--color-text-default);
+  --color-text-link-hover: var(--color-text-default);
+  --color-text-link-focus: var(--color-text-default);
+  --color-text-link-active: var(--color-text-default);
+  --color-text-link-visited: var(--color-text-default);
+
+  --font-size-breadcrumb: var(--font-size-14);
+
+  --text-decoration-link: none;
+  --text-decoration-link-hover: underline;
+
+  justify-self: start;
+  margin-block-end: var(--spacer-32);
+  padding-block: var(--spacer-8);
+  padding-inline: 0;
+}
+
+.theme-dark .breadcrumb {
+  --color-background-breadcrumb-separator: var(--color-white-alpha-8);
+}
+
+
+.breadcrumb-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: var(--column-gap-breadcrumb-list);
+}
+
+.breadcrumb-item {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.breadcrumb-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 30%;
+  right: calc(var(--column-gap-breadcrumb-list) / -2 );
+  display: block;
+  width: 1px;
+  height: 40%;
+  background-color: var(--color-background-breadcrumb-separator);
+  transform: rotate(15deg);
+}
+
+.breadcrumb .breadcrumb-link {
+  column-gap: var(--spacer-6);
+  font-size: var(--font-size-breadcrumb);
+}

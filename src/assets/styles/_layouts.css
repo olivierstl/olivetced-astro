@@ -1,5 +1,6 @@
 :root {
-  --padding-block-main: var(--spacer-56) var(--spacer-60);
+  --padding-block-start-main: var(--spacer-56);
+  --padding-block-end-main: var(--spacer-60);
 }
 
 .layout-grid-wrapper-20 {
@@ -26,12 +27,6 @@
   background-color: var(--color-background-body);
 }
 
-/* .body::after {
-  background-color: transparent;
-  transition: background-color .1s ease;
-  z-index: -1;
-} */
-
 .modal-backdrop .body::after {
   content: '';
   position: fixed;
@@ -42,7 +37,8 @@
 
 .main {
   display: grid;
-  padding-block: var(--padding-block-main);
+  padding-block-start: var(--padding-block-start-main);
+  padding-block-end: var(--padding-block-end-main);
 }
 
 .list-header {
