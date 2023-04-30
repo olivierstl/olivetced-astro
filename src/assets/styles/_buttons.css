@@ -31,6 +31,12 @@
 
   --border-radius-button-default: 4px;
 
+  /* Disabled */
+  --color-background-button-disabled: var(--color-stone-300);
+  --color-background-button-disabled-hover: var(--color-stone-300);
+  --color-text-button-disabled: var(--color-gray-600);
+  --color-text-button-disabled-hover: var(--color-gray-600);
+
   /* Full */
   /* Primary */
   --color-background-button-primary: var(--color-primary);
@@ -67,9 +73,20 @@
 }
 
 .theme-dark {
+  /* Disabled */
+  --color-background-button-disabled: var(--color-stone-600);
+  --color-background-button-disabled-hover: var(--color-stone-600);
+  --color-text-button-disabled: var(--color-gray-100);
+  --color-text-button-disabled-hover: var(--color-gray-100);
+
+  /* Primary ghost */
+  --color-text-button-ghost-primary: var(--color-stone-100);
+  --color-text-button-ghost-primary-hover: var(--color-stone-300);
+
   /* Secondary ghost */
   --color-text-button-ghost-secondary: var(--color-secondary-light);
   --color-text-button-ghost-secondary-hover: var(--color-secondary-light);
+
   /* Neutral ghost */
   --color-text-button-ghost-neutral: var(--color-neutral);
   --color-text-button-ghost-neutral-hover: var(--color-neutral-light);
@@ -98,6 +115,18 @@
   fill: currentColor;
 }
 
+[class*="button-"][aria-disabled="true"] {
+  cursor: not-allowed;
+  background-color: var(--color-background-button-disabled);
+  color: var(--color-text-button-disabled);
+}
+
+[class*="button-"][aria-disabled="true"]:hover,
+[class*="button-"][aria-disabled="true"]:focus {
+  background-color: var(--color-background-button-disabled-hover);
+  color: var(--color-text-button-disabled-hover);
+}
+
 .button-small {
   column-gap: var(--gap-column-button-small);
   font-size: var(--font-size-button-small);
@@ -120,6 +149,7 @@
 
 .button-square {
   width: var(--height-button-default);
+  justify-content: center;
   padding: 0;
 }
 .button-square.button-large {

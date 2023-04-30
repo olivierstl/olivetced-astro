@@ -1,0 +1,97 @@
+.pagination {
+  --gap-column-pagination-list: var(--spacer-12);
+  --padding-block-pagination: calc(var(--width-outline-focus) * 2);
+  --padding-inline-pagination: 0;
+
+  display: grid;
+  padding-block: var(--padding-block-pagination);
+  padding-inline: var(--padding-inline-pagination);
+}
+
+.pagination-list {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--gap-column-pagination-list);
+  row-gap: calc(var(--gap-column-pagination-list) / 1.5);
+  justify-content: center;
+}
+
+.pagination-button {
+  flex-shrink: 0;
+  line-height: var(--line-height-1);
+}
+
+/* Correction du spacing avec icône */
+.pagination-button-prev,
+.pagination-button-prev {
+  place-content: center;
+}
+
+.pagination-button-prev {
+  padding-inline-start: var(--spacer-8);
+  text-align: start;
+}
+.pagination-button-next {
+  padding-inline-end: var(--spacer-8);
+  text-align: end;
+}
+.pagination-button-next .icon {
+  transform: rotate(180deg);
+}
+
+/* Animation des icônes */
+.pagination-button .icon {
+  transition: transform var(--transition-speed-default);
+}
+
+.pagination-button-prev:not([aria-disabled='true']):hover .icon,
+.pagination-button-prev:not([aria-disabled='true']):focus .icon {
+  transform: translateX(calc(var(--spacer-4) * -1));
+}
+.pagination-button-next:not([aria-disabled='true']):hover .icon,
+.pagination-button-next:not([aria-disabled='true']):focus .icon {
+  transform: translateX(var(--spacer-4)) rotate(180deg);
+}
+
+
+@media screen and (max-width: 767px) {
+  .pagination {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--gap-column-pagination-list);
+    row-gap: calc(var(--gap-column-pagination-list) * 1.5);
+    align-items: start;
+  }
+
+  .pagination-button-prev,
+  .pagination-button-next {
+    grid-row: 1;
+  }
+
+  .pagination-button-prev {
+    justify-self: end;
+  }
+
+  .pagination-button-next {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .pagination-list {
+    grid-column: 1 / span 2;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  /* Boutons large sur desktop */
+  .pagination {
+    /* --height-button-default: var(--spacer-48); */
+    --gap-column-pagination-list: var(--spacer-16);
+
+    grid-auto-flow: column;
+    align-items: start;
+    justify-content: center;
+    /* grid-template-columns: auto 1fr auto; */
+    column-gap: calc(var(--gap-column-pagination-list) * 2.5);
+    align-items: start;
+  }
+}

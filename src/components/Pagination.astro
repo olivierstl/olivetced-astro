@@ -1,26 +1,51 @@
 ---
+import IconChevron from '@/components/icons/IconChevron.vue'
+
+import '@/assets/styles/components/pagination.css'
+
 export interface Props {
-  pages: {
-    url: string
-    isCurrent: boolean
-  }[]
+  pagination: {
+    list: {
+      url: string
+      isCurrent: boolean
+    }[]
+    next: string | undefined
+    prev: string | undefined
+  }
 }
 
-const { pages } = Astro.props
+const { pagination } = Astro.props
 ---
 
 <nav
-  class="pagination-wrapper"
+  class="pagination"
   aria-label="Pagination"
 >
-  <ol class="pagination list-unstyled">
+  <a
+    class="pagination-button pagination-button-prev button-primary"
+    href={pagination.prev ? pagination.prev : ''}
+    aria-disabled={pagination.prev ? undefined : true}
+  >
+    <IconChevron
+      width="24"
+      height="24"
+    />
+    Page précédente
+  </a>
+  <ol class="pagination-list list-unstyled">
     {
-      pages?.map((page, index) => (
+      pagination?.list.map((page, index) => (
         <li class="pagination-item">
           <a
-            class="pagination-link"
+            class="pagination-button button-square"
+            class:list={[
+              {
+                'button-primary': page.isCurrent,
+                'button-ghost-primary': !page.isCurrent
+              }
+            ]}
             href={`${page.url}`}
-            aria-current={page.isCurrent ? 'true' : undefined}
+            aria-current={page.isCurrent ? 'page' : undefined}
           >
             <span class="visually-hidden">Page</span>
             {index + 1}
@@ -29,4 +54,15 @@ const { pages } = Astro.props
       ))
     }
   </ol>
+  <a
+    class="pagination-button pagination-button-next button-primary"
+    href={pagination.next ? pagination.next : ''}
+    aria-disabled={pagination.next ? undefined : true}
+  >
+    Page suivante
+    <IconChevron
+      width="24"
+      height="24"
+    />
+  </a>
 </nav>
