@@ -11,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onBeforeMount } from 'vue'
 import { setTheme } from '@/utils/useTheme'
 
 import IconDark from '@/components/icons/IconDark.vue'
@@ -23,7 +23,7 @@ function switchTheme() {
     : setTheme('theme-dark')
 }
 
-onMounted(() => {
+onBeforeMount(() => {
   /** Récupération du theme enregistré */
   const theme = localStorage.getItem('theme') as 'theme-light' | 'theme-dark' | null
 
