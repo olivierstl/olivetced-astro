@@ -1,0 +1,24 @@
+---
+// Composants
+import BaseLayout from '@/layouts/BaseLayout.astro'
+
+const breadcrumb = [
+  {
+    url: '/about',
+    label: 'À propos',
+    isCurrent: false
+  }
+]
+
+const pageTitle = 'À propos'
+---
+
+<BaseLayout
+  pageTitle={pageTitle}
+  bodyClass={'page-content'}
+  breadcrumb={breadcrumb}
+>
+  <h1 class="title-bordered">{pageTitle}</h1>
+
+  <p>Du contenu</p>
+</BaseLayout>
