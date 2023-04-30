@@ -1,7 +1,3 @@
-:root {
-  --gap-list-posts: var(--spacer-32);
-}
-
 .post {
   /* --color-background-post: var(--color-white-alpha-7); */
   --color-background-post: var(--white);
@@ -32,6 +28,7 @@
   --margin-block-post-footer: var(--spacer-32) 0;
   --padding-block-post-footer: var(--spacer-20) 0;
   --font-size-post-footer-link: var(--font-size-15);
+  --color-text-post-info: var(--color-text-default);
 }
 
 .theme-dark .post {
@@ -46,12 +43,11 @@
 }
 
 
-.posts-list {
-  display: grid;
-  row-gap: var(--gap-list-posts);
-}
 
 .post {
+  --text-decoration-link: none;
+  --text-decoration-link-hover: underline;
+
   position: relative;
   padding-block: var(--padding-block-post);
   background-color: var(--color-background-post);
@@ -62,15 +58,6 @@
 
 
 /* Header */
-.post-header a {
-  text-decoration: none;
-}
-
-.post-header a:hover,
-.post-header a:focus {
-  text-decoration: underline;
-}
-
 .post-header .post-title {
   font-weight: 600;
   margin-top: var(--spacer-12);
@@ -141,8 +128,6 @@
 
 /* Footer */
 .post-footer {
-  --text-decoration-link: none;
-  --text-decoration-link-hover: underline;
   --font-family-link: var(--font-family-serif);
 
   margin-block: var(--margin-block-post-footer);
@@ -168,8 +153,7 @@
 }
 
 .post-info {
-  /* font-weight: var(--font-weight-medium); */
-  color: var(--color-stone-600);
+  color: var(--color-text-post-info);
 }
 
 .post .tags {
@@ -190,10 +174,6 @@
 
 
 @media screen and (min-width: 768px) {
-  :root {
-    --gap-list-posts: var(--spacer-40);
-  }
-
   .post {
     /* Bloc date */
     --font-size-post-date-day: var(--font-size-22);
