@@ -250,18 +250,18 @@
   --color-neutral-dark: var(--color-stone-400);
   --color-on-neutral: var(--white);
 
-  --color-background-body: var(--color-stone-900);
-  --color-background-header: var(--color-stone-900);
-  --color-background-modal: var(--color-stone-900);
+  --color-background-body: var(--color-stone-800);
+  --color-background-header: var(--color-stone-800);
+  --color-background-modal: var(--color-stone-800);
   /* --color-background-modal-backdrop: var(--color-white-alpha-7); */
 
   --color-text-default: var(--color-cherry-25);
   --color-text-headings-default: var(--color-stone-50);
-  --color-text-link: var(--color-primary);
-  --color-text-link-hover: var(--color-primary);
-  --color-text-link-focus: var(--color-primary);
-  --color-text-link-active: var(--color-primary-light);
-  --color-text-link-visited: var(--color-primary-dark);
+  --color-text-link: var(--color-cherry-400);
+  --color-text-link-hover: var(--color-cherry-300);
+  --color-text-link-focus: var(--color-cherry-300);
+  --color-text-link-active: var(--color-cherry-100);
+  --color-text-link-visited: var(--color-white-alpha-3);
 
   /* Focus style */
   --color-outline-focus: var(--color-slate-50);
