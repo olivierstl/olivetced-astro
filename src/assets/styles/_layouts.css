@@ -27,6 +27,7 @@
 }
 
 .main {
+  display: grid;
   padding-block: var(--padding-block-main);
 }
 
@@ -36,6 +37,21 @@
   gap: var(--spacer-20);
   align-items: start;
   margin-block-end: var(--spacer-32);
+}
+
+
+
+@media screen and (max-width: 1023px) {
+  .main {
+    grid-template-columns:
+      minmax(var(--spacer-20), 1fr)
+      minmax(auto, var(--screen-md))
+      minmax(var(--spacer-20), 1fr);
+  }
+
+  .main > * {
+    grid-column: 2;
+  }
 }
 
 

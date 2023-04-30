@@ -4,7 +4,7 @@ import Header from '@/components/Header.astro'
 
 import '@styles/main.css'
 
-const { pageTitle } = Astro.props
+const { pageTitle, bodyClass } = Astro.props
 const siteTitle = import.meta.env.PUBLIC_SITE_TITLE
 ---
 
@@ -17,7 +17,7 @@ const siteTitle = import.meta.env.PUBLIC_SITE_TITLE
     <meta name="generator" content={Astro.generator} />
     <title>{`${siteTitle} - ${pageTitle}`}</title>
   </head>
-  <body class="body">
+  <body class={`body ${bodyClass}`}>
     <Skiplinks />
     <Header />
     <main

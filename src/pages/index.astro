@@ -26,10 +26,10 @@ const response = await directus.items('articles').readByQuery({
 const posts = response?.data as Blogpost[] | undefined
 ---
 
-<BaseLayout pageTitle={pageTitle}>
-  <!-- <ul>
-    {articles && articles.map((article) => <li>{JSON.stringify(article)}</li>)}
-  </ul> -->
+<BaseLayout
+  pageTitle={pageTitle}
+  class:list={['page-home']}
+>
   <h1 class="visually-hidden">Accueil</h1>
 
   <div class="list-header">

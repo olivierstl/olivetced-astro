@@ -57,7 +57,10 @@ const pagesArr = Array.from(Array(page.lastPage).keys()).map((index) => {
 })
 ---
 
-<BaseLayout pageTitle={pageTitle}>
+<BaseLayout
+  pageTitle={pageTitle}
+  bodyClass={'page-list'}
+>
   <h1 class="title-bordered">Blog</h1>
 
   <ul class="posts-list list-unstyled">
