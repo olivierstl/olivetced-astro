@@ -1,0 +1,198 @@
+---
+// Composants
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Post from '@/components/Post.astro'
+import Pagination from '@/components/Pagination.astro'
+
+// Utilitaires
+import { getDirectusClient } from '@/utils/directus-toolbox'
+
+// Types
+import type { Blogpost, PageResponse, TaxonomySlug } from '@/types/my-collections'
+import type { GetStaticPathsOptions } from 'astro'
+
+// Styles
+import '@/assets/styles/pages/page-list.css'
+
+/** Génération des routes dynamiques */
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const postPerPage: number = import.meta.env.PUBLIC_ITEMS_PER_PAGE
+  const directus = await getDirectusClient()
+
+  // Récupération des catégories
+  const catResponse = await directus.items('categories').readByQuery()
+  const categories = catResponse?.data
+  const typedCategories = categories?.map((item) => {
+    return {
+      type: 'categories',
+      ...item
+    }
+  })
+
+  // Récupération des tags
+  const tagResponse = await directus.items('tags').readByQuery()
+  const tags = tagResponse?.data
+  const typedTags = tags?.map((item) => {
+    return {
+      type: 'tags',
+      ...item
+    }
+  })
+
+  // Récupération des lieux// Récupération des tags
+  const locResponse = await directus.items('locations').readByQuery()
+  const locations = locResponse?.data
+  const typedLocations = locations?.map((item) => {
+    return {
+      type: 'locations',
+      ...item
+    }
+  })
+
+  // Fusion des taxonomies dans un tableau global
+  const taxonomies = [
+    ...(typedCategories !== undefined ? typedCategories : []),
+    ...(typedTags !== undefined ? typedTags : []),
+    ...(typedLocations !== undefined ? typedLocations : [])
+  ]
+
+  // Récupération des posts
+  const postsResponse = await directus.items('articles').readByQuery({
+    fields: [
+      '*',
+      'tags.tags_id.*',
+      'category.*',
+      'photo_gallery.directus_files_id.*',
+      'locations.locations_id.*'
+    ],
+    filter: {
+      status: { _eq: 'published' }
+    },
+    sort: ['-date_created']
+  })
+  const articles = postsResponse?.data as Blogpost[] | undefined
+
+  // On génère la liste des postes filtrés selon le type et la taxonomie
+  return taxonomies?.map((taxonomy) => {
+    let filteredArticles: Blogpost[] = []
+
+    // Filtrage des posts pour chaque taxonomie
+    if (taxonomy.type === 'categories') {
+      filteredArticles = articles?.filter((article) => {
+        return article.category.id === taxonomy.id
+      }) as Blogpost[]
+    } else if (taxonomy.type === 'tags') {
+      filteredArticles = articles?.filter((article) => {
+        return article.tags?.some((item) => item.tags_id.id === taxonomy.id)
+      }) as Blogpost[]
+    } else if (taxonomy.type === 'locations') {
+      filteredArticles = articles?.filter((article) => {
+        return article.locations?.some((item) => item.locations_id.id === taxonomy.id)
+      }) as Blogpost[]
+    }
+
+    // Génération de la pagination
+    return paginate(filteredArticles, {
+      params: {
+        taxonomy: taxonomy.type,
+        slug: taxonomy.slug
+      },
+      props: {
+        taxonomyName: taxonomy.name
+      },
+      pageSize: postPerPage
+    })
+  })
+}
+
+interface Page extends PageResponse {
+  data: Blogpost[]
+}
+export interface Props {
+  page: Page
+}
+export interface Params {
+  taxonomy: string
+  slug: string
+}
+
+const { page, taxonomyName } = Astro.props
+const { taxonomy, slug } = Astro.params
+
+// Tableaux de correspondances
+const taxonomiesTypesNames = {
+  categories: 'Catégories',
+  tags: 'Tags',
+  locations: 'Lieux'
+}
+const taxonomyTypesNames = {
+  categories: 'Catégorie',
+  tags: 'Tag',
+  locations: 'Lieu'
+}
+
+/** Titre de la page */
+const pageTitle =
+  page.lastPage === 1
+    ? `${taxonomyTypesNames[taxonomy as TaxonomySlug]} : ${taxonomyName}`
+    : `${taxonomyTypesNames[taxonomy as TaxonomySlug]} : ${taxonomyName} - page ${page.currentPage}`
+
+/** Chemin de l'url propre */
+const pathname = Astro.url.pathname.replace(page.currentPage.toString(), '')
+/** Pagination */
+const pagesArr = Array.from(Array(page.lastPage).keys()).map((index) => {
+  return {
+    url: `${pathname}${index !== 0 ? `/${index + 1}` : ''}`,
+    isCurrent: index + 1 === page.currentPage
+  }
+})
+
+// Objet de pagination
+const pagination = {
+  list: pagesArr,
+  next: page.url.next,
+  prev: page.url.prev
+}
+
+// Tableau de fil d'Ariane
+const breadcrumb = [
+  {
+    url: `/${taxonomy}`,
+    label: taxonomiesTypesNames[taxonomy as TaxonomySlug],
+    isCurrent: false
+  },
+  {
+    url: `/${taxonomy}/${slug}`,
+    label: taxonomyName,
+    isCurrent: true
+  }
+]
+---
+
+<BaseLayout
+  pageTitle={pageTitle}
+  bodyClass={'page-list'}
+  breadcrumb={breadcrumb}
+>
+  <h1 class="title-bordered">{pageTitle}</h1>
+  {
+    page.data.length > 0 && (
+      <ul class="posts-list list-unstyled page-content">
+        {page.data?.map((post) => (
+          <li>
+            <Post post={post} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    page.data.length === 0 && (
+      <div class="page-content">
+        <p class="text-large">Aucun article lié à {taxonomyName}</p>
+      </div>
+    )
+  }
+
+  {page.lastPage > 1 && <Pagination pagination={pagination} />}
+</BaseLayout>
