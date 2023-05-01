@@ -126,6 +126,7 @@
 
 .title-bordered {
   position: relative;
+  margin-bottom: var(--spacer-16);
 }
 
 .title-bordered::before {

@@ -1,14 +1,13 @@
-:root {
+.page-list {
+  /* Override */
+  --padding-block-start-main: var(--spacer-32);
+
   --row-gap-list-posts: var(--spacer-32);
   --row-gap-list-taxonomies: var(--spacer-8);
 
   /* Spacing */
-  --margin-block-start-content: var(--spacer-56);
+  --margin-block-start-content: var(--spacer-36);
   --margin-block-start-pagination: var(--spacer-36);
-}
-
-.page-list {
-  --padding-block-start-main: var(--spacer-32);
 }
 
 .page-list .breadcrumb {
@@ -21,7 +20,7 @@
 
 
 .page-list .posts-list,
-.page-list .taxonomies-list {
+.page-list .taxonomies-links-list {
   display: grid;
 }
 
@@ -31,7 +30,7 @@
 }
 
 /* Liste de taxonomies */
-.page-list .taxonomies-list {
+.page-list .taxonomies-links-list {
   row-gap: var(--row-gap-list-taxonomies);
 }
 .page-list .taxonomies-link {
@@ -46,12 +45,12 @@
 
 
 @media screen and (min-width: 768px) {
-  :root {
+  .page-list {
     --row-gap-list-posts: var(--spacer-36);
     --row-gap-list-taxonomies: var(--spacer-12);
 
     /* Spacing */
-    --margin-block-start-content: var(--spacer-64);
+    --margin-block-start-content: var(--spacer-54);
     --margin-block-start-pagination: var(--spacer-40);
   }
 }
