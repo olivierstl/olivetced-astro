@@ -477,6 +477,7 @@ export interface components {
       category: components['schemas']['ItemsCategories']
       photo_gallery?: (number | components['schemas']['ItemsArticlesFiles'])[]
       tags?: (number | components['schemas']['ItemsArticlesTags'])[]
+      locations?: (number | components['schemas']['ItemsArticlesLocations'])[]
     }
     ItemsArticlesFiles: {
       id: number
@@ -488,6 +489,11 @@ export interface components {
       articles_id: (string | components['schemas']['ItemsArticles']) | null
       tags_id: (string | components['schemas']['ItemsTags']) | null
     }
+    ItemsArticlesLocations: {
+      id: number
+      articles_id: (string | components['schemas']['ItemsArticles']) | null
+      locations_id: (string | components['schemas']['ItemsLocations']) | null
+    }
     ItemsCategories: {
       id: string
       name: string
@@ -497,6 +503,15 @@ export interface components {
       id: string
       name: string
       slug: string
+    }
+    ItemsLocations: {
+      id: string
+      name: string
+      slug: string
+      map_coordinates?: {
+        type: 'Point'
+        coordinates: [long: number, lat: number]
+      }
     }
     Activity: {
       /** Unique identifier for the object. */
@@ -4416,16 +4431,19 @@ export type MyCollections = {
   articles: components['schemas']['ItemsArticles']
   articles_files: components['schemas']['ItemsArticlesFiles']
   articles_tags: components['schemas']['ItemsArticlesTags']
+  articles_locations: components['schemas']['ItemsArticlesLocations']
   categories: components['schemas']['ItemsCategories']
   tags: components['schemas']['ItemsTags']
+  locations: components['schemas']['ItemsLocations']
 }
 
 export type DirectusFile = components['schemas']['Files']
 
 export type Category = components['schemas']['ItemsCategories']
 
-export type Blogpost = Omit<MyCollections['articles'], 'tags' | 'photo_gallery'> & {
+export type Blogpost = Omit<MyCollections['articles'], 'tags' | 'photo_gallery' | 'locations'> & {
   tags?: { tags_id: components['schemas']['ItemsTags'] }[]
+  locations?: { locations_id: components['schemas']['ItemsLocations'] }[]
   photo_gallery?: { directus_files_id: components['schemas']['Files'] }[]
 }
 
@@ -4450,4 +4468,13 @@ export type PageResponse = {
     /** url of the previous page */
     prev?: string
   }
+}
+
+export type TaxonomySlug = 'categories' | 'tags' | 'locations'
+
+export type Taxonomy = {
+  id: string
+  name: string
+  slug: string
+  [key: string]: undefined
 }
