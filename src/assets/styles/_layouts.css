@@ -1,5 +1,5 @@
 :root {
-  --padding-block-start-main: var(--spacer-56);
+  --padding-block-start-main: var(--spacer-32);
   --padding-block-end-main: var(--spacer-60);
 }
 
@@ -62,6 +62,15 @@
 
   .main > * {
     grid-column: 2;
+  }
+}
+
+
+
+@media screen and (min-width: 768px) {
+  :root {
+    --padding-block-start-main: var(--spacer-56);
+    --padding-block-end-main: var(--spacer-80);
   }
 }
 
