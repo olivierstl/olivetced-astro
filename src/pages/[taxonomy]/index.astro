@@ -1,0 +1,89 @@
+---
+// Composants
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import IconChevron from '@/components/icons/IconChevron.vue'
+
+// Types
+import type { Taxonomy, TaxonomySlug } from '@/types/my-collections'
+
+// Utilitaires
+import { getDirectusClient } from '@/utils/directus-toolbox'
+
+// Styles
+import '@/assets/styles/pages/page-list.css'
+
+export async function getStaticPaths() {
+  const pages = [
+    {
+      taxonomy: 'locations',
+      name: 'Lieux'
+    },
+    {
+      taxonomy: 'tags',
+      name: 'Tags'
+    },
+    {
+      taxonomy: 'categories',
+      name: 'Catégories'
+    }
+  ]
+  return pages.map(({ taxonomy, name }) => {
+    return {
+      params: { taxonomy },
+      props: { name }
+    }
+  })
+}
+
+const { taxonomy } = Astro.params
+const { name } = Astro.props
+
+const directus = await getDirectusClient()
+
+// Récupération des catégories
+const taxoResponse = await directus.items(taxonomy as TaxonomySlug).readByQuery({
+  sort: ['name']
+})
+const taxonomies = taxoResponse?.data as Taxonomy[]
+
+/** Titre de la page */
+const pageTitle = `Liste des ${name.toLowerCase()}`
+
+const breadcrumb = [
+  {
+    url: `/${taxonomy}`,
+    label: name,
+    isCurrent: true
+  }
+]
+---
+
+<BaseLayout
+  pageTitle={pageTitle}
+  bodyClass={'page-list'}
+  breadcrumb={breadcrumb}
+>
+  <h1 class="title-bordered">{pageTitle}</h1>
+
+  <div class="page-content">
+    <ul class="taxonomies-list list-unstyled">
+      {
+        taxonomies?.map((item) => (
+          <li class="taxonomies-item">
+            <a
+              class="taxonomies-link button-link text-large"
+              href={`/${taxonomy}/${item.slug}`}
+            >
+              <IconChevron
+                width="24"
+                height="24"
+                class="rotate-180"
+              />
+              {item.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>
