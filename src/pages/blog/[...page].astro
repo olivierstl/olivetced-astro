@@ -21,7 +21,13 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 
   // Récupération des posts
   const postsResponse = await directus.items('articles').readByQuery({
-    fields: ['*', 'tags.tags_id.*', 'category.*', 'photo_gallery.directus_files_id.*'],
+    fields: [
+      '*',
+      'tags.tags_id.*',
+      'category.*',
+      'photo_gallery.directus_files_id.*',
+      'locations.locations_id.*'
+    ],
     filter: {
       status: { _eq: 'published' }
     },

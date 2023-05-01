@@ -18,6 +18,9 @@ const Heading = `h${heading}`
 /** Array de tags clean */
 const tags = post.tags?.map((tag) => tag.tags_id)
 
+/** Array de lieux clean */
+const locations = post.locations?.map((location) => location.locations_id)
+
 /** Array de medias clean */
 const gallery = post.photo_gallery?.map((photo) => photo.directus_files_id)
 
@@ -98,9 +101,9 @@ const articleDate = post.date_updated
     </p>
     {
       tags && tags.length > 0 && (
-        <div class="tags">
-          <p class="post-info text-small">Tags&nbsp;:</p>
-          <ul class="post-tag-list text-small">
+        <div class="taxonomies">
+          <p class="post-info text-small">Tag(s)&nbsp;:</p>
+          <ul class="post-taxonomies-list post-tags-list text-small">
             {tags.map((tag) => (
               <li>
                 <a
@@ -108,6 +111,25 @@ const articleDate = post.date_updated
                   href={`/tags/${tag.slug}`}
                 >
                   {tag.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+    {
+      locations && locations.length > 0 && (
+        <div class="taxonomies">
+          <p class="post-info text-small">Lieu(x)&nbsp;:</p>
+          <ul class="post-taxonomies-list text-small">
+            {locations.map((location) => (
+              <li>
+                <a
+                  class="link"
+                  href={`/locations/${location.slug}`}
+                >
+                  {location.name}
                 </a>
               </li>
             ))}

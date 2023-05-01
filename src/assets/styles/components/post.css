@@ -156,18 +156,18 @@
   color: var(--color-text-post-info);
 }
 
-.post .tags {
+.post .taxonomies {
   display: flex;
   gap: var(--spacer-4);
 }
 
-.post-tag-list {
+.post-taxonomies-list {
   display: flex;
   flex-wrap: wrap;
   column-gap: var(--spacer-12);
 }
 
-.post-tag-list a::before {
+.post-tags-list a::before {
   content: '#';
 }
 
