@@ -25,6 +25,7 @@
 
 .body {
   background-color: var(--color-background-body);
+  min-height: 100vh;
 }
 
 .modal-backdrop .body::after {
@@ -69,6 +70,7 @@
 @media screen and (min-width: 1024px) {
   .body {
     display: grid;
+    align-content: start;
     grid-template-columns:
       minmax(var(--spacer-20), 1fr)
       14.375rem
