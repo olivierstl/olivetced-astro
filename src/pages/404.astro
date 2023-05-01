@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+
+import '@/assets/styles/pages/page-404.css'
+
+const pageTitle = '404 : page non trouvée'
+---
+
+<BaseLayout
+  pageTitle={pageTitle}
+  bodyClass="page-404"
+>
+  <h1 class="title-bordered">
+    {pageTitle}
+  </h1>
+  <div class="page-content">
+    <p
+      class="text-emote"
+      aria-hidden="true"
+    >
+      ¯\_(ツ)_/¯
+    </p>
+    <p class="error-message text-center">
+      La page que vous cherchez est sans doute dans un autre château...
+    </p>
+    <p class="text-center">
+      <a
+        class="button-primary button-large"
+        href="/"
+      >
+        Page d'accueil
+      </a>
+    </p>
+  </div>
+</BaseLayout>

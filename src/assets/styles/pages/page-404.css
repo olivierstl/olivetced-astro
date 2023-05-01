@@ -1,0 +1,41 @@
+.page-404 {
+  --color-text-emote: var(--color-black-alpha-3);
+  --font-size-emote: var(--spacer-56);
+  --font-size-message: var(--font-size-22);
+
+  /* Spacing */
+  --margin-block-start-content: var(--spacer-52);
+  --gap-row-page-content: var(--spacer-40);
+}
+
+.theme-dark.page-404 {
+  --color-text-emote: var(--color-white-alpha-3);
+}
+
+.page-404 .page-content {
+  margin-block-start: var(--margin-block-start-content);
+  display: grid;
+  row-gap: var(--gap-row-page-content);
+}
+
+.page-404 .text-emote {
+  font-size: var(--font-size-emote);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-emote);
+  text-align: center;
+}
+
+.page-404 .error-message {
+  font-size: var(--font-size-message);
+}
+
+@media screen and (min-width: 768px) {
+  .page-404 {
+    --font-size-emote: var(--spacer-72);
+    --font-size-message: var(--font-size-24);
+
+    /* Spacing */
+    --margin-block-start-content: var(--spacer-64);
+    --gap-row-page-content: var(--spacer-44);
+  }
+}
