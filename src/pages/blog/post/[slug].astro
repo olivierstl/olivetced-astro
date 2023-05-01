@@ -12,7 +12,13 @@ import type { Blogpost } from '@/types/my-collections'
 export async function getStaticPaths() {
   const directus = await getDirectusClient()
   const response = await directus.items('articles').readByQuery({
-    fields: ['*', 'tags.tags_id.*', 'category.*', 'photo_gallery.directus_files_id.*'],
+    fields: [
+      '*',
+      'tags.tags_id.*',
+      'category.*',
+      'photo_gallery.directus_files_id.*',
+      'locations.locations_id.*'
+    ],
     filter: {
       status: { _eq: 'published' }
     }

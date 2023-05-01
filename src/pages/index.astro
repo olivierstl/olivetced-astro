@@ -13,7 +13,13 @@ const postOnHome: number = import.meta.env.PUBLIC_ITEMS_ON_HOME
 
 // Pagination : https://docs.astro.build/fr/core-concepts/routing/#pagination
 const response = await directus.items('articles').readByQuery({
-  fields: ['*', 'tags.tags_id.*', 'category.*', 'photo_gallery.directus_files_id.*'],
+  fields: [
+    '*',
+    'tags.tags_id.*',
+    'category.*',
+    'photo_gallery.directus_files_id.*',
+    'locations.locations_id.*'
+  ],
   filter: {
     status: {
       _in: ['published']
