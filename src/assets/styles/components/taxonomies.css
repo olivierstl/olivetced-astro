@@ -1,0 +1,35 @@
+.taxonomies {
+  --font-family-link: var(--font-family-serif);
+  --font-size-taxonomy-link: var(--font-size-15);
+  --color-text-taxonomy: var(--color-text-default);
+
+  color: var(--color-text-taxonomy);
+}
+
+.taxonomies [class*="link"] {
+  display: inline-block;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-taxonomy-link);
+}
+
+
+.taxonomies-list-wrapper {
+  display: flex;
+  gap: var(--spacer-4);
+}
+
+.taxonomies-list {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--spacer-12);
+}
+
+.tags-list a::before {
+  content: '#';
+}
+
+@media screen and (min-width: 768px) {
+  .taxonomies {
+    --font-size-taxonomy-link: var(--font-size-17);
+  }
+}

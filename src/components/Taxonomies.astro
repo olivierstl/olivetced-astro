@@ -1,0 +1,65 @@
+---
+// Types
+import type { MyCollections } from '@/types/my-collections'
+
+// Styles
+import '@/assets/styles/components/taxonomies.css'
+
+export interface Props {
+  category: MyCollections.category
+  tags: MyCollections.tags[]
+  locations: MyCollections.locations[]
+}
+
+const { category, tags, locations } = Astro.props
+---
+
+<div class="taxonomies">
+  <p class="taxonomy text-small">
+    Catégorie&nbsp;:
+    <a
+      class="link"
+      href={`/categories/${category.slug}`}
+    >
+      {category.name}
+    </a>
+  </p>
+  {
+    tags && tags.length > 0 && (
+      <div class="taxonomies-list-wrapper">
+        <p class="taxonomy text-small">Tag(s)&nbsp;:</p>
+        <ul class="taxonomies-list tags-list text-small list-unstyled">
+          {tags.map((tag) => (
+            <li>
+              <a
+                class="link"
+                href={`/tags/${tag.slug}`}
+              >
+                {tag.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+  {
+    locations && locations.length > 0 && (
+      <div class="taxonomy taxonomies-list-wrapper">
+        <p class="taxonomy text-small">Lieu(x)&nbsp;:</p>
+        <ul class="taxonomies-list text-small list-unstyled">
+          {locations.map((location) => (
+            <li>
+              <a
+                class="link"
+                href={`/locations/${location.slug}`}
+              >
+                {location.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</div>

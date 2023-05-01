@@ -1,6 +1,7 @@
 ---
 import Gallery from '@/components/Gallery.vue'
 import YouTubeIframe from '@/components/YouTubeIframe.astro'
+import Taxonomies from '@/components/Taxonomies.astro'
 
 import { useDateText } from '@/utils/useDateFormat'
 import type { Blogpost } from '@/types/my-collections'
@@ -90,52 +91,10 @@ const articleDate = post.date_updated
 
   <!-- Footer -->
   <div class="post-footer layout-grid-wrapper-post">
-    <p class="post-info text-small post-category">
-      Catégorie&nbsp;:
-      <a
-        class="link"
-        href={`/categories/${post.category.slug}`}
-      >
-        {post.category.name}
-      </a>
-    </p>
-    {
-      tags && tags.length > 0 && (
-        <div class="taxonomies">
-          <p class="post-info text-small">Tag(s)&nbsp;:</p>
-          <ul class="post-taxonomies-list post-tags-list text-small">
-            {tags.map((tag) => (
-              <li>
-                <a
-                  class="link"
-                  href={`/tags/${tag.slug}`}
-                >
-                  {tag.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )
-    }
-    {
-      locations && locations.length > 0 && (
-        <div class="taxonomies">
-          <p class="post-info text-small">Lieu(x)&nbsp;:</p>
-          <ul class="post-taxonomies-list text-small">
-            {locations.map((location) => (
-              <li>
-                <a
-                  class="link"
-                  href={`/locations/${location.slug}`}
-                >
-                  {location.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )
-    }
+    <Taxonomies
+      category={post.category}
+      tags={tags}
+      locations={locations}
+    />
   </div>
 </article>
