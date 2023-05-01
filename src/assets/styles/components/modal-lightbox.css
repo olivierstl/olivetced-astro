@@ -1,14 +1,15 @@
 
 .modal-lightbox {
-  --color-background-modal-header: var(--cherry);
-  --color-text-modal-header: var(--color-on-primary);
+  --color-text-modal-header: var(--color-black-alpha-7);
 
   --padding-block-modal-header: var(--spacer-4);
   --padding-inline-modal-header: var(--spacer-16) var(--spacer-4);
-  --padding-block-modal-content: var(--spacer-24) var(--spacer-12);
+  --padding-block-modal-content: var(--spacer-12) var(--spacer-12);
   --padding-inline-modal-content: var(--spacer-24);
 
-  --border-radius-modal: 4px;
+  --border-radius-modal: 2px;
+
+  --font-family-header: var(--font-family-default);
 
 
   display: grid;
@@ -21,18 +22,21 @@
   grid-row: 2;
 }
 
-.modal-lightbox .modal-header,
 .modal-lightbox .modal-header-content [class*="title-"] {
   color: var(--color-text-modal-header);
+  font-family: var(--font-family-header);
 }
 
 .modal-lightbox .carousel {
+  --margin-negative-carousel-arrows: var(--spacer-20);
+
   height: 100%;
 }
 
+
+
 @media screen and (min-width: 768px) {
   .modal-lightbox {
-    --padding-block-modal-header: var(--spacer-8);
     --padding-inline-modal-header: var(--spacer-24) var(--spacer-8);
   }
 }

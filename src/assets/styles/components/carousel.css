@@ -2,6 +2,7 @@
   --size-carousel-thumbnails: 6.25rem;
   --width-gap-carousel-thumbnails: var(--spacer-12);
   --outline-thumbnails: 2px solid var(--color-black-alpha-2);
+  --margin-negative-carousel-arrows: var(--spacer-12);
 
   display: grid;
   grid-template-rows: 1fr;
@@ -28,10 +29,10 @@
 }
 
 .carousel-button-prev {
-  margin-inline-start: calc(var(--spacer-12) * -1);
+  margin-inline-start: calc(var(--margin-negative-carousel-arrows) * -1);
 }
 .carousel-button-next {
-  margin-inline-end: calc(var(--spacer-12) * -1);
+  margin-inline-end: calc(var(--margin-negative-carousel-arrows) * -1);
 }
 
 /* Liste des thumbnails */

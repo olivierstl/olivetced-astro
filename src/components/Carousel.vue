@@ -12,7 +12,7 @@
     >
       <button
         type="button"
-        class="button-secondary button-square carousel-control carousel-button-prev"
+        class="button-primary button-square carousel-control carousel-button-prev"
         v-on:click="goToPreviousSlide()"
       >
         <span class="visually-hidden">
@@ -25,7 +25,7 @@
       </button>
       <button
         type="button"
-        class="button-secondary button-square carousel-control carousel-button-next"
+        class="button-primary button-square carousel-control carousel-button-next"
         v-on:click="goToNextSlide()"
       >
         <span class="visually-hidden">

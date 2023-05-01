@@ -24,7 +24,7 @@
       class="modal-lightbox"
     >
       <template v-slot:header>
-        <h1 class="title-3">
+        <h1 class="title-4">
           Diaporama
         </h1>
       </template>
@@ -37,7 +37,7 @@
             <picture class="gallery-picture">
               <img :src="`${apiRoute}/assets/${photos[index].id}`" :alt="photos[index].title"/>
             </picture>
-            <figcaption class="figcation gallery-figcation text-center">
+            <figcaption class="figcation gallery-figcation text-center text-large">
               {{ photos[index].title }}
             </figcaption>
           </figure>
