@@ -26,9 +26,7 @@ const locations = post.locations?.map((location) => location.locations_id)
 const gallery = post.photo_gallery?.map((photo) => photo.directus_files_id)
 
 /** Date au bon format */
-const articleDate = post.date_updated
-  ? useDateText(post.date_updated)
-  : useDateText(post.date_created)
+const articleDate = useDateText(post.date_created)
 ---
 
 <article class="post">
