@@ -204,7 +204,7 @@ abbr {
 .wysiwyg-content h2 { margin-block: var(--spacer-48) var(--spacer-12); }
 .wysiwyg-content h3 { margin-block: var(--spacer-48) var(--spacer-8); }
 .wysiwyg-content h4 { margin-block: var(--spacer-24) var(--spacer-10); }
-.wysiwyg-content p {
+.wysiwyg-content p:not(:last-child) {
   margin-block-end: var(--spacer-18);
 }
 
@@ -222,7 +222,7 @@ abbr {
 .wysiwyg-content img {
   display: block;
   margin-inline: auto;
-  margin-block: var(--spacer-72);
+  margin-block: var(--spacer-58);
 }
 
 .wysiwyg-content ol,

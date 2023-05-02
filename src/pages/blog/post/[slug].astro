@@ -86,17 +86,16 @@ const gallery = post.photo_gallery ? post.photo_gallery.map((photo) => photo.dir
     )
   } -->
 
-  <h1 class="title-bordered page-title">{post.title}</h1>
-
-  <div class="post-infos">
+  <div class="page-header">
+    <h1 class="page-title">{post.title}</h1>
     <PostDate date={post.date_created} />
-
-    <Taxonomies
-      category={post.category}
-      tags={tags}
-      locations={locations}
-    />
   </div>
+
+  <Taxonomies
+    category={post.category}
+    tags={tags}
+    locations={locations}
+  />
 
   <div class="page-content">
     <!-- Vidéo YT -->
