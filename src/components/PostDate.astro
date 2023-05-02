@@ -1,0 +1,18 @@
+---
+import { useDateText } from '@/utils/useDateFormat'
+
+import '@/assets/styles/components/post-date.css'
+
+const { date } = Astro.props
+
+/** Date au bon format */
+const articleDate = useDateText(date)
+---
+
+<p class="text-small post-date">
+  <time class="post-time">
+    <span class="day">{articleDate.day}</span>
+    <span class="month">{articleDate.month}</span>
+    <span class="year visually-hidden">{articleDate.month}</span>
+  </time>
+</p>

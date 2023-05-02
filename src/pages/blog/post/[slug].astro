@@ -4,10 +4,10 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 import Gallery from '@/components/Gallery.vue'
 import YouTubeIframe from '@/components/YouTubeIframe.astro'
 import Taxonomies from '@/components/Taxonomies.astro'
+import PostDate from '@/components/PostDate.astro'
 
 // Utilitaires
 import { getDirectusClient } from '@/utils/directus-toolbox'
-import { useDateText } from '@/utils/useDateFormat'
 
 // Types
 import type { Blogpost } from '@/types/my-collections'
@@ -62,9 +62,6 @@ const breadcrumb = [
   }
 ]
 
-/** Date au bon format */
-const articleDate = useDateText(post.date_created)
-
 /** Array de tags clean */
 const tags = post.tags ? post.tags?.map((tag) => tag.tags_id) : []
 
@@ -91,12 +88,7 @@ const gallery = post.photo_gallery ? post.photo_gallery.map((photo) => photo.dir
 
   <h1 class="title-bordered page-title">{post.title}</h1>
 
-  <p class="text-small post-date">
-    <time class="post-time">
-      <span class="day">{articleDate.day}</span>
-      <span class="month">{articleDate.month}</span>
-    </time>
-  </p>
+  <PostDate date={post.date_created} />
 
   <Taxonomies
     category={post.category}

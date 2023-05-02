@@ -2,8 +2,8 @@
 import Gallery from '@/components/Gallery.vue'
 import YouTubeIframe from '@/components/YouTubeIframe.astro'
 import Taxonomies from '@/components/Taxonomies.astro'
+import PostDate from '@/components/PostDate.astro'
 
-import { useDateText } from '@/utils/useDateFormat'
 import type { Blogpost } from '@/types/my-collections'
 
 import '@styles/components/post.css'
@@ -32,12 +32,8 @@ const gallery = post.photo_gallery ? post.photo_gallery.map((photo) => photo.dir
     <Heading class:list={['post-title title-3']}>
       <a href={`/blog/post/${post.slug}`}>{post.title}</a>
     </Heading>
-    <p class="text-small post-date">
-      <time class="post-time">
-        <span class="day">{articleDate.day}</span>
-        <span class="month">{articleDate.month}</span>
-      </time>
-    </p>
+
+    <PostDate date={post.date_created} />
   </div>
 
   <!-- Content -->

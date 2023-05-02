@@ -5,13 +5,6 @@
   --border-radius-post: 2px;
   --aspect-ratio-post-hero: 5/2;
 
-  /* Bloc date */
-  --color-background-post-date: var(--color-primary);
-  --color-box-shadow-post-date: var(--color-primary-dark);
-  --color-text-post-date: var(--white);
-  --font-size-post-date-day: var(--font-size-20);
-  --padding-post-date-day: var(--spacer-6) var(--spacer-6);
-
   /* Spacing */
   --width-gutter-post-start: var(--spacer-40);
   --width-gutter-post-end: var(--spacer-12);
@@ -34,8 +27,6 @@
   --color-background-post: rgba(--color-stone-900);
   --border-color-post: var(--color-white-alpha-2);
 
-  --color-background-post-date: var(--color-cherry-700);
-  --color-box-shadow-post-date: var(--color-cherry-600);
   /* --color-text-post-date: var(--color-primary-dark); */
   --color-text-post-header-link: var(--color-stone-50);
 }
@@ -56,37 +47,19 @@
 
 
 /* Header */
-.post-header .post-title {
+.post .post-title {
   font-weight: 600;
   margin-top: var(--spacer-12);
 }
-.post-header .post-title a {
+
+.post .post-title a {
   color: var(--color-text-post-header-link);
 }
 
-/* Date */
-.post-header .post-date {
+.post .post-date {
   grid-column: 1;
   grid-row: 1;
   margin-left: calc(var(--spacer-12) * -1);
-}
-
-.post-header .post-time {
-  display: inline-grid;
-  row-gap: var(--spacer-2);
-  line-height: var(--line-height-1);
-  text-align: center;
-  background-color: var(--color-background-post-date);
-  color: var(--color-text-post-date);
-  padding: var(--padding-post-date-day);
-  border-radius: 4px;
-}
-
-.post-header .day {
-  font-family: var(--font-family-serif);
-  font-size: var(--font-size-post-date-day);
-  font-weight: var(--font-weight-bold);
-  margin-bottom: calc(var(--spacer-4) * -1);
 }
 
 
@@ -145,10 +118,6 @@
 
 @media screen and (min-width: 768px) {
   .post {
-    /* Bloc date */
-    --font-size-post-date-day: var(--font-size-22);
-    --padding-post-date-day: var(--spacer-8) var(--spacer-8);
-
     /* Spacing */
     --padding-block-post: var(--spacer-12) var(--spacer-40);
     --width-gutter-post-start: var(--spacer-54);
