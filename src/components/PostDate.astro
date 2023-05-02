@@ -9,8 +9,11 @@ const { date } = Astro.props
 const articleDate = useDateText(date)
 ---
 
-<p class="text-small post-date">
-  <time class="post-time">
+<p class="post-date">
+  <time
+    class="post-time"
+    datetime={date}
+  >
     <span class="day">{articleDate.day}</span>
     <span class="month">{articleDate.month}</span>
     <span class="year visually-hidden">{articleDate.month}</span>

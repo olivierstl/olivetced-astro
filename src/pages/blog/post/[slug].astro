@@ -88,51 +88,55 @@ const gallery = post.photo_gallery ? post.photo_gallery.map((photo) => photo.dir
 
   <h1 class="title-bordered page-title">{post.title}</h1>
 
-  <PostDate date={post.date_created} />
+  <div class="post-infos">
+    <PostDate date={post.date_created} />
 
-  <Taxonomies
-    category={post.category}
-    tags={tags}
-    locations={locations}
-  />
+    <Taxonomies
+      category={post.category}
+      tags={tags}
+      locations={locations}
+    />
+  </div>
 
-  <!-- Vidéo YT -->
-  {
-    post.video_hash && (
-      <YouTubeIframe
-        v-if="post.category.slug === 'videos' && post.video_hash"
-        hash={post.video_hash}
-      />
-    )
-  }
+  <div class="page-content">
+    <!-- Vidéo YT -->
+    {
+      post.video_hash && (
+        <YouTubeIframe
+          v-if="post.category.slug === 'videos' && post.video_hash"
+          hash={post.video_hash}
+        />
+      )
+    }
 
-  <!-- Galerie photo -->
-  {
-    gallery && gallery.length > 0 && (
-      <Gallery
-        client:load
-        photos={gallery}
-      />
-    )
-  }
+    <!-- Galerie photo -->
+    {
+      gallery && gallery.length > 0 && (
+        <Gallery
+          client:load
+          photos={gallery}
+        />
+      )
+    }
 
-  <!-- Chapeau -->
-  {
-    post.excerpt && (
-      <p
-        class="page-headline text-large"
-        set:html={post.excerpt}
-      />
-    )
-  }
+    <!-- Chapeau -->
+    {
+      post.excerpt && (
+        <p
+          class="page-headline text-large"
+          set:html={post.excerpt}
+        />
+      )
+    }
 
-  <!-- Contenu -->
-  {
-    post.content && (
-      <div
-        class="page-content wysiwyg-content"
-        set:html={post.content}
-      />
-    )
-  }
+    <!-- Contenu -->
+    {
+      post.content && (
+        <div
+          class="wysiwyg-content"
+          set:html={post.content}
+        />
+      )
+    }
+  </div>
 </BaseLayout>

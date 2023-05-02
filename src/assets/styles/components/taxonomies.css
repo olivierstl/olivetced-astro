@@ -1,11 +1,13 @@
 .taxonomies {
   --font-family-link: var(--font-family-serif);
+  --font-size-taxonomy: var(--font-size-small);
   --font-size-taxonomy-link: var(--font-size-15);
   --color-text-taxonomy: var(--color-text-default);
   --text-decoration-link: none;
   --text-decoration-link-hover: underline;
 
   color: var(--color-text-taxonomy);
+  font-size: var(--font-size-taxonomy);
 }
 
 .taxonomies [class*="link"] {
@@ -13,7 +15,6 @@
   font-weight: var(--font-weight-medium);
   font-size: var(--font-size-taxonomy-link);
 }
-
 
 .taxonomies-list-wrapper {
   display: flex;

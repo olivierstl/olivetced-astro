@@ -15,7 +15,7 @@ const { category, tags, locations } = Astro.props
 ---
 
 <div class="taxonomies">
-  <p class="taxonomy text-small">
+  <p class="taxonomy">
     Catégorie&nbsp;:
     <a
       class="link"
@@ -27,8 +27,8 @@ const { category, tags, locations } = Astro.props
   {
     tags && tags.length > 0 && (
       <div class="taxonomies-list-wrapper">
-        <p class="taxonomy text-small">Tag(s)&nbsp;:</p>
-        <ul class="taxonomies-list tags-list text-small list-unstyled">
+        <p class="taxonomy">Tag(s)&nbsp;:</p>
+        <ul class="taxonomies-list tags-list list-unstyled">
           {tags.map((tag) => (
             <li>
               <a
@@ -46,8 +46,8 @@ const { category, tags, locations } = Astro.props
   {
     locations && locations.length > 0 && (
       <div class="taxonomy taxonomies-list-wrapper">
-        <p class="taxonomy text-small">Lieu(x)&nbsp;:</p>
-        <ul class="taxonomies-list text-small list-unstyled">
+        <p class="taxonomy">Lieu(x)&nbsp;:</p>
+        <ul class="taxonomies-list list-unstyled">
           {locations.map((location) => (
             <li>
               <a

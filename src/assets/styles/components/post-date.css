@@ -3,6 +3,7 @@
   --color-background-post-date: var(--color-primary);
   --color-box-shadow-post-date: var(--color-primary-dark);
   --color-text-post-date: var(--white);
+  --font-size-post-date: var(--font-size-small);
   --font-size-post-date-day: var(--font-size-20);
   --padding-post-date-day: var(--spacer-6) var(--spacer-6);
 }
@@ -21,6 +22,7 @@
   color: var(--color-text-post-date);
   padding: var(--padding-post-date-day);
   border-radius: 4px;
+  font-size: var(--font-size-post-date);
 }
 
 .post-date .day {
