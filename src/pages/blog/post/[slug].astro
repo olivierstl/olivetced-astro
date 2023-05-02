@@ -66,13 +66,13 @@ const breadcrumb = [
 const articleDate = useDateText(post.date_created)
 
 /** Array de tags clean */
-const tags = post.tags?.map((tag) => tag.tags_id)
+const tags = post.tags ? post.tags?.map((tag) => tag.tags_id) : []
 
 /** Array de lieux clean */
-const locations = post.locations?.map((location) => location.locations_id)
+const locations = post.locations ? post.locations.map((location) => location.locations_id) : []
 
 /** Array de medias clean */
-const gallery = post.photo_gallery?.map((photo) => photo.directus_files_id)
+const gallery = post.photo_gallery ? post.photo_gallery.map((photo) => photo.directus_files_id) : []
 ---
 
 <BaseLayout
