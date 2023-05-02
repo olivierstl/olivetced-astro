@@ -125,18 +125,9 @@
 }
 
 .title-bordered {
-  position: relative;
-  margin-bottom: var(--spacer-16);
+  padding-bottom: var(--spacer-16);
+  background-image: linear-gradient(var(--color-primary), var(--color-primary));
+  background-size: var(--spacer-48) 4px;
+  background-repeat: no-repeat;
+  background-position: bottom left;
 }
-
-.title-bordered::before {
-  content: '';
-  position: absolute;
-  height: 4px;
-  width: var(--spacer-48);
-  bottom: calc(var(--spacer-12) * -1);
-  background-color: var(--color-primary);
-}
-
-
-
