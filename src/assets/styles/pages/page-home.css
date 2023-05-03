@@ -1,0 +1,155 @@
+.page-home {
+  --magin-block-end-home-title: var(--spacer-20);
+  /* Section */
+  --gap-row-home-section: var(--spacer-28);
+  --margin-block-start-section: var(--spacer-72);
+
+  /* Section header */
+  --margin-block-end-section-header: var(--spacer-16);
+
+  /* Liste de posts */
+  --gap-row-home-posts-list: var(--spacer-24);
+  --gap-column-home-posts-list: 0;
+}
+
+.page-home .page-title {
+  margin-block-end: var(--magin-block-end-home-title);
+}
+
+/* Section */
+.page-home .section {
+  display: grid;
+  row-gap: var(--gap-row-home-section);
+}
+.page-home .section + .section {
+  margin-block-start: var(--margin-block-start-section);
+}
+
+/* Header de section */
+.page-home .section-posts .section-header {
+  margin-block-end: var(--margin-block-end-section-header);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--spacer-18);
+}
+
+.page-home .section-title {
+  line-height: var(--line-height-medium);
+}
+
+.page-home .section-link {
+  align-self: end;
+  min-height: var(--spacer-32);
+  column-gap: var(--spacer-2);
+}
+
+.page-home .section-link .icon {
+  margin-block-start: var(--spacer-2);
+}
+
+
+
+/* Liste de posts */
+.page-home .posts-list {
+  display: grid;
+  row-gap: var(--gap-row-home-posts-list);
+}
+
+.page-home .section-button {
+  /* Icône, on réduit le padding */
+  padding-inline-end: calc(var(--padding-inline-button-default) / 2);
+  justify-self: end;
+}
+
+/* Sections de taxo */
+.page-home .taxonomies-links-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  row-gap: var(--spacer-8);
+  column-gap: var(--spacer-32);
+}
+.page-home .taxonomies-link {
+  column-gap: var(--spacer-4);
+}
+
+
+/* Section about */
+.page-home .section-about p + p {
+  margin-block-start: var(--spacer-20);
+}
+
+.page-home .about-image {
+  float: right;
+  margin-inline-start: var(--spacer-28);
+  margin-block-start: var(--spacer-12);
+  margin-block-end: var(--spacer-12);
+}
+
+
+
+@media screen and (min-width: 568px) {
+  .page-home .taxonomies-links-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .page-home {
+    /* Section */
+    --gap-row-home-section: var(--spacer-32);
+
+    /* Section header */
+    --margin-block-end-section-header: var(--spacer-8);
+
+    --gap-row-home-posts-list: var(--spacer-24);
+  }
+
+  .page-home .section-header {
+    column-gap: var(--spacer-24);
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .page-home {
+    --margin-block-start-section: var(--spacer-100);
+  }
+
+  .page-home .taxonomies-links-list {
+    grid-template-columns: repeat(1, auto);
+    column-gap: var(--spacer-48);
+    justify-content: start;
+  }
+
+  .section-locations .taxonomies-links-list {
+    grid-template-columns: repeat(2, auto);
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .page-home .main {
+    align-items: start;
+    grid-template-columns: 4fr 5fr;
+    column-gap: var(--spacer-48);
+  }
+
+  .page-home .page-title,
+  .page-home .section-posts {
+    grid-column: 1 / span 2;
+  }
+
+  .page-home .section-categories,
+  .page-home .section-locations {
+    /* grid-column: 1; */
+  }
+
+  .page-home .section-about {
+    grid-column: 1 / span 2;
+  }
+
+  /* Section about */
+  .page-home .section-about p + p {
+    margin-block-start: var(--spacer-24);
+  }
+}
+

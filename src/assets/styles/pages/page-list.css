@@ -2,7 +2,7 @@
   /* Override */
   --padding-block-start-main: var(--spacer-32);
 
-  --row-gap-list-posts: var(--spacer-32);
+  --row-gap-list-posts: var(--spacer-24);
   --row-gap-list-taxonomies: var(--spacer-8);
 
   /* Spacing */
