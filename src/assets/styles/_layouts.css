@@ -18,6 +18,9 @@
 .body {
   background-color: var(--color-background-body);
   min-height: 100vh;
+  display: grid;
+  align-items: start;
+  grid-template-rows: auto 1fr auto;
 }
 
 .modal-backdrop .body::after {
@@ -46,6 +49,12 @@
 
   .main > * {
     grid-column: 2;
+  }
+
+  .skiplinks,
+  .header {
+    grid-column: 1;
+    grid-row: 1;
   }
 }
 
@@ -85,6 +94,7 @@
     background-color: var(--color-primary);
     grid-column: 1 / span 5;
     z-index: var(--zindex-header);
+    grid-row: 1;
     border-bottom: 4px solid var(--color-background-body);
   }
 

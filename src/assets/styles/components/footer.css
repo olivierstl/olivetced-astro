@@ -1,8 +1,8 @@
 :root {
   --font-size-footer: var(--font-size-12);
   --color-text-footer: var(--color-black-alpha-6);
-  --padding-block-footer: var(--spacer-64) var(--spacer-24);
-  --padding-inline-footer: var(--spacer-36);
+  --padding-block-footer: var(--spacer-58) var(--spacer-20);
+  --padding-inline-footer: var(--spacer-24) var(--spacer-24);
 }
 
 .theme-dark {
@@ -15,6 +15,8 @@
   color: var(--color-text-footer);
   padding-block: var(--padding-block-footer);
   padding-inline: var(--padding-inline-footer);
+  margin-inline: auto;
+  max-width: 30rem;
 }
 
 .footer .link-out::after {
