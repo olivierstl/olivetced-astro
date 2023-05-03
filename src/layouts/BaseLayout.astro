@@ -2,14 +2,13 @@
 import Skiplinks from '@/components/Skiplinks.astro'
 import Breadcrumb from '@/components/Breadcrumb.astro'
 import Header from '@/components/Header.astro'
+import Footer from '@/components/Footer.astro'
 import ButtonScrolltop from '@/components/ButtonScrolltop.astro'
 
 import '@styles/main.css'
 
 const { pageTitle, bodyClass, breadcrumb } = Astro.props
 const siteTitle = import.meta.env.PUBLIC_SITE_TITLE
-
-const currentPath = Astro.url.pathname
 ---
 
 <html lang="fr">
@@ -33,9 +32,10 @@ const currentPath = Astro.url.pathname
       class="main"
       role="main"
     >
-      {currentPath !== '/' && <Breadcrumb breadcrumb={breadcrumb} />}
+      {breadcrumb && <Breadcrumb breadcrumb={breadcrumb} />}
       <slot />
       <ButtonScrolltop />
     </main>
+    <Footer />
   </body>
 </html>

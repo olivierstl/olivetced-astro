@@ -1,0 +1,24 @@
+:root {
+  --font-size-footer: var(--font-size-12);
+  --color-text-footer: var(--color-black-alpha-6);
+  --padding-block-footer: var(--spacer-64) var(--spacer-24);
+  --padding-inline-footer: var(--spacer-36);
+}
+
+.theme-dark {
+  --color-text-footer: var(--color-white-alpha-6);
+}
+
+.footer p {
+  text-align: center;
+  font-size: var(--font-size-footer);
+  color: var(--color-text-footer);
+  padding-block: var(--padding-block-footer);
+  padding-inline: var(--padding-inline-footer);
+}
+
+.footer .link-out::after {
+  width: .75rem;
+  height: .75rem;
+  background-size: .56rem;
+}
