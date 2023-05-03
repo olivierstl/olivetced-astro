@@ -88,7 +88,8 @@
     border-bottom: 4px solid var(--color-background-body);
   }
 
-  .main {
+  .main,
+  .footer {
     grid-column: 4;
   }
 }
