@@ -1,0 +1,3 @@
+<template>
+  <svg xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 96 960 960" width="48" class="icon" aria-hidden="true" focusable="false"><path d="M445.935 898.63V383.152L205.348 623.978 157.37 576 480 253.37 802.63 576l-47.739 47.978-240.826-240.826V898.63h-68.13Z" /></svg>
+</template>

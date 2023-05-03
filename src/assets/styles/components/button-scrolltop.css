@@ -1,0 +1,6 @@
+.button-scrolltop {
+  position: fixed;
+  inset-inline-end: var(--spacer-10);
+  inset-block-end: var(--spacer-10);
+  margin: var(--spacer-10);
+}
