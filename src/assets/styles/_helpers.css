@@ -32,6 +32,10 @@
   text-decoration: line-through;
 }
 
+.rounded {
+  border-radius: var(--border-radius-max);
+}
+
 /* Listes */
 .list-unstyled {
   list-style: none;

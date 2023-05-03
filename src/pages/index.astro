@@ -1,17 +1,21 @@
 ---
+// Composants
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import Post from '@/components/Post.astro'
 import IconChevron from '@/components/icons/IconChevron.vue'
 
+// Utilitaires
 import type { Blogpost } from '@/types/my-collections'
 import { getDirectusClient } from '@/utils/directus-toolbox'
+
+// Styles
+import '@/assets/styles/pages/page-home.css'
 
 const pageTitle = `Accueil`
 
 const directus = await getDirectusClient()
 const postOnHome: number = import.meta.env.PUBLIC_ITEMS_ON_HOME
 
-// Pagination : https://docs.astro.build/fr/core-concepts/routing/#pagination
 const response = await directus.items('articles').readByQuery({
   fields: [
     '*',
@@ -30,41 +34,154 @@ const response = await directus.items('articles').readByQuery({
 })
 
 const posts = response?.data as Blogpost[] | undefined
+
+// Récupération des catégories
+const catResponse = await directus.items('categories').readByQuery({
+  sort: ['name']
+})
+const categories = catResponse?.data
+// Récupération des lieux// Récupération des tags
+const locResponse = await directus.items('locations').readByQuery({
+  sort: ['name']
+})
+const locations = locResponse?.data
 ---
 
 <BaseLayout
   pageTitle={pageTitle}
-  class:list={['page-home']}
+  bodyClass={['page-home']}
 >
-  <h1 class="visually-hidden">Accueil</h1>
+  <h1 class="page-title">Accueil</h1>
 
-  <div class="list-header">
-    <h2 class="title-bordered">Les dernières publications</h2>
+  <!-- Derniers posts -->
+  <section class="section section-posts">
+    <div class="section-header title-bordered">
+      <h2 class="section-title">Les derniers posts</h2>
+      <a
+        href="/blog"
+        class="section-link button-link-default"
+      >
+        Tous les posts
+        <IconChevron
+          class="rotate-180"
+          width="20"
+          height="20"
+        />
+      </a>
+    </div>
 
+    <ul class="posts-list list-unstyled">
+      {
+        posts &&
+          posts.map((post) => (
+            <li>
+              <Post
+                post={post}
+                heading={3}
+              />
+            </li>
+          ))
+      }
+    </ul>
     <a
       href="/blog"
-      class="button-primary button-small"
+      class="button-primary section-button"
     >
-      tous les articles
+      Tous les posts
       <IconChevron
         class="rotate-180"
-        width="20"
-        height="20"
+        width="28"
+        height="28"
       />
     </a>
-  </div>
+  </section>
 
-  <ul class="posts-list list-unstyled">
-    {
-      posts &&
-        posts.map((post) => (
-          <li>
-            <Post
-              post={post}
-              heading={3}
-            />
+  <!-- Catégories -->
+  <section class="section section-categories">
+    <div class="section-header title-bordered">
+      <h2 class="section-title">Catégories</h2>
+    </div>
+
+    <ul class="taxonomies-links-list list-unstyled">
+      {
+        categories?.map((item) => (
+          <li class="taxonomies-item">
+            <a
+              class="taxonomies-link button-link text-large"
+              href={`/categories/${item.slug}`}
+            >
+              <IconChevron
+                width="24"
+                height="24"
+                class="rotate-180"
+              />
+              {item.name}
+            </a>
           </li>
         ))
-    }
-  </ul>
+      }
+    </ul>
+  </section>
+
+  <!-- Lieux -->
+  <section class="section section-locations">
+    <div class="section-header title-bordered">
+      <h2 class="section-title">Lieux</h2>
+    </div>
+
+    <ul class="taxonomies-links-list list-unstyled">
+      {
+        locations?.map((item) => (
+          <li class="taxonomies-item">
+            <a
+              class="taxonomies-link button-link text-large"
+              href={`/locations/${item.slug}`}
+            >
+              <IconChevron
+                width="24"
+                height="24"
+                class="rotate-180"
+              />
+              {item.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- A propos -->
+  <section class="section section-about">
+    <div class="section-header title-bordered">
+      <h2 class="section-title">À propos</h2>
+    </div>
+    <div class="about-content">
+      <img
+        src="capy.jpg"
+        class="about-image rounded"
+        width="150"
+        height="150"
+      />
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec molestie congue facilisis.
+        Duis rutrum, justo at rhoncus tempor, arcu libero pellentesque leo, ut pulvinar ante sem
+        eget turpis.
+      </p>
+      <p>
+        Vivamus nec lacus tincidunt arcu pulvinar semper. Cras suscipit magna sit amet orci
+        imperdiet ultricies.
+      </p>
+    </div>
+    <a
+      href="/about"
+      class="button-primary section-button"
+    >
+      En savoir plus
+      <IconChevron
+        class="rotate-180"
+        width="28"
+        height="28"
+      />
+    </a>
+  </section>
 </BaseLayout>
