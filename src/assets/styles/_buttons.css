@@ -100,8 +100,8 @@
   --color-text-button-disabled-hover: var(--color-gray-100);
 
   /* Primary ghost */
-  --color-text-button-ghost-primary: var(--color-stone-100);
-  --color-text-button-ghost-primary-hover: var(--color-stone-300);
+  --color-text-button-ghost-primary: var(--color-cherry-400);
+  --color-text-button-ghost-primary-hover: var(--color-cherry-300);
 
   /* Secondary ghost */
   --color-text-button-ghost-secondary: var(--color-secondary-light);
@@ -279,7 +279,8 @@
   text-decoration: var(--text-decoration-link-hover);
 }
 
-.button-link-primary {
+.button-link-primary,
+.button-link-primary:visited {
   color: var(--color-text-button-ghost-primary);
 }
 
@@ -288,7 +289,8 @@
   color: var(--color-text-button-ghost-primary-hover);
 }
 
-.button-link-secondary {
+.button-link-secondary,
+.button-link-secondary:visited {
   color: var(--color-text-button-ghost-secondary);
 }
 
@@ -297,11 +299,12 @@
   color: var(--color-text-button-ghost-secondary-hover);
 }
 
-.button-link-neutral {
+.button-link-default,
+.button-link-default:visited {
   color: var(--color-text-button-ghost-neutral);
 }
 
-.button-link-neutral:hover,
-.button-link-neutral:focus {
+.button-link-default:hover,
+.button-link-default:focus {
   color: var(--color-text-button-ghost-neutral-hover);
 }

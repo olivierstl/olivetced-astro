@@ -157,6 +157,8 @@ h6,
   text-decoration: var(--text-decoration-link);
 }
 
+[class*="link"]:visited { color: var(--color-text-link-visited); }
+
 a:hover, [class*="link"]:hover,
 a:focus, [class*="link"]:focus {
   text-decoration: var(--text-decoration-link-hover);
@@ -164,9 +166,7 @@ a:focus, [class*="link"]:focus {
 
 a:hover, [class*="link"]:hover { color: var(--color-text-link-hover); }
 a:hover, [class*="link"]:focus { color: var(--color-text-link-focus); }
-
 [class*="link"]:active { color: var(--color-text-link-active); }
-[class*="link"]:visited { color: var(--color-text-link-visited); }
 
 abbr {
   cursor: help;
@@ -184,7 +184,7 @@ abbr {
 
 .wysiwyg-content {
   /* Font sizes */
-  --font-size-small: var(--font-size-16);
+  /* --font-size-small: var(--font-size-16);
   --font-size-default: var(--font-size-18);
   --font-size-large: var(--font-size-20);
   --font-size-h1: var(--font-size-40);
@@ -194,7 +194,7 @@ abbr {
   --font-size-h5: var(--font-size-18);
   --font-size-h6: var(--font-size-16);
 
-  font-size: var(--font-size-18);
+  font-size: var(--font-size-18); */
 }
 
 .wysiwyg-content > *:first-child {

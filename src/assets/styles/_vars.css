@@ -262,7 +262,7 @@
   --color-text-link-hover: var(--color-cherry-300);
   --color-text-link-focus: var(--color-cherry-300);
   --color-text-link-active: var(--color-cherry-100);
-  --color-text-link-visited: var(--color-white-alpha-3);
+  --color-text-link-visited: var(--color-cherry-500);
 
   /* Focus style */
   --color-outline-focus: var(--color-slate-50);

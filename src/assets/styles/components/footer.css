@@ -16,11 +16,19 @@
   padding-block: var(--padding-block-footer);
   padding-inline: var(--padding-inline-footer);
   margin-inline: auto;
-  max-width: 30rem;
+  max-width: 302rem;
 }
 
 .footer .link-out::after {
   width: .75rem;
   height: .75rem;
   background-size: .56rem;
+}
+
+
+
+@media screen and (min-width: 768px) {
+  .footer p {
+    max-width: none;
+  }
 }
