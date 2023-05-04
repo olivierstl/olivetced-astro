@@ -1,0 +1,27 @@
+:root {
+  --padding-block-button-menu-mobile: 0 var(--spacer-10);
+  --padding-inline-button-menu-mobile: var(--spacer-10);
+}
+
+.header .button-menu-mobile {
+  border-radius: 0;
+  justify-items: center;
+  align-content: end;
+  grid-auto-flow: row;
+  padding-inline: var(--padding-inline-button-menu-mobile);
+  padding-block: var(--padding-block-button-menu-mobile);
+  margin-block-end: calc(var(--spacer-10) * -1);
+  transition: margin var(--transition-speed-default), background-color var(--transition-speed-default), color var(--transition-speed-default)
+}
+
+.header .button-menu-mobile:hover {
+  margin-block-end: calc(var(--spacer-16) * -1);
+}
+
+
+
+@media screen and (min-width: 768px) {
+  :root {
+    --padding-block-button-menu-mobile: 0 var(--spacer-16);
+  }
+}

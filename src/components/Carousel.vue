@@ -64,7 +64,8 @@
       >
         <slot
           name="thumbnail"
-          :index="index"
+          :id="slide.id"
+          :title="slide.title"
         />
       </button>
     </div>
@@ -86,7 +87,8 @@
         >
           <slot
             name="default"
-            :index="index"
+            :id="slide.id"
+            :title="slide.title"
           >
             {{ `slide numéro ${index}` }}
           </slot>
@@ -110,7 +112,7 @@ const props = defineProps<{
   /** Array de diapos à afficher */
   slides: DirectusFile[]
   /** Index de la diapo active par défaut */
-  defaultSlideIndex?: number
+  defaultSlideId?: string
 }>()
 
 /** Animation des diapos */
@@ -120,8 +122,8 @@ const currentCarouselTransition = ref<'slidein-left' | 'slidein-right'>('slidein
 const currentSlideIndex = ref(0)
 
 onBeforeMount(() => {
-  /** Si la prop defaultSlideIndex existe, initialise la slide par défaut */
-  const slideIndex = props.defaultSlideIndex
+  /** Si la prop defaultSlideId existe, initialise la slide par défaut */
+  const slideIndex = props.slides.findIndex(slide => slide.id === props.defaultSlideId)
 
   if (slideIndex) {
     setCurrentSlideIndex(slideIndex)

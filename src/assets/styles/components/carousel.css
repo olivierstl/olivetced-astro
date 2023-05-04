@@ -119,7 +119,7 @@
 
 .carousel-slide .gallery-figcation {
   padding-inline: var(--spacer-8);
-  margin-block: var(--spacer-8);
+  margin: var(--spacer-8);
   background-color: var(--white);
   align-self: end;
   justify-self: center;

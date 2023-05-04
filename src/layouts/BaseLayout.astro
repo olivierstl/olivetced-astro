@@ -4,6 +4,8 @@ import Breadcrumb from '@/components/Breadcrumb.astro'
 import Header from '@/components/Header.astro'
 import Footer from '@/components/Footer.astro'
 import ButtonScrolltop from '@/components/ButtonScrolltop.astro'
+import NavigationMenu from '@/components/NavigationMenu.astro'
+import Modals from '@/components/Modals.vue'
 
 import '@styles/main.css'
 
@@ -37,5 +39,8 @@ const siteTitle = import.meta.env.PUBLIC_SITE_TITLE
       <ButtonScrolltop />
     </main>
     <Footer />
+    <Modals client:load>
+      <NavigationMenu />
+    </Modals>
   </body>
 </html>

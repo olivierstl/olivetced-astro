@@ -1,6 +1,6 @@
 
 .modal-lightbox {
-  --color-text-modal-header: var(--color-black-alpha-7);
+  --color-text-modal-header: var(--color-black-alpha-8);
 
   --padding-block-modal-header: var(--spacer-4);
   --padding-inline-modal-header: var(--spacer-16) var(--spacer-4);
@@ -17,6 +17,10 @@
   grid-template-rows: var(--spacer-16) 1fr var(--spacer-16);
 }
 
+.theme-dark .modal-lightbox {
+  --color-text-modal-header: var(--color-white-alpha-8);
+}
+
 .modal-lightbox .modal {
   grid-column: 2;
   grid-row: 2;
@@ -25,6 +29,7 @@
 .modal-lightbox .modal-header-content [class*="title-"] {
   color: var(--color-text-modal-header);
   font-family: var(--font-family-header);
+  font-weight: var(--font-weight-semibold);
 }
 
 .modal-lightbox .carousel {

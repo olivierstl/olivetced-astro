@@ -93,7 +93,6 @@
 @media screen and (min-width: 1024px) {
   :root {
     --height-header: auto;
-    /* --width-header: 12rem; */
     --size-logo: var(--spacer-100);
 
     --padding-inline-header: var(--spacer-4);
@@ -101,7 +100,7 @@
   }
 
   /* Masque le menu mobile */
-  .header .navigation-button {
+  .header .button-menu-mobile {
     display: none;
   }
 
@@ -117,22 +116,5 @@
   .logo-link {
     line-height: 1;
     justify-self: start;
-    /* position: absolute;
-    top: 0; */
   }
-
-  /* .body {
-    display: grid;
-    grid-template-columns: var(--width-header) 1fr;
-  }
-
-  .body > * {
-    grid-column: 2;
-  }
-
-  .header {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-  } */
 }

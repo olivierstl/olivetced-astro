@@ -587,7 +587,7 @@ export interface components {
     }
     Files: {
       /** Unique identifier for the file. */
-      id?: string
+      id: string
       /** Where the file is stored. Either `local` for the local filesystem or the name of the storage adapter (for example `s3`). */
       storage?: string
       /** Name of the file on disk. By default, Directus uses a random hash for the filename. */
