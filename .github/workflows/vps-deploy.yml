@@ -1,11 +1,12 @@
 name: Deploy Astro on VPS
 
 on:
- # Trigger the workflow every time you push to the `main` branch
+  # Trigger the workflow every time you push to the `main` branch
   push:
-    branches: [ main ]
+    branches: [main]
   # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
+  repository_dispatch: build-astro
 
 # Allow this job to clone the repo and create a page deployment
 permissions:
@@ -16,70 +17,70 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+
     steps:
-    - name: Check out your repository using git
-      uses: actions/checkout@v2
+      - name: Check out your repository using git
+        uses: actions/checkout@v2
 
-    - name: Use Node.js 18
-      uses: actions/setup-node@v3
-      with:
-        node-version: '18'
-      
-    - name: Install pnpm
-      uses: pnpm/action-setup@v2
-      id: pnpm-install
-      with:
-        version: 8.1.0
-        
-    - name: Get pnpm store directory
-      id: pnpm-cache
-      shell: bash
-      run: |
-        echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
+      - name: Use Node.js 18
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
 
-    - uses: actions/cache@v3
-      name: Setup pnpm cache
-      with:
-        path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-        key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-        restore-keys: |
-          ${{ runner.os }}-pnpm-store-
+      - name: Install pnpm
+        uses: pnpm/action-setup@v2
+        id: pnpm-install
+        with:
+          version: 8.1.0
 
-    - name: Install dependencies
-      run: pnpm i
-      
-    - name: Build envfile
-      uses: SpicyPizza/create-envfile@v1.3
-      with:
-        envkey_PUBLIC_SITE_TITLE: 'Oliv & Ced'
-        envkey_PUBLIC_ITEMS_ON_HOME: 3
-        envkey_PUBLIC_ITEMS_PER_PAGE: 10
-        envkey_PUBLIC_DIRECTUS_URL: ${{ secrets.DIRECTUS_HOST }}
-        envkey_DIRECTUS_STATIC_TOKEN: ${{ secrets.DIRECTUS_TOKEN }}
-        file_name: .env
-        
-    - name: Build Astro
-      run: pnpm build --if-present
+      - name: Get pnpm store directory
+        id: pnpm-cache
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
 
-    - name: copy files via ssh key
-      uses: appleboy/scp-action@v0.1.4
-      with:
-        host: ${{ secrets.HOST }}
-        username: ${{ secrets.USERNAME }}
-        port: ${{ secrets.PORT }}
-        key: ${{ secrets.SSHKEY }}
-        source: dist
-        target: ${{ secrets.TARGET_FOLDER }}
-        
-    - name: Remote ssh docker commands
-      uses: appleboy/ssh-action@master
-      with:
-        host: ${{ secrets.HOST }}
-        username: ${{ secrets.USERNAME }}
-        port: ${{ secrets.PORT }}
-        key: ${{ secrets.SSHKEY }}
-        script: |
-          cd ${{ secrets.TARGET_FOLDER }}
-          docker compose down
-          docker compose up -d
+      - uses: actions/cache@v3
+        name: Setup pnpm cache
+        with:
+          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install dependencies
+        run: pnpm i
+
+      - name: Build envfile
+        uses: SpicyPizza/create-envfile@v1.3
+        with:
+          envkey_PUBLIC_SITE_TITLE: 'Oliv & Ced'
+          envkey_PUBLIC_ITEMS_ON_HOME: 3
+          envkey_PUBLIC_ITEMS_PER_PAGE: 10
+          envkey_PUBLIC_DIRECTUS_URL: ${{ secrets.DIRECTUS_HOST }}
+          envkey_DIRECTUS_STATIC_TOKEN: ${{ secrets.DIRECTUS_TOKEN }}
+          file_name: .env
+
+      - name: Build Astro
+        run: pnpm build --if-present
+
+      - name: copy files via ssh key
+        uses: appleboy/scp-action@v0.1.4
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          port: ${{ secrets.PORT }}
+          key: ${{ secrets.SSHKEY }}
+          source: dist
+          target: ${{ secrets.TARGET_FOLDER }}
+
+      - name: Remote ssh docker commands
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          port: ${{ secrets.PORT }}
+          key: ${{ secrets.SSHKEY }}
+          script: |
+            cd ${{ secrets.TARGET_FOLDER }}
+            docker compose down
+            docker compose up -d
