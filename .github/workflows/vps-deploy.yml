@@ -6,7 +6,8 @@ on:
     branches: [main]
   # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
-  repository_dispatch: build-astro
+  repository_dispatch:
+    types: [build-astro]
 
 # Allow this job to clone the repo and create a page deployment
 permissions:
@@ -63,24 +64,34 @@ jobs:
       - name: Build Astro
         run: pnpm build --if-present
 
-      - name: copy files via ssh key
-        uses: appleboy/scp-action@v0.1.4
+      - name: Copy files via ssh and rsync
+        uses: contention/rsync-deployments@v2.0.0
         with:
-          host: ${{ secrets.HOST }}
-          username: ${{ secrets.USERNAME }}
-          port: ${{ secrets.PORT }}
-          key: ${{ secrets.SSHKEY }}
-          source: dist
-          target: ${{ secrets.TARGET_FOLDER }}
+          FLAGS: -avzr --delete
+          HOST: ${{ secrets.HOST }}
+          USER: ${{ secrets.USERNAME }}
+          LOCALPATH: dist/*
+          REMOTEPATH: /var/www/olivetced-astro/dist
+          DEPLOY_KEY: ${{ secrets.SSHKEY }}
 
-      - name: Remote ssh docker commands
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.HOST }}
-          username: ${{ secrets.USERNAME }}
-          port: ${{ secrets.PORT }}
-          key: ${{ secrets.SSHKEY }}
-          script: |
-            cd ${{ secrets.TARGET_FOLDER }}
-            docker compose down
-            docker compose up -d
+      # - name: copy files via ssh key
+      #   uses: appleboy/scp-action@v0.1.4
+      #   with:
+      #     host: ${{ secrets.HOST }}
+      #     username: ${{ secrets.USERNAME }}
+      #     port: ${{ secrets.PORT }}
+      #     key: ${{ secrets.SSHKEY }}
+      #     source: dist/*
+      #     target: ${{ secrets.TARGET_FOLDER }}
+
+      # - name: Remote ssh docker commands
+      #   uses: appleboy/ssh-action@master
+      #   with:
+      #     host: ${{ secrets.HOST }}
+      #     username: ${{ secrets.USERNAME }}
+      #     port: ${{ secrets.PORT }}
+      #     key: ${{ secrets.SSHKEY }}
+      #     script: |
+      #       cd ${{ secrets.TARGET_FOLDER }}
+      #       docker compose down
+      #       docker compose up -d
