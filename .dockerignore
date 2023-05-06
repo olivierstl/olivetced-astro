@@ -1,0 +1,7 @@
+node_modules
+.gitignore
+.README.md
+.eslintrc.cjs
+.prettierrc.json
+docker-compose.yml
+.git

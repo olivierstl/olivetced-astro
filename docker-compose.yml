@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  olivetced-astro:
+    image: wodby/nginx:latest
+    volumes:
+      - ./dist:/var/www/html:cached
+    ports:
+      - 3003:80
+    networks:
+      - default
+    environment:
+      NGINX_SERVER_ROOT: /var/www/html
+
+networks:
+  default:
+    name: nginx-proxy
+    external: true
