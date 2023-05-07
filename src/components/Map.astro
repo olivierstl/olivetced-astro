@@ -1,0 +1,54 @@
+---
+import type { MyCollections } from '@/types/my-collections'
+
+export interface Props {
+  locations: (MyCollections['locations'])[]
+}
+
+const { locations } = Astro.props
+---
+
+<astro-map data-locations={JSON.stringify(locations)}>
+  <div id="map" />
+</astro-map>
+
+<script>
+import "leaflet/dist/leaflet.css"
+import L from "leaflet"
+import type { MyCollections } from '@/types/my-collections'
+import type { LatLngExpression } from 'leaflet'
+
+class AstroMap extends HTMLElement {
+  constructor() {
+    super()
+
+    const map = L.map('map').setView([35.5, 136.3], 6.375)
+
+    const locations = this.dataset.locations
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+
+    if(locations) {
+      const parsedLocations = JSON.parse(locations)
+
+      parsedLocations?.map((location: MyCollections['locations']) => {
+        // console.log({location})
+        if (location.map_coordinates) {
+          const coordinates = location.map_coordinates.coordinates.reverse() as LatLngExpression
+          L.marker(coordinates).addTo(map)
+        }
+      })
+    }
+
+  }
+}
+
+customElements.define('astro-map', AstroMap);
+</script>
+
+<style>
+#map { height:400px; }
+</style>

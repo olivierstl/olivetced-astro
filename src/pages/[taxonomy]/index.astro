@@ -2,9 +2,10 @@
 // Composants
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import IconChevron from '@/components/icons/IconChevron.vue'
+import Map from '@/components/Map.astro'
 
 // Types
-import type { Taxonomy, TaxonomySlug } from '@/types/my-collections'
+import type { Taxonomy, TaxonomySlug, MyCollections } from '@/types/my-collections'
 
 // Utilitaires
 import { getDirectusClient } from '@/utils/directus-toolbox'
@@ -67,6 +68,10 @@ const breadcrumb = [
   <h1 class="title-bordered">{pageTitle}</h1>
 
   <div class="page-content">
+    {
+      taxonomy === 'locations' &&
+        <Map locations={taxonomies as (MyCollections['locations'])[]} />
+    }
     <ul class="taxonomies-links-list list-unstyled">
       {
         taxonomies?.map((item) => (
