@@ -67,12 +67,13 @@ jobs:
       - name: Copy files via ssh and rsync
         uses: contention/rsync-deployments@v2.0.0
         with:
-          FLAGS: -avzr --delete
-          HOST: ${{ secrets.HOST }}
-          USER: ${{ secrets.USERNAME }}
-          LOCALPATH: dist/*
-          REMOTEPATH: /var/www/olivetced-astro/dist
-          DEPLOY_KEY: ${{ secrets.SSHKEY }}
+          flags: -avzr --delete
+          excludes: ''
+          host: ${{ secrets.HOST }}
+          user: ${{ secrets.USERNAME }}
+          localpath: dist/*
+          remotepath: /var/www/olivetced-astro/dist
+          deploy_key: ${{ secrets.SSHKEY }}
 
       # - name: copy files via ssh key
       #   uses: appleboy/scp-action@v0.1.4
