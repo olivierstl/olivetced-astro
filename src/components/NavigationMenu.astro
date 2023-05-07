@@ -5,6 +5,7 @@ import IconLayout from '@/components/icons/IconLayout.vue'
 import IconDuo from '@/components/icons/IconDuo.vue'
 import IconYoutube from '@/components/icons/IconYoutube.vue'
 import IconInstagram from '@/components/icons/IconInstagram.vue'
+import IconRss from '@/components/icons/IconRss.vue'
 
 import '@/assets/styles/components/navigation-menu.css'
 
@@ -36,6 +37,11 @@ const subNav = [
     label: 'Instagram',
     route: 'https://www.instagram.com/olivetced/',
     icon: IconInstagram
+  },
+  {
+    label: 'Flux RSS',
+    route: '/rss.xml',
+    icon: IconRss
   }
 ]
 ---
@@ -81,7 +87,7 @@ const subNav = [
               width="20"
               height="20"
             />
-            <span class="link-out">{item.label}</span>
+            <span class:list={{ 'link-out': item.route.includes('https://')}}>{item.label}</span>
           </a>
         </li>
       ))
