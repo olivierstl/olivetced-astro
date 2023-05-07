@@ -1,9 +1,6 @@
 import rss from '@astrojs/rss'
 import { getDirectusClient } from '@/utils/directus-toolbox'
 
-// Utilitaires
-import { useDateText } from '@/utils/useDateFormat'
-
 // Types
 import type { Blogpost } from '@/types/my-collections'
 
