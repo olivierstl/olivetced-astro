@@ -10,6 +10,10 @@
   grid-auto-rows: auto;
 }
 
+.theme-dark .carousel {
+  --outline-thumbnails: 2px solid var(--color-white-alpha-4);
+}
+
 .carousel-content,
 .carousel-arrow-controls {
   grid-row: 1;

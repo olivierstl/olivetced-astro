@@ -12,6 +12,7 @@
   cursor: pointer;
   overflow: hidden;
   border-radius: var(--border-radius-ballery-button);
+  width: 100%;
 }
 
 
@@ -21,6 +22,7 @@
 }
 
 .gallery-button img {
+  width: 100%;
   filter: blur(0px);
   transition: filter var(--transition-speed-default), transform var(--transition-speed-default);
 }

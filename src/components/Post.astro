@@ -24,6 +24,9 @@ const locations = post.locations ? post.locations.map((location) => location.loc
 
 /** Array de medias clean */
 const gallery = post.photo_gallery ? post.photo_gallery.map((photo) => photo.directus_files_id) : []
+
+/** Url de l'api */
+const apiRoute = import.meta.env.PUBLIC_DIRECTUS_URL
 ---
 
 <article class="post">
@@ -43,7 +46,9 @@ const gallery = post.photo_gallery ? post.photo_gallery.map((photo) => photo.dir
       post.thumbnail && (
         <picture class="post-hero content-cover">
           <img
-            src={`https://directus-railway-production.up.railway.app/assets/${post.thumbnail}`}
+            src={`${apiRoute}/assets/${post.thumbnail}?key=400-webp`}
+            srcset={`${apiRoute}/assets/${post.thumbnail}?key=600-webp 600w, ${apiRoute}/assets/${post.thumbnail}?key=850-webp 850w, ${apiRoute}/assets/${post.thumbnail}?key=1100-webp 1100w`}
+            sizes="(max-width: 800px) 100vw, 768px"
           />
         </picture>
       )
