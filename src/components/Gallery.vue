@@ -26,41 +26,9 @@
   </ul>
 
 
-  <!-- <Modal
-    v-if="state.isModalOpen"
-    v-on:close-modal="state.isModalOpen = false, state.idPhotoSelected = ''"
-    class="modal-lightbox"
-  >
-    <template v-slot:header>
-      <h1 class="title-4">
-        Diaporama
-      </h1>
-    </template>
-    <Carousel
-      :slides="photos"
-      :defaultSlideId="state.idPhotoSelected"
-    >
-      <template v-slot:default="{ id, title }">
-        <figure class="gallery-figure">
-          <picture class="gallery-picture">
-            <img :src="`${apiRoute}/assets/${id}`" :alt="title"/>
-          </picture>
-          <figcaption class="figcation gallery-figcation text-center text-large">
-            {{ title }}
-          </figcaption>
-        </figure>
-      </template>
-      <template v-slot:thumbnail="{ id, title }">
-        <img :src="`${apiRoute}/assets/${id}?width=150&height=150`" :alt="title"/>
-      </template>
-    </Carousel>
-  </Modal> -->
 </template>
 
 <script setup lang="ts">
-// import { reactive } from 'vue'
-// import Modal from '@/components/Modal.vue'
-// import Carousel from '@/components/Carousel.vue'
 import {  modalLightboxState } from '@/components/stores/modalStore'
 import { useStore } from '@nanostores/vue'
 
@@ -72,11 +40,6 @@ defineProps<{
 }>()
 
 const $modalLightboxState = useStore(modalLightboxState)
-
-// const state = reactive({
-//   isModalOpen: false,
-//   idPhotoSelected: ''
-// })
 
 /** Url de l'api */
 const apiRoute = import.meta.env.PUBLIC_DIRECTUS_URL
