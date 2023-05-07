@@ -109,13 +109,19 @@ const locations = locResponse?.data
             <a
               class="taxonomies-link button-link text-large"
               href={`/categories/${item.slug}`}
+              title={`${item.name} (${item.articles.length} ${[0, 1].includes(item.articles.length) ? 'article' : 'articles'})`}
             >
               <IconChevron
                 width="24"
                 height="24"
                 class="rotate-180"
               />
-              {item.name}
+              <span>
+                {item.name}
+                <span class="taxonomies-article-count">
+                  ({item.articles.length}<span class="visually-hidden">{[0, 1].includes(item.articles.length) ? 'article' : 'articles'}</span>)
+                </span>
+              </span>
             </a>
           </li>
         ))
@@ -136,13 +142,19 @@ const locations = locResponse?.data
             <a
               class="taxonomies-link button-link text-large"
               href={`/locations/${item.slug}`}
+              title={`${item.name} (${item.articles.length} ${[0, 1].includes(item.articles.length) ? 'article' : 'articles'})`}
             >
               <IconChevron
                 width="24"
                 height="24"
                 class="rotate-180"
               />
-              {item.name}
+              <span>
+                {item.name}
+                <span class="taxonomies-article-count">
+                  ({item.articles.length}<span class="visually-hidden">{[0, 1].includes(item.articles.length) ? 'article' : 'articles'}</span>)
+                </span>
+              </span>
             </a>
           </li>
         ))

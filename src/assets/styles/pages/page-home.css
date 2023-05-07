@@ -71,6 +71,9 @@
 .page-home .taxonomies-link {
   column-gap: var(--spacer-4);
 }
+.page-home .taxonomies-article-count {
+  font-weight: var(--font-weight-default);
+}
 
 
 /* Section about */

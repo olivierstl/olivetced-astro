@@ -36,6 +36,9 @@
 .page-list .taxonomies-link {
   column-gap: var(--spacer-4);
 }
+.page-list .taxonomies-article-count {
+  font-weight: var(--font-weight-default);
+}
 
 
 .page-list .pagination {

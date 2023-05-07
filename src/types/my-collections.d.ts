@@ -498,11 +498,13 @@ export interface components {
       id: string
       name: string
       slug: string
+      articles: (number | components['schemas']['ItemsArticles']['id'])[]
     }
     ItemsTags: {
       id: string
       name: string
       slug: string
+      articles: (number | components['schemas']['ItemsArticlesTags'])[]
     }
     ItemsLocations: {
       id: string
@@ -512,6 +514,7 @@ export interface components {
         type: 'Point'
         coordinates: [long: number, lat: number]
       }
+      articles: (number | components['schemas']['ItemsArticlesLocations'])[]
     }
     Activity: {
       /** Unique identifier for the object. */
@@ -4476,5 +4479,6 @@ export type Taxonomy = {
   id: string
   name: string
   slug: string
+  articles: (string | number)[]
   [key: string]: undefined
 }
