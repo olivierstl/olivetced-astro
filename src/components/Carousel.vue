@@ -61,6 +61,7 @@
         v-on:keydown.right.prevent="goToNextSlide('focus')"
         v-on:keydown.home.prevent="focusTabIndex(0)"
         v-on:keydown.end.prevent="focusTabIndex(slides.length - 1)"
+        :title="`Afficher la diapo ${slide.title}`"
       >
         <slot
           name="thumbnail"

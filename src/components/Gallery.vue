@@ -12,6 +12,7 @@
           'isOpen': !$modalLightboxState.isOpen,
           'idPhotoSelected': photo.id,
           'slides': photos})"
+        :title="`Ouvrir ${photo.title} dans le diaporama`"
       >
         <picture class="gallery-picture">
             <img
