@@ -8,6 +8,7 @@ import type { Taxonomy, TaxonomySlug } from '@/types/my-collections'
 
 // Utilitaires
 import { getDirectusClient } from '@/utils/directus-toolbox'
+import { useFormatTagName } from '@/utils/useTextFormat'
 
 // Styles
 import '@/assets/styles/pages/page-list.css'
@@ -73,6 +74,7 @@ const breadcrumb = [
             <a
               class="taxonomies-link button-link text-large"
               href={`/${taxonomy}/${item.slug}`}
+              title={`${item.name} (${item.articles.length} ${[0, 1].includes(item.articles.length) ? 'article' : 'articles'})`}
             >
               <IconChevron
                 width="24"
@@ -80,7 +82,14 @@ const breadcrumb = [
                 class="rotate-180"
               />
               <span>
-                {item.name}
+                {
+                  taxonomy === 'tags' &&
+                    <span aria-hidden="false">{`#${useFormatTagName(item.name)}`}</span>
+                    <span class="visually-hidden">{item.name}</span>
+                }
+                {
+                  taxonomy !== 'tags' && item.name
+                }
                 <span class="taxonomies-article-count">
                   ({item.articles.length}<span class="visually-hidden">{[0, 1].includes(item.articles.length) ? 'article' : 'articles'}</span>)
                 </span>

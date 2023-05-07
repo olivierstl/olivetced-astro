@@ -2,16 +2,20 @@
 // Types
 import type { MyCollections } from '@/types/my-collections'
 
+// Utilitaires
+import { useFormatTagName } from '@/utils/useTextFormat'
+
 // Styles
 import '@/assets/styles/components/taxonomies.css'
 
 export interface Props {
-  category: MyCollections.category
-  tags: MyCollections.tags[]
-  locations: MyCollections.locations[]
+  category: MyCollections['categories']
+  tags: MyCollections['tags'][]
+  locations: MyCollections['locations'][]
 }
 
 const { category, tags, locations } = Astro.props
+
 ---
 
 <div class="taxonomies">
@@ -20,6 +24,7 @@ const { category, tags, locations } = Astro.props
     <a
       class="link"
       href={`/categories/${category.slug}`}
+      title={category.name}
     >
       {category.name}
     </a>
@@ -34,8 +39,10 @@ const { category, tags, locations } = Astro.props
               <a
                 class="link"
                 href={`/tags/${tag.slug}`}
+                title={tag.name}
               >
-                {tag.name}
+                <span aria-hidden="false">{`#${useFormatTagName(tag.name)}`}</span>
+                <span class="visually-hidden">{tag.name}</span>
               </a>
             </li>
           ))}
@@ -53,6 +60,7 @@ const { category, tags, locations } = Astro.props
               <a
                 class="link"
                 href={`/locations/${location.slug}`}
+                title={location.name}
               >
                 {location.name}
               </a>
