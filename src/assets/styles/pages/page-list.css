@@ -49,10 +49,6 @@
   margin-block-start: var(--margin-block-start-pagination);
 }
 
-.page-locations .leaflet-map {
-  aspect-ratio: 3 / 2;
-}
-
 
 
 @media screen and (min-width: 568px) {

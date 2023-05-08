@@ -1,5 +1,6 @@
 ---
 import type { MyCollections } from '@/types/my-collections'
+import '@/assets/styles/components/map.css'
 
 export interface Props {
   locations: MyCollections['locations'][]
@@ -49,10 +50,17 @@ const { locations } = Astro.props
         const parsedLocations = JSON.parse(locations)
 
         parsedLocations?.map((location: MyCollections['locations']) => {
-          // console.log({location})
-          if (location.map_coordinates) {
+          if (location.map_coordinates && location.articles.length > 0) {
+            let popupContent = `<p class="title-5">${location.name}</p><ul>`
+            location.articles.map(
+              (article) =>
+                (popupContent += `<li><a class="link" href="/blog/post/${article.articles_id.slug}">${article.articles_id.title}</a></li>`)
+            )
+            popupContent += `</ul>`
+
             const coordinates = location.map_coordinates.coordinates.reverse() as LatLngExpression
-            L.marker(coordinates, { icon: customMarker }).addTo(map).bindPopup('Hi !')
+
+            L.marker(coordinates, { icon: customMarker }).addTo(map).bindPopup(popupContent)
           }
         })
       }

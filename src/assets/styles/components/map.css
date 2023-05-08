@@ -1,0 +1,45 @@
+.leaflet-map {
+  aspect-ratio: 4 / 5;
+
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-red-800: #991b1b;
+}
+
+.page-locations .leaflet-map ul {
+  list-style-position: inside;
+  line-height: 1.5;
+  max-height: 160px;
+  overflow: auto;
+  padding-right: 8px;
+}
+.page-locations .leaflet-map p,
+.page-locations .leaflet-map ul {
+  font-size: 15px;
+}
+.page-locations .leaflet-map .link {
+  font-weight: 500;
+  color: var(--color-red-700);
+}
+.page-locations .leaflet-map .link:visited { color: var(--color-red-600); }
+.page-locations .leaflet-map .link:hover { color: var(--color-red-700); }
+.page-locations .leaflet-map .link:focus { color: var(--color-red-700); }
+.page-locations .leaflet-map .link:active { color: var(--color-red-800); }
+
+.page-locations .leaflet-map [class*="title"] {
+  font-size: 16px;
+  color: var(--black);
+  margin-block-start: 0;
+  margin-block-end: var(--spacer-12)
+}
+.page-locations .leaflet-map [class*="title"]:last-child {
+  margin-block-end: 0;
+}
+
+
+
+@media screen and (min-width: 568px) {
+  .leaflet-map {
+    aspect-ratio: 3 / 2;
+  }
+}
