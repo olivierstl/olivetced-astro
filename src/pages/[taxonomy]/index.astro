@@ -41,12 +41,26 @@ const { taxonomy } = Astro.params
 const { name } = Astro.props
 
 const directus = await getDirectusClient()
+let taxonomies: Taxonomy[] = []
 
 // Récupération des catégories
-const taxoResponse = await directus.items(taxonomy as TaxonomySlug).readByQuery({
-  sort: ['name']
-})
-const taxonomies = taxoResponse?.data as Taxonomy[]
+if(taxonomy === 'locations') {
+  const taxoResponse = await directus.items('locations').readByQuery({
+    fields: [
+      '*',
+      'articles.articles_id.title',
+      'articles.articles_id.slug'
+    ],
+    sort: ['name']
+  })
+  taxonomies = (taxoResponse?.data ? taxoResponse.data : []) as Taxonomy[]
+} else {
+  const taxoResponse = await directus.items(taxonomy as TaxonomySlug).readByQuery({
+    sort: ['name']
+  })
+
+  taxonomies = (taxoResponse?.data ? taxoResponse.data : []) as Taxonomy[]
+}
 
 /** Titre de la page */
 const pageTitle = `Liste des ${name.toLowerCase()}`
@@ -62,7 +76,7 @@ const breadcrumb = [
 
 <BaseLayout
   pageTitle={pageTitle}
-  bodyClass={'page-list'}
+  bodyClass={taxonomy === 'locations' ? 'page-locations page-list' : 'page-list'}
   breadcrumb={breadcrumb}
 >
   <h1 class="title-bordered">{pageTitle}</h1>
@@ -75,6 +89,7 @@ const breadcrumb = [
     <ul class="taxonomies-links-list list-unstyled">
       {
         taxonomies?.map((item) => (
+          // item.articles.length > 0 &&
           <li class="taxonomies-item">
             <a
               class="taxonomies-link button-link text-large"

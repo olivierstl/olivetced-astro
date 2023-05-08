@@ -2,6 +2,7 @@
 import ButtonTheme from '@/components/ButtonTheme.vue'
 import IconHome from '@/components/icons/IconHome.vue'
 import IconLayout from '@/components/icons/IconLayout.vue'
+import IconMap from '@/components/icons/IconMap.vue'
 import IconDuo from '@/components/icons/IconDuo.vue'
 import IconYoutube from '@/components/icons/IconYoutube.vue'
 import IconInstagram from '@/components/icons/IconInstagram.vue'
@@ -19,6 +20,11 @@ const nav = [
     label: 'Blog',
     route: '/blog',
     icon: IconLayout
+  },
+  {
+    label: 'Carte',
+    route: '/locations',
+    icon: IconMap
   },
   {
     label: 'À propos',
@@ -87,7 +93,7 @@ const subNav = [
               width="20"
               height="20"
             />
-            <span class:list={{ 'link-out': item.route.includes('https://')}}>{item.label}</span>
+            <span class:list={{ 'link-out': item.route.includes('https://') }}>{item.label}</span>
           </a>
         </li>
       ))

@@ -59,6 +59,7 @@ jobs:
           envkey_PUBLIC_ITEMS_PER_PAGE: 10
           envkey_PUBLIC_DIRECTUS_URL: ${{ secrets.DIRECTUS_HOST }}
           envkey_DIRECTUS_STATIC_TOKEN: ${{ secrets.DIRECTUS_TOKEN }}
+          envkey_PUBLIC_MAPTILER_KEY: ${{ secrets.PUBLIC_MAPTILER_KEY }}
           file_name: .env
 
       - name: Build Astro

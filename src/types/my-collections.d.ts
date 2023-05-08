@@ -4479,6 +4479,6 @@ export type Taxonomy = {
   id: string
   name: string
   slug: string
-  articles: (string | number)[]
+  articles: (string | number)[] | components['schemas']['ItemsArticles'][]
   [key: string]: undefined
 }
