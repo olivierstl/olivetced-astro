@@ -8,6 +8,7 @@
   --margin-block-start-date: calc(var(--spacer-2) * -1);
   --margin-block-start-taxonomies: var(--spacer-4);
   --margin-block-start-content: var(--spacer-40);
+  --margin-block-start-post-nav: var(--spacer-56);
 
   /* Spacing content */
   --row-gap-page-post-content: var(--spacer-32);
@@ -76,6 +77,36 @@
   line-height: var(--line-height-page-headline);
 }
 
+.page-post-nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacer-48);
+  margin-block-start: var(--margin-block-start-post-nav);
+
+}
+
+.page-post-nav-link {
+  display: flex;
+  gap: var(--spacer-4);
+  align-items: center;
+  line-height: var(--line-height-medium);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semibold);
+}
+
+
+.page-post-prev {
+  justify-self: start;
+}
+.page-post-next {
+  grid-column: 2;
+  justify-self: end;
+}
+
+
+.page-post-nav .icon {
+  fill: var(--color-text-default);
+}
 
 @media screen and (min-width: 768px) {
   .page-post {
@@ -85,6 +116,7 @@
     /* Spacing */
     --margin-block-start-date: calc(var(--spacer-8) * -1);
     --margin-block-start-taxonomies: var(--spacer-8);
+    --margin-block-start-post-nav: var(--spacer-80);
   }
 
   .page-post .post-date {
