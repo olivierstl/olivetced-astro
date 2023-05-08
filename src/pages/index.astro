@@ -104,27 +104,33 @@ const locations = locResponse?.data
 
     <ul class="taxonomies-links-list list-unstyled">
       {
-        categories?.map((item) => (
-          <li class="taxonomies-item">
-            <a
-              class="taxonomies-link button-link text-large"
-              href={`/categories/${item.slug}`}
-              title={`${item.name} (${item.articles.length} ${[0, 1].includes(item.articles.length) ? 'article' : 'articles'})`}
-            >
-              <IconChevron
-                width="24"
-                height="24"
-                class="rotate-180"
-              />
-              <span>
-                {item.name}
-                <span class="taxonomies-article-count">
-                  ({item.articles.length}<span class="visually-hidden">{[0, 1].includes(item.articles.length) ? 'article' : 'articles'}</span>)
-                </span>
-              </span>
-            </a>
-          </li>
-        ))
+        categories?.map(
+          (item) =>
+            item.articles.length > 0 && (
+              <li class="taxonomies-item">
+                <a
+                  class="taxonomies-link button-link text-large"
+                  href={`/categories/${item.slug}`}
+                  title={`${item.name} (${item.articles.length} ${
+                    [0, 1].includes(item.articles.length) ? 'article' : 'articles'
+                  })`}
+                >
+                  <IconChevron
+                    width="24"
+                    height="24"
+                    class="rotate-180"
+                  />
+                  <span>
+                    {item.name}
+                    {/* prettier-ignore */}
+                    <span class="taxonomies-article-count">
+                      ({item.articles.length}<span class="visually-hidden">{[0, 1].includes(item.articles.length) ? 'article' : 'articles'}</span>)
+                    </span>
+                  </span>
+                </a>
+              </li>
+            )
+        )
       }
     </ul>
   </section>
@@ -137,27 +143,33 @@ const locations = locResponse?.data
 
     <ul class="taxonomies-links-list list-unstyled">
       {
-        locations?.map((item) => (
-          <li class="taxonomies-item">
-            <a
-              class="taxonomies-link button-link text-large"
-              href={`/locations/${item.slug}`}
-              title={`${item.name} (${item.articles.length} ${[0, 1].includes(item.articles.length) ? 'article' : 'articles'})`}
-            >
-              <IconChevron
-                width="24"
-                height="24"
-                class="rotate-180"
-              />
-              <span>
-                {item.name}
-                <span class="taxonomies-article-count">
-                  ({item.articles.length}<span class="visually-hidden">{[0, 1].includes(item.articles.length) ? 'article' : 'articles'}</span>)
-                </span>
-              </span>
-            </a>
-          </li>
-        ))
+        locations?.map(
+          (item) =>
+            item.articles.length > 0 && (
+              <li class="taxonomies-item">
+                <a
+                  class="taxonomies-link button-link text-large"
+                  href={`/locations/${item.slug}`}
+                  title={`${item.name} (${item.articles.length} ${
+                    [0, 1].includes(item.articles.length) ? 'article' : 'articles'
+                  })`}
+                >
+                  <IconChevron
+                    width="24"
+                    height="24"
+                    class="rotate-180"
+                  />
+                  <span>
+                    {item.name}
+                    {/* prettier-ignore */}
+                    <span class="taxonomies-article-count">
+                      ({item.articles.length}<span class="visually-hidden">{[0, 1].includes(item.articles.length) ? 'article' : 'articles'}</span>)
+                    </span>
+                  </span>
+                </a>
+              </li>
+            )
+        )
       }
     </ul>
   </section>
