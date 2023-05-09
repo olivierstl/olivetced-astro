@@ -15,12 +15,20 @@
         :title="`Ouvrir ${photo.title} dans le diaporama`"
       >
         <picture class="gallery-picture">
-            <img
-              :src="`${apiRoute}/assets/${photo.id}?key=400-webp`"
-              :srcset="`${apiRoute}/assets/${photo.id}?key=600-webp 600w, ${apiRoute}/assets/${photo.id}?key=850-webp 850w, ${apiRoute}/assets/${photo.id}?key=1100-webp 1100w`"
-              sizes="(max-width: 800px) 100vw, 768px"
-              :alt="photo.title"
-            />
+          <source
+            :srcset="`${apiRoute}/assets/${photo.id}?key=400-webp 400w, ${apiRoute}/assets/${photo.id}?key=600-webp 600w, ${apiRoute}/assets/${photo.id}?key=850-webp 850w, ${apiRoute}/assets/${photo.id}?key=1100-webp 1100w`"
+            sizes="(max-width: 800px) 100vw, 768px"
+            type="image/webp"
+          />
+          <source
+            :srcset="`${apiRoute}/assets/${photo.id}?key=400-jpg 400w, ${apiRoute}/assets/${photo.id}?key=600-jpg 600w, ${apiRoute}/assets/${photo.id}?key=850-jpg 850w, ${apiRoute}/assets/${photo.id}?key=1100-jpg 1100w`"
+            sizes="(max-width: 800px) 100vw, 768px"
+            type="image/jpg"
+          />
+          <img
+            :src="`${apiRoute}/assets/${photo.id}?key=400-jpg`"
+            :alt="photo.title"
+          />
         </picture>
       </button>
     </li>

@@ -36,9 +36,16 @@
       <template v-slot:default="{ id, title }">
         <figure class="gallery-figure">
           <picture class="gallery-picture">
+            <source
+              :srcset="`${apiRoute}/assets/${id}?key=400-jpg 400w, ${apiRoute}/assets/${id}?key=600-jpg 600w, ${apiRoute}/assets/${id}?key=850-jpg 850w, ${apiRoute}/assets/${id}?key=1100-jpg 1100w, ${apiRoute}/assets/${id}?key=1500-jpg 1500w ${apiRoute}/assets/${id}?key=2000-jpg 2000w`"
+              type="image/jpg"
+            />
+            <source
+              :srcset="`${apiRoute}/assets/${id}?key=400-webp 400w, ${apiRoute}/assets/${id}?key=600-webp 600w, ${apiRoute}/assets/${id}?key=850-webp 850w, ${apiRoute}/assets/${id}?key=1100-webp 1100w, ${apiRoute}/assets/${id}?key=1500-webp 1500w ${apiRoute}/assets/${id}?key=2000-webp 2000w`"
+              type="image/webp"
+            />
             <img
               :src="`${apiRoute}/assets/${id}?key=400-webp`"
-              :srcset="`${apiRoute}/assets/${id}?key=600-webp 600w, ${apiRoute}/assets/${id}?key=850-webp 850w, ${apiRoute}/assets/${id}?key=1100-webp 1100w, ${apiRoute}/assets/${id}?key=1500-webp 1500w ${apiRoute}/assets/${id}?key=2000-webp 2000w`"
               :alt="title"
             />
           </picture>
@@ -49,8 +56,8 @@
       </template>
       <template v-slot:thumbnail="{ id, title }">
         <img
-          :src="`${apiRoute}/assets/${id}?key=thumbnail-webp`"
-          :srcset="`${apiRoute}/assets/${id}?key=thumbnailx2-webp 200w`"
+          :src="`${apiRoute}/assets/${id}?key=thumbnail-jpg`"
+          :srcset="`${apiRoute}/assets/${id}?key=thumbnailx2-jpg 200w`"
           width="100"
           heigh="100"
           :alt="title"
