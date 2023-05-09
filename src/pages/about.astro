@@ -2,6 +2,9 @@
 // Composants
 import BaseLayout from '@/layouts/BaseLayout.astro'
 
+// Style
+import '@/assets/styles/pages/page-type.css'
+
 const breadcrumb = [
   {
     url: '/about',
@@ -15,10 +18,72 @@ const pageTitle = 'À propos'
 
 <BaseLayout
   pageTitle={pageTitle}
-  bodyClass={'page-content'}
+  bodyClass={'page-type'}
   breadcrumb={breadcrumb}
 >
   <h1 class="title-bordered">{pageTitle}</h1>
 
-  <p>TODO</p>
+  <div class="wysiwyg-content page-content">
+    <h2>Euh, vous êtes qui en fait&nbsp;?</h2>
+
+
+    <picture class="about-image">
+      <img
+        src="/capy.jpg"
+        class="rounded"
+        width="150"
+        height="150"
+        alt=""
+      />
+      <figcaption class="figcation">
+        On a pas de photo de nous donc voici un capybara libre de droit
+      </figcaption>
+    </picture>
+
+    <p class="text-indent">
+      Nous nous appelons respectivement Jean-Jacques et Patrick, d'où notre idée fantastique
+      d'appeler norte blog de voyage Oliv&Ced !
+    </p>
+
+
+    <p class="text-indent">
+      Blague à part, nous sommes Olivier et Cédric, deux amis un peu frappés qui partent de temps à
+      autre ensemble pour de longs périples. Cédric étant réalisateur et directeur d'une société de
+      production audiovisuelle et Olivier développeur web front-end, nous mettons nos compétences en
+      commun pour permettre à nos copain·e·s de nous suivre en voyage au Japon (et à nos mamans de pas
+      s'inquiéter !) depuis les internets.
+    </p>
+
+    <p class="text-indent">
+      Depuis nos premiers festivals ensemble en 2009, on a pu, entre autres, faire le tour de
+      l'Écosse à vélo ou encore de la Scandinavie en van. Notre voyage au Japon était initialement
+      prévu pour 2020 avant qu'un événement de type pandémie nous force à le repousser de 3 ans.
+    </p>
+
+    <h2>Pourquoi un blog&nbsp;?</h2>
+
+    <p class="text-indent">
+      On avait déjà publié des photos sur le réseau social du Zuck' pendant l'Écosse (ce qui nous
+      avait coûté un bel hors-forfait) et, pour notre escapade Scandinavie, on avait designé un
+      tumblr accompagné de vidéos YouTube qu'on uploadait depuis des starbucks (oui, on sait, on a
+      jamais fini de monter les vidéos). Le tumblr a depuis disparu dans les limbes d'internet et
+      quant aux vidéos… peut-être qu'un jour on les finira, qui sait.
+    </p>
+
+    <p class="text-indent">
+      Mais un nouveau voyage est toujours un bon prétexte pour un nouveau projet fun ! On a décidé
+      de monter un blog pour garder une trace (plus maîtrisée) de nos péripéties et permettre à nos
+      potes de nous suivre via photos, des posts Instagram et des vidéos YouTube (et tester des
+      formats vidéos un peu moins contraignants à monter, peut-être que ce coup-ci on arrivera à
+      boucler le voyage)
+    </p>
+
+    <h2>Matériel et technos</h2>
+
+    <ul>
+      <li>Web : <a href="https://astro.build/" class="link-out">astro.build</a> et <a href="https://directus.io/" class="link-out">directus</a></li>
+      <li>Vidéos&nbsp;: Filmé à l'Iphone 14pro avec un stabilisteur Gimbal (Zhiyun Smooth Q2)</li>
+      <li>Montage&nbsp;: MacBook Pro et Davinci Resolve / Capcut</li>
+    </ul>
+  </div>
 </BaseLayout>

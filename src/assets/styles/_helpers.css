@@ -17,6 +17,10 @@
   font-size: var(--font-size-large);
 }
 
+.text-indent {
+  text-indent: var(--font-size-24);
+}
+
 /* Alignement */
 .text-center {
   text-align: center;

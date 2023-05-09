@@ -1,0 +1,35 @@
+.page-type {
+  /* Override */
+  --padding-block-end-main: var(--spacer-80);
+
+  /* Spacing */
+  --margin-block-start-content: var(--spacer-40);
+}
+
+.page-type .about-image {
+  float: right;
+  display: grid;
+  row-gap: var(--spacer-12);
+  max-width: 7.75rem;
+  margin-inline-start: var(--spacer-32);
+  margin-block-end: var(--spacer-28);
+}
+
+.page-type .about-image img {
+  margin: 0;
+}
+
+
+.page-type .page-content {
+  margin-block-start: var(--margin-block-start-content);
+}
+
+
+
+@media screen and (min-width: 768px) {
+  .page-type .about-image {
+    max-width: 9rem;
+    margin-inline-start: var(--spacer-40);
+    margin-block-end: var(--spacer-32);
+  }
+}
