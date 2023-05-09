@@ -27,6 +27,8 @@
           />
           <img
             :src="`${apiRoute}/assets/${photo.id}?key=400-jpg`"
+            :width="photo.width ? photo.width : undefined"
+            :height="photo.height ? photo.height : undefined"
             :alt="photo.title"
           />
         </picture>

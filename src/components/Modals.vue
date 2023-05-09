@@ -33,7 +33,7 @@
       :slides="$modalLightboxState.slides"
       :defaultSlideId="$modalLightboxState.idPhotoSelected"
     >
-      <template v-slot:default="{ id, title }">
+      <template v-slot:default="{ id, title, height, width }">
         <figure class="gallery-figure">
           <picture class="gallery-picture">
             <source
@@ -46,6 +46,8 @@
             />
             <img
               :src="`${apiRoute}/assets/${id}?key=400-webp`"
+              :width="width ? width : undefined"
+              :height="height ? height : undefined"
               :alt="title"
             />
           </picture>

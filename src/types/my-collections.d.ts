@@ -614,9 +614,9 @@ export interface components {
       /** Size of the file in bytes. */
       filesize?: number
       /** Width of the file in pixels. Only applies to images. */
-      width?: number | null
+      width: number | null
       /** Height of the file in pixels. Only applies to images. */
-      height?: number | null
+      height: number | null
       /** Duration of the file in seconds. Only applies to audio and video. */
       duration?: number | null
       /** Where the file was embedded from. */

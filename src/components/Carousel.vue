@@ -90,6 +90,8 @@
             name="default"
             :id="slide.id"
             :title="slide.title"
+            :width="slide.width"
+            :height="slide.height"
           >
             {{ `slide numéro ${index}` }}
           </slot>
