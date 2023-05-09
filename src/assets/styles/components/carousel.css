@@ -124,7 +124,7 @@
 .carousel-slide .gallery-figcation {
   padding-inline: var(--spacer-8);
   margin: var(--spacer-8);
-  background-color: var(--white);
+  background-color: var(--color-background-body);
   align-self: end;
   justify-self: center;
 }
