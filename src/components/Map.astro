@@ -51,10 +51,11 @@ const { locations } = Astro.props
         parsedLocations?.map((location: MyCollections['locations']) => {
           if (location.map_coordinates && location.articles.length > 0) {
             let popupContent = `<p class="title-5">${location.name}</p><ul>`
-            location.articles.map(
-              (article) =>
-                (popupContent += `<li><a class="link" href="/blog/post/${article.articles_id.slug}">${article.articles_id.title}</a></li>`)
-            )
+            location.articles.map((article) => {
+              if (article.articles_id) {
+                popupContent += `<li><a class="link" href="/blog/post/${article.articles_id.slug}">${article.articles_id.title}</a></li>`
+              }
+            })
             popupContent += `</ul>`
 
             const coordinates = location.map_coordinates.coordinates.reverse() as LatLngExpression
