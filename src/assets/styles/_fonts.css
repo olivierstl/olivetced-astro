@@ -178,7 +178,7 @@ abbr {
   font-style: italic;
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-medium);
-  color: var(--color-black-alpha-7);
+  color: var(--color-text-figcaption);
   font-size: var(--font-size-small);
 }
 

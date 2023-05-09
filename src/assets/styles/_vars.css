@@ -230,6 +230,7 @@
 
   --color-text-default: var(--color-stone-900);
   --color-text-headings-default: var(--color-stone-800);
+  --color-text-figcaption: var(--color-black-alpha-7);
   --color-text-link: var(--color-primary);
   --color-text-link-hover: var(--color-primary);
   --color-text-link-focus: var(--color-primary);
@@ -258,6 +259,7 @@
 
   --color-text-default: var(--color-cherry-25);
   --color-text-headings-default: var(--color-stone-50);
+  --color-text-figcaption: var(--color-white-alpha-7);
   --color-text-link: var(--color-cherry-400);
   --color-text-link-hover: var(--color-cherry-300);
   --color-text-link-focus: var(--color-cherry-300);
