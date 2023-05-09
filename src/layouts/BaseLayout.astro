@@ -9,7 +9,7 @@ import Modals from '@/components/Modals.vue'
 
 import '@styles/main.css'
 
-const { pageTitle, bodyClass, breadcrumb } = Astro.props
+const { metaDescription, pageTitle, bodyClass, breadcrumb } = Astro.props
 const siteTitle = import.meta.env.PUBLIC_SITE_TITLE
 ---
 
@@ -23,6 +23,7 @@ const siteTitle = import.meta.env.PUBLIC_SITE_TITLE
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={`Suivez les aventures d'Oliv & Ced lors de leur voyage au Japon en 2023${metaDescription}`} />
     <title>{`${siteTitle} - ${pageTitle}`}</title>
   </head>
 

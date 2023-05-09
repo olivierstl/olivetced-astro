@@ -140,7 +140,13 @@ const pageTitle =
     : `${taxonomyTypesNames[taxonomy as TaxonomySlug]} : ${taxonomyName} - page ${page.currentPage}`
 
 /** Titre h1 alternatif pour les tags */
-const tagsPageTitle = `${taxonomyTypesNames[taxonomy as TaxonomySlug]} : <span aria-hidden="true">#${useFormatTagName(taxonomyName)}</span><span class="visually-hidden">${taxonomyName}</span>${page.lastPage === 1 ? '': ` - page ${page.currentPage}`}`
+const tagsPageTitle = `${
+  taxonomyTypesNames[taxonomy as TaxonomySlug]
+} : <span aria-hidden="true">#${useFormatTagName(
+  taxonomyName
+)}</span><span class="visually-hidden">${taxonomyName}</span>${
+  page.lastPage === 1 ? '' : ` - page ${page.currentPage}`
+}`
 
 /** Chemin de l'url propre */
 const pathname = Astro.url.pathname.replace(page.currentPage.toString(), '')
@@ -175,18 +181,22 @@ const breadcrumb = [
 ---
 
 <BaseLayout
+  metaDescription={`, vous trouverez ici la liste des articles de blog associés à ${
+    taxonomiesTypesNames[taxonomy as TaxonomySlug]
+  } : ${taxonomyName.toLowerCase()}. Ceci est la page ${page.currentPage} sur ${page.lastPage}.`}
   pageTitle={pageTitle}
   bodyClass={'page-list'}
   breadcrumb={breadcrumb}
 >
   {
-    taxonomy === 'tags' &&
-      <h1 class="title-bordered" set:html={tagsPageTitle}></h1>
+    taxonomy === 'tags' && (
+      <h1
+        class="title-bordered"
+        set:html={tagsPageTitle}
+      />
+    )
   }
-  {
-    taxonomy !== 'tags' &&
-    <h1 class="title-bordered">{pageTitle}</h1>
-  }
+  {taxonomy !== 'tags' && <h1 class="title-bordered">{pageTitle}</h1>}
   {
     page.data.length > 0 && (
       <ul class="posts-list list-unstyled page-content">

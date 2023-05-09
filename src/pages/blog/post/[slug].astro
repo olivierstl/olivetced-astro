@@ -97,6 +97,9 @@ const gallery = post.photo_gallery ? post.photo_gallery.map((photo) => photo.dir
 ---
 
 <BaseLayout
+  metaDescription={`, ceci est l'article ${post.title}.${
+    gallery && gallery.length > 0 && " Il contient une galerie d'images."
+  }${post.video_hash && ' Il contient une vidéo YouTube.'} `}
   pageTitle={post.title}
   bodyClass={'page-post'}
   breadcrumb={breadcrumb}
