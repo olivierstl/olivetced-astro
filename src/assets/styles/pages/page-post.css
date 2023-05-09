@@ -54,7 +54,8 @@
   background-position: bottom left;
 }
 
-.page-post iframe {
+.page-post iframe,
+.page-post .youtube-iframe {
   width: 100%;
   height: auto;
   aspect-ratio: 16/9;

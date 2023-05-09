@@ -89,6 +89,7 @@
 }
 
 .post-content iframe,
+.post-content .youtube-iframe,
 .post-content .post-hero,
 .post-content .gallery {
   grid-column: 1 / span 3;

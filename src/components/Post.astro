@@ -1,6 +1,6 @@
 ---
 import Gallery from '@/components/Gallery.vue'
-import YouTubeIframe from '@/components/YouTubeIframe.astro'
+import YouTubeIframe from '@/components/YouTubeIframe.vue'
 import Taxonomies from '@/components/Taxonomies.astro'
 import PostDate from '@/components/PostDate.astro'
 
@@ -58,8 +58,9 @@ const apiRoute = import.meta.env.PUBLIC_DIRECTUS_URL
     {
       post.video_hash && (
         <YouTubeIframe
-          v-if="post.category.slug === 'videos' && post.video_hash"
           hash={post.video_hash}
+          title={post.title}
+          client:visible
         />
       )
     }

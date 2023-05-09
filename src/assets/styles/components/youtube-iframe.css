@@ -1,0 +1,45 @@
+.youtube-iframe {
+  --aspect-ratio-youtube: 16 / 9;
+}
+
+.youtube-iframe .video-button,
+.youtube-iframe iframe {
+  aspect-ratio: var(--aspect-ratio-youtube);
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.youtube-iframe .video-button {
+  overflow: hidden;
+  position: relative;
+}
+
+.youtube-iframe .video-button-image-container {
+  display: grid;
+  position: absolute;
+  inset: calc(var(--spacer-4) * -1);
+  padding: 0;
+}
+
+.youtube-iframe .video-button-image-container > * {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.youtube-iframe .video-button-image-container img {
+  aspect-ratio: var(--aspect-ratio-youtube);
+}
+
+.youtube-iframe .video-button-arrow {
+  text-align: center;
+  font-size: var(--spacer-64);
+  color: white;
+  background-color: var(--color-black-alpha-3);
+  transition: background-color var(--transition-speed-default);
+}
+
+.youtube-iframe .video-button:hover .video-button-arrow,
+.youtube-iframe .video-button:focus .video-button-arrow {
+  background-color: var(--color-black-alpha-5);
+}

@@ -2,7 +2,7 @@
 // Composants
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import Gallery from '@/components/Gallery.vue'
-import YouTubeIframe from '@/components/YouTubeIframe.astro'
+import YouTubeIframe from '@/components/YouTubeIframe.vue'
 import Taxonomies from '@/components/Taxonomies.astro'
 import PostDate from '@/components/PostDate.astro'
 import IconChevron from '@/components/icons/IconChevron.vue'
@@ -117,8 +117,9 @@ const gallery = post.photo_gallery ? post.photo_gallery.map((photo) => photo.dir
     {
       post.video_hash && (
         <YouTubeIframe
-          v-if="post.category.slug === 'videos' && post.video_hash"
           hash={post.video_hash}
+          title={post.title}
+          client:visible
         />
       )
     }
