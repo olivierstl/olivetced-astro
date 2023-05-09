@@ -4,6 +4,7 @@
   font-style: normal;
   font-weight: 400 800;
   src: local(''), url('/fonts/Eczar-VariableFont_wght.woff2') format('woff2-variations');
+  font-display: swap;
 }
 
 /* Open Sans variable */
@@ -12,6 +13,7 @@
   font-style: normal;
   font-weight: 300 800;
   src: local(''), url('/fonts/OpenSans-VariableFont_wdth-wght.woff2') format('woff2-variations');
+  font-display: swap;
 }
 
 :root {
