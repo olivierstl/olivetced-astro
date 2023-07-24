@@ -31,7 +31,7 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
     filter: {
       status: { _eq: 'published' }
     },
-    sort: ['-date_created']
+    sort: ['date_created']
   })
   const posts = postsResponse?.data as Blogpost[] | undefined
 
