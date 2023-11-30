@@ -53,7 +53,7 @@ export interface Props {
 const { page } = Astro.props
 
 /** Titre de la page */
-const pageTitle = page.lastPage === 1 ? `Blog` : `Blog - page ${page.currentPage}`
+const pageTitle = page.lastPage === 1 ? `Blog` : `Blog - page ${page.currentPage} sur ${page.lastPage}`
 
 /** Chemin de l'url propre */
 const pathname = Astro.url.pathname.replace(page.currentPage.toString(), '')
