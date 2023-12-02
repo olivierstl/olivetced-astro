@@ -56,7 +56,7 @@ jobs:
         with:
           envkey_PUBLIC_SITE_TITLE: 'Oliv & Ced'
           envkey_PUBLIC_ITEMS_ON_HOME: 3
-          envkey_PUBLIC_ITEMS_PER_PAGE: 10
+          envkey_PUBLIC_ITEMS_PER_PAGE: 7
           envkey_PUBLIC_DIRECTUS_URL: ${{ secrets.DIRECTUS_HOST }}
           envkey_DIRECTUS_STATIC_TOKEN: ${{ secrets.DIRECTUS_TOKEN }}
           envkey_PUBLIC_MAPTILER_KEY: ${{ secrets.PUBLIC_MAPTILER_KEY }}
