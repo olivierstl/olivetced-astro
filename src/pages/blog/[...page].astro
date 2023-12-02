@@ -33,13 +33,12 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
     },
     sort: ['date_created']
   })
+
   const posts = postsResponse?.data as Blogpost[] | undefined
 
   if (posts) {
     // Génération de la pagination
-    return paginate(posts, {
-      pageSize: postPerPage
-    })
+    return paginate(posts, { pageSize: +postPerPage })
   }
 }
 
@@ -86,6 +85,8 @@ const breadcrumb = [
   breadcrumb={breadcrumb}
 >
   <h1 class="title-bordered">Blog</h1>
+
+  {page.lastPage > 1 && <Pagination pagination={pagination} />}
 
   <ul class="posts-list list-unstyled page-content">
     {

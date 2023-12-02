@@ -29,7 +29,7 @@ const response = await directus.items('articles').readByQuery({
       _in: ['published']
     }
   },
-  limit: postOnHome,
+  limit: +postOnHome,
   sort: ['-date_created']
 })
 

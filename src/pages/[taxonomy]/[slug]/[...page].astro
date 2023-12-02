@@ -73,8 +73,9 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   })
   const articles = postsResponse?.data as Blogpost[] | undefined
 
+
   // On génère la liste des postes filtrés selon le type et la taxonomie
-  return taxonomies?.map((taxonomy) => {
+  return taxonomies?.flatMap((taxonomy) => {
     let filteredArticles: Blogpost[] = []
 
     // Filtrage des posts pour chaque taxonomie
@@ -101,7 +102,7 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
       props: {
         taxonomyName: taxonomy.name
       },
-      pageSize: postPerPage
+      pageSize: +postPerPage
     })
   })
 }
@@ -137,7 +138,7 @@ const taxonomyTypesNames = {
 const pageTitle =
   page.lastPage === 1
     ? `${taxonomyTypesNames[taxonomy as TaxonomySlug]} : ${taxonomyName}`
-    : `${taxonomyTypesNames[taxonomy as TaxonomySlug]} : ${taxonomyName} - page ${page.currentPage}`
+    : `${taxonomyTypesNames[taxonomy as TaxonomySlug]} : ${taxonomyName} - page ${page.currentPage} sur ${page.lastPage}`
 
 /** Titre h1 alternatif pour les tags */
 const tagsPageTitle = `${
@@ -196,7 +197,11 @@ const breadcrumb = [
       />
     )
   }
+
   {taxonomy !== 'tags' && <h1 class="title-bordered">{pageTitle}</h1>}
+
+  {page.lastPage > 1 && <Pagination pagination={pagination} />}
+
   {
     page.data.length > 0 && (
       <ul class="posts-list list-unstyled page-content">
