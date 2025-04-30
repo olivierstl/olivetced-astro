@@ -3,6 +3,7 @@ version: "3.8"
 services:
   olivetced-astro:
     image: wodby/nginx:latest
+    restart: always
     volumes:
       - ./dist:/var/www/html:cached
     ports:
